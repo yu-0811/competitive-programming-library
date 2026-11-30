@@ -145,12 +145,26 @@ def main():
     # the randomly named temporary build directory.
     preamble = r"""\pdfvariable suppressoptionalinfo 767\relax
 \documentclass[a4paper,9pt,twocolumn]{extarticle}
-\usepackage[margin=10mm,top=9mm,bottom=9mm,footskip=5mm]{geometry}
+\usepackage[left=10mm,right=6mm,top=7mm,bottom=8mm,footskip=5mm]{geometry}
 \usepackage{luatexja-fontspec}
 \setmainjfont{IPAexGothic}
 \setsansjfont{IPAexGothic}
 \setmonojfont{IPAexGothic}
 \usepackage{fvextra}
+\makeatletter
+% Give empty source lines a 5 pt box and keep their line numbers.
+\let\NotebookCodeLine\FV@ListProcessLine@Break
+\def\FV@ListProcessLine@Break#1{%
+  \if\relax\detokenize{#1}\relax
+    \hbox to \hsize{\kern\leftmargin\FV@LeftListNumber
+      \vrule width 0pt height 4pt depth 1pt\hfil}%
+    \baselineskip\z@\lineskip\z@
+  \else
+    \NotebookCodeLine{#1}%
+  \fi
+}
+\makeatother
+
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage[hidelinks,unicode]{hyperref}
@@ -159,6 +173,13 @@ def main():
 \renewcommand{\headrulewidth}{0pt}
 \fancyfoot[R]{\fontsize{11}{13}\selectfont\thepage}
 \setlength{\columnsep}{7mm}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}
+  {-2.1ex plus -.5ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+  {-1.7ex plus -.4ex minus -.2ex}{.65ex plus .15ex}{\normalfont\large\bfseries}}
+\makeatother
 \setcounter{tocdepth}{2}
 \begin{document}
 \pdfbookmark[0]{Python Algorithm Library}{title}

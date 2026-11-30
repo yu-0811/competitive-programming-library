@@ -10,3 +10,4 @@ algorithm_library/python/math/line.py
 algorithm_library/python/math/circle.py
 math/FFT.py
 algorithm_library/python/hash/tupleToHash.py
+algorithm_library/python/data_structure/SortedSet.py
