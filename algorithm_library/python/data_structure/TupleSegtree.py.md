@@ -39,17 +39,16 @@ data:
     \u308B\n        for i, value in enumerate(v, z):  # Columns \u306F\u30B9\u30E9\
     \u30A4\u30B9\u4EE3\u5165\u3067\u304D\u306A\u3044\u306E\u30671\u70B9\u305A\u3064\
     \n            d[i] = value\n        for i in range(z - 1, 0, -1):\n          \
-    \  d[i] = op(d[2 * i], d[2 * i + 1])\n\n    # 1 \u70B9\u66F4\u65B0\n    def set(s,\
-    \ p, x):\n        assert 0 <= p < s.n\n        d, op = s.d, s.op\n        p +=\
-    \ s.z\n        d[p] = x\n        p >>= 1\n        while p:\n            d[p] =\
-    \ op(d[2 * p], d[2 * p + 1])\n            p >>= 1\n\n    # 1 \u70B9\u52A0\u7B97\
-    \uFF08\u30BF\u30D7\u30EB\u306E\u6210\u5206\u3054\u3068\u306B\u52A0\u7B97\uFF09\
-    \n    def add(s, p, x):\n        assert 0 <= p < s.n\n        assert len(x) ==\
-    \ len(s.e)  # \u5909\u66F4: \u3053\u306E\u884C\u3092\u8FFD\u52A0\n        d, op\
-    \ = s.d, s.op\n        p += s.z\n        d[p] = tuple(a + b for a, b in zip(d[p],\
-    \ x))  # \u5909\u66F4: d[p] += x \u3092\u7F6E\u304D\u63DB\u3048\u308B\n      \
-    \  p >>= 1\n        while p:\n            d[p] = op(d[2 * p], d[2 * p + 1])\n\
-    \            p >>= 1\n\n    # \u5143\u306E\u914D\u5217\u306E p \u756A\u76EE\u306E\
+    \  d[i] = op(d[2 * i], d[2 * i + 1])\n\n    def _rebuild(s, p):\n        d, op\
+    \ = s.d, s.op\n        while p > 1:\n            p >>= 1\n            d[p] = op(d[2\
+    \ * p], d[2 * p + 1])\n\n    # 1 \u70B9\u66F4\u65B0\n    def set(s, p, x):\n \
+    \       assert 0 <= p < s.n\n        p += s.z\n        s.d[p] = x\n        s._rebuild(p)\n\
+    \n    # 1 \u70B9\u52A0\u7B97\uFF08\u30BF\u30D7\u30EB\u306E\u6210\u5206\u3054\u3068\
+    \u306B\u52A0\u7B97\uFF09\n    def add(s, p, x):\n        assert 0 <= p < s.n\n\
+    \        assert len(x) == len(s.e)  # \u5909\u66F4: \u3053\u306E\u884C\u3092\u8FFD\
+    \u52A0\n        p += s.z\n        s.d[p] = tuple(a + b for a, b in zip(s.d[p],\
+    \ x))  # \u5909\u66F4: s.d[p] += x \u3092\u7F6E\u304D\u63DB\u3048\u308B\n    \
+    \    s._rebuild(p)\n\n    # \u5143\u306E\u914D\u5217\u306E p \u756A\u76EE\u306E\
     \u8981\u7D20\u3092\u53D6\u5F97\n    def get(s, p):\n        assert 0 <= p < s.n\n\
     \        return s.d[p + s.z]\n\n    # [l,r) \u306E\u6F14\u7B97\u7D50\u679C\u3092\
     \u8FD4\u3059\n    def prod(s, l, r):\n        assert 0 <= l <= r <= s.n\n    \
@@ -88,7 +87,7 @@ data:
   isVerificationFile: false
   path: algorithm_library/python/data_structure/TupleSegtree.py
   requiredBy: []
-  timestamp: '2026-11-15 11:08:10+09:00'
+  timestamp: '2026-12-01 12:41:24+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/python/data_structure/TupleSegtree.py

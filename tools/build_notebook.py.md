@@ -77,11 +77,21 @@ data:
     \ import BashLexer, PythonLexer\n\n    # Suppress volatile PDF metadata, including\
     \ the trailer ID derived from\n    # the randomly named temporary build directory.\n\
     \    preamble = r\"\"\"\\pdfvariable suppressoptionalinfo 767\\relax\n\\documentclass[a4paper,9pt,twocolumn]{extarticle}\n\
-    \\usepackage[margin=10mm,top=9mm,bottom=9mm,footskip=5mm]{geometry}\n\\usepackage{luatexja-fontspec}\n\
-    \\setmainjfont{IPAexGothic}\n\\setsansjfont{IPAexGothic}\n\\setmonojfont{IPAexGothic}\n\
-    \\usepackage{fvextra}\n\\usepackage{xcolor}\n\\usepackage{fancyhdr}\n\\usepackage[hidelinks,unicode]{hyperref}\n\
+    \\usepackage[left=10mm,right=6mm,top=7mm,bottom=8mm,footskip=5mm]{geometry}\n\\\
+    usepackage{luatexja-fontspec}\n\\setmainjfont{IPAexGothic}\n\\setsansjfont{IPAexGothic}\n\
+    \\setmonojfont{IPAexGothic}\n\\usepackage{fvextra}\n\\makeatletter\n% Give empty\
+    \ source lines a 5 pt box and keep their line numbers.\n\\let\\NotebookCodeLine\\\
+    FV@ListProcessLine@Break\n\\def\\FV@ListProcessLine@Break#1{%\n  \\if\\relax\\\
+    detokenize{#1}\\relax\n    \\hbox to \\hsize{\\kern\\leftmargin\\FV@LeftListNumber\n\
+    \      \\vrule width 0pt height 4pt depth 1pt\\hfil}%\n    \\baselineskip\\z@\\\
+    lineskip\\z@\n  \\else\n    \\NotebookCodeLine{#1}%\n  \\fi\n}\n\\makeatother\n\
+    \n\\usepackage{xcolor}\n\\usepackage{fancyhdr}\n\\usepackage[hidelinks,unicode]{hyperref}\n\
     \\pagestyle{fancy}\n\\fancyhf{}\n\\renewcommand{\\headrulewidth}{0pt}\n\\fancyfoot[R]{\\\
-    fontsize{11}{13}\\selectfont\\thepage}\n\\setlength{\\columnsep}{7mm}\n\\setcounter{tocdepth}{2}\n\
+    fontsize{11}{13}\\selectfont\\thepage}\n\\setlength{\\columnsep}{7mm}\n\n\\makeatletter\n\
+    \\renewcommand\\section{\\@startsection{section}{1}{\\z@}\n  {-2.1ex plus -.5ex\
+    \ minus -.2ex}{1.1ex plus .2ex}{\\normalfont\\Large\\bfseries}}\n\\renewcommand\\\
+    subsection{\\@startsection{subsection}{2}{\\z@}\n  {-1.7ex plus -.4ex minus -.2ex}{.65ex\
+    \ plus .15ex}{\\normalfont\\large\\bfseries}}\n\\makeatother\n\\setcounter{tocdepth}{2}\n\
     \\begin{document}\n\\pdfbookmark[0]{Python Algorithm Library}{title}\n\\makeatletter\n\
     \\@starttoc{toc}\n\\makeatother\n\"\"\"\n    with tempfile.TemporaryDirectory(prefix=\"\
     python-notebook-\") as directory:\n        work = Path(directory)\n        formatter\
@@ -125,7 +135,7 @@ data:
   isVerificationFile: false
   path: tools/build_notebook.py
   requiredBy: []
-  timestamp: '2026-11-26 00:04:18+09:00'
+  timestamp: '2026-11-30 11:32:19+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tools/build_notebook.py
