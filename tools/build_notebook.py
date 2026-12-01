@@ -152,12 +152,12 @@ def main():
 \setmonojfont{IPAexGothic}
 \usepackage{fvextra}
 \makeatletter
-% Give empty source lines a 5 pt box and keep their line numbers.
+% Give empty source lines a 4 pt box and keep their line numbers.
 \let\NotebookCodeLine\FV@ListProcessLine@Break
 \def\FV@ListProcessLine@Break#1{%
   \if\relax\detokenize{#1}\relax
     \hbox to \hsize{\kern\leftmargin\FV@LeftListNumber
-      \vrule width 0pt height 4pt depth 1pt\hfil}%
+      \vrule width 0pt height 3pt depth 1pt\hfil}%
     \baselineskip\z@\lineskip\z@
   \else
     \NotebookCodeLine{#1}%
@@ -172,7 +172,7 @@ def main():
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \fancyfoot[R]{\fontsize{11}{13}\selectfont\thepage}
-\setlength{\columnsep}{7mm}
+\setlength{\columnsep}{5mm}
 
 \makeatletter
 \renewcommand\section{\@startsection{section}{1}{\z@}
@@ -191,7 +191,7 @@ def main():
         work = Path(directory)
         formatter = LatexFormatter(
             style="friendly",
-            verboptions=r"fontsize=\fontsize{9}{9}\selectfont,numbers=left,numbersep=3pt,breaklines=true,breakanywhere=true,tabsize=4",
+            verboptions=r"fontsize=\fontsize{9.5}{9.5}\selectfont,numbers=left,numbersep=3pt,breaklines=true,breakanywhere=true,tabsize=4",
         )
         parts = [
             preamble.replace(
@@ -200,16 +200,17 @@ def main():
             )
         ]
         category = None
+        template_group = "Templates, gen, ランテス"
         for path in files:
             if path.parent == source.parent:
                 relative = Path(path.name)
-                group = "ランテス"
+                group = template_group
                 lexer = BashLexer()
             else:
                 relative = path.relative_to(source)
                 group = relative.parent.as_posix()
                 if group in {".", "gen"}:
-                    group = "Templates, gen"
+                    group = template_group
                 lexer = PythonLexer()
             if group != category:
                 category = group
