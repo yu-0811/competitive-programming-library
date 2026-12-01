@@ -30,24 +30,19 @@ class DisjointSparseTable:
         s.op = op
 
         s.max_k = n.bit_length()
-        s.table = [[0] * n for _ in range(s.max_k)]
+        s.table = [list(arr) for _ in range(s.max_k)]
 
-        for k in range(s.max_k):
+        # レベル 0 は左右とも幅 1 なので、元の値をそのまま使う。
+        for k, row in enumerate(s.table[1:], 1):
             half = 1 << k
-            row = s.table[k]
             for start in range(0, n, 2 * half):
                 mid = min(start + half, n)
                 end = min(start + 2 * half, n)
                 # 左半分の接尾辞と右半分の接頭辞を、順序を保って累積する。
-                cur = row[mid - 1] = arr[mid - 1]
                 for i in range(mid - 2, start - 1, -1):
-                    cur = op(arr[i], cur)
-                    row[i] = cur
-                if mid < end:
-                    cur = row[mid] = arr[mid]
-                    for i in range(mid + 1, end):
-                        cur = op(cur, arr[i])
-                        row[i] = cur
+                    row[i] = op(arr[i], row[i + 1])
+                for i in range(mid + 1, end):
+                    row[i] = op(row[i - 1], arr[i])
 
     def query(s, l, r):
         assert 0 <= l < r <= s.n

@@ -33,22 +33,24 @@ def rerooting(g, e, merge, add_vertex, add_edge=lambda x, w: x):
                 x = merge(x, down[u])
         down[v] = add_edge(add_vertex(x, v), parent_edge)
 
-    # up[v]：親側から v へ届く情報。すでに v から見た状態。
-    up = [e] * n
+    # ans[v] は計算前は親側から v へ届く情報、計算後は v を根とする答え。
     ans = [e] * n
     for v in order:
-        p = parent[v]
-        vals = [up[v] if u == p else down[u] for u, _ in g[v]]
-        right = [e] * (len(vals) + 1)
-        for i in range(len(vals) - 1, -1, -1):
-            right[i] = merge(vals[i], right[i + 1])
+        p, incoming, row = parent[v], ans[v], g[v]
+        if p >= 0 and len(row) == 1:  # 根以外の葉は親からの情報だけで答えが出る。
+            ans[v] = add_vertex(incoming, v)
+            continue
+        right = [incoming if u == p else down[u] for u, _ in row]
+        right.append(e)
+        for i in range(len(row) - 2, -1, -1):
+            right[i] = merge(right[i], right[i + 1])
         ans[v] = add_vertex(right[0], v)
         left = e
-        for i, (u, w) in enumerate(g[v]):
+        for i, (u, w) in enumerate(row):
             if u != p:
                 # u 以外の全方向をまとめ、v を加えてから辺を渡る。
-                up[u] = add_edge(add_vertex(merge(left, right[i + 1]), v), w)
-            left = merge(left, vals[i])
+                ans[u] = add_edge(add_vertex(merge(left, right[i + 1]), v), w)
+            left = merge(left, incoming if u == p else down[u])
     return ans
 
 

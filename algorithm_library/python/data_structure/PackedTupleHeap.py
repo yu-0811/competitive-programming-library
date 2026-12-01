@@ -1,7 +1,7 @@
 """
-PackedTupleHeap(arity=2, bits=20, values=None): 整数タプルの辞書順最小ヒープ。
+PackedTupleHeap(arity=2, bits=20, values=None): 
 arity: タプルの長さ
-values: list[tuple[int, ...]]（例: [(1, 2, 3)]）。省略時の None は空。
+values: 初期値
 bits: 第2成分以降の範囲を表す int または整数の列。3要素 (a, b, c) の場合:
   bits=8       → b, c は各 0～255。
   bits=(8, 12) → b は 0～255、c は 0～4095。
@@ -10,7 +10,6 @@ h = PackedTupleHeap(3, bits=(8, 12), values=[(-1, 2, 3)])
 h.push((0, 4, 5))     # 追加。渡すタプルの長さは常に arity
 h.top(); h.pop()      # 最小値の参照 / 取り出し（空なら IndexError）
 len(h); bool(h)       # 要素数 / 非空か
-while h: print(h.pop())  # 空になるまで取り出す
 """
 
 from heapq import heapify, heappop, heappush

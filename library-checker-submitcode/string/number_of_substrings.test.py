@@ -19,133 +19,115 @@ mod = 998244353
 
 # problem: https://judge.yosupo.jp/problem/number_of_substrings
 # BEGIN LIBRARY: algorithm_library/python/string/SuffixArray.py
+from bisect import bisect_left
 from itertools import accumulate
 
 
-# SA の構築：O(|S|)
-# SA[i]: int で S の SA[i] から始まる suffix がソートされてる
-
-
+# SA-IS。0 <= s[i] <= upper の整数列に対して O(n + upper)。
 def sa_is(s, upper):
     n = len(s)
     if n < 2:
         return list(range(n))
-    ls = bytearray(n)
-    for i in range(n - 2, -1, -1):
-        ls[i] = ls[i + 1] if s[i] == s[i + 1] else s[i] < s[i + 1]
-    count = [0] * (upper + 1)
-    for x in s:
-        count[x] += 1
-    # 文字 x のバケットは [bounds[x], bounds[x + 1])。
-    bounds = list(accumulate(count, initial=0))
+    # 右隣が S 型なら同じ文字も S 型。S 型の c は -1-c で記録。
+    typed, count = [0] * n, [0] * (upper + 1)
+    threshold = -1
+    for i in reversed(range(n)):
+        c = s[i]
+        is_s = c < threshold
+        typed[i] = -1 - c if is_s else c
+        threshold = c + is_s
+        count[c] += 1
+    lms = [i for i in range(1, n) if typed[i] < 0 <= typed[i - 1]]
+    if not lms and typed[0] >= 0:  # 文字が単調非増加
+        return list(range(n - 1, -1, -1))
+    bounds = list(accumulate(count, initial=1))
 
-    def induce(lms):
-        sa = [-1] * n
-        buf = bounds[1:]
-        for i in reversed(lms):
-            c = s[i]
-            buf[c] -= 1
-            sa[buf[c]] = i
-        buf = bounds[:-1]
-        sa[buf[s[-1]]] = n - 1
-        buf[s[-1]] += 1
-        for v in sa:
-            i = v - 1
-            if i >= 0 and not ls[i]:
-                c = s[i]
-                sa[buf[c]] = i
-                buf[c] += 1
-        buf = bounds[1:]
-        for v in reversed(sa):
-            i = v - 1
-            if i >= 0 and ls[i]:
-                c = s[i]
-                buf[c] -= 1
-                sa[buf[c]] = i
+    def induce(order):
+        sa = [-1] * (n + 1)
+        sa[0] = n  # 番兵
+        # 文字 c のバケットは [bounds[c], bounds[c + 1])。
+        # 左端は c、右端の一つ先は -1-c で引く。
+        head, tail = bounds[:-1], bounds[:0:-1]
+        seed = tail[:]
+        for i in reversed(order):
+            c = typed[i]
+            seed[c] -= 1
+            sa[seed[c]] = i
+        for j in sa:
+            if j > 0 and (c := typed[j - 1]) >= 0:
+                sa[head[c]] = j - 1
+                head[c] += 1
+        for j in reversed(sa):
+            if j > 0 and (c := typed[j - 1]) < 0:
+                tail[c] -= 1
+                sa[tail[c]] = j - 1
         return sa
 
-    lms = [i for i in range(1, n) if not ls[i - 1] and ls[i]]
-    m = len(lms)
     sa = induce(lms)
-    if m:
-        ids = [-1] * n
-        for i, v in enumerate(lms):
-            ids[v] = i
-        order = [v for v in sa if ids[v] != -1]
-        lms.append(n)
-        rec = [0] * m
-        rank = 0
+    if len(lms) > 1:
         # LMS 部分文字列は次の LMS 位置の文字まで含めて比較する。
-        # 各区間の比較は高々 2 回なので、スライスの合計長も O(n)。
-        for l, r in zip(order, order[1:]):
-            el, er = lms[ids[l] + 1], lms[ids[r] + 1]
-            rank += s[l : el + 1] != s[r : er + 1]
-            rec[ids[r]] = rank
-        if rank + 1 < m:
-            order = [lms[i] for i in sa_is(rec, rank)]
+        # 各区間を一度ずつ切り出すので、スライスの合計長は O(n)。
+        names = [0] * (n + 1)
+        for i, j in zip(lms, lms[1:] + [n]):
+            names[i] = j + 1
+        order = [i for i in sa if names[i]]
+        prev, rank = s[:0], -1
+        for i in order:
+            part = s[i : names[i]]
+            rank += part != prev
+            prev, names[i] = part, rank
+        if rank + 1 < len(lms):
+            order = [lms[i] for i in sa_is([names[j] for j in lms], rank)]
         sa = induce(order)
-    return sa
+    return sa[1:]
 
 
+# 0 <= s[i] <= upper の整数列の接尾辞配列を作る。
 def suffix_array_upper(s, upper):
-    assert 0 <= upper
-    for d in s:
-        assert 0 <= d <= upper
+    assert upper >= 0 and all(0 <= c <= upper for c in s)
     return sa_is(s, upper)
 
 
+# SA = suffix_array(S) で、S[SA[i]:] が辞書順で i 番目の接尾辞になる。
 def suffix_array(s) -> list[int]:
-    n = len(s)
     # 1 文字 1 バイトにできるときは座標圧縮を省く。
-    if isinstance(s, str) and max(s, default="") <= "\xff":
+    if isinstance(s, str) and (s.isascii() or max(s) <= "\xff"):
         s = s.encode("latin1")
     if isinstance(s, (bytes, bytearray)):
         return sa_is(s, 255)
-    idx = sorted(range(n), key=s.__getitem__)
-    s2 = [0] * n
-    now = 0
+    idx = sorted(range(len(s)), key=s.__getitem__)
+    ranks, rank = [0] * len(s), 0
     for i, j in zip(idx, idx[1:]):
-        now += s[i] != s[j]
-        s2[j] = now
-    return sa_is(s2, now)
+        rank += s[i] != s[j]
+        ranks[j] = rank
+    return sa_is(ranks, rank)
 
 
-# lcp[i] = S の SA[i] 文字目から始まる suffix と S の SA[i+1] 文字目から始まる suffix の共通接頭辞の長さ
+# lcp[i] は s[sa[i]:] と s[sa[i+1]:] の共通接頭辞の長さ。
 def lcp_array(s: str, sa: list[int]) -> list[int]:
     n = len(s)
     assert n >= 1
+    if isinstance(s, str) and s.isascii():
+        s = s.encode()
     rnk = [0] * n
     for i, v in enumerate(sa):
         rnk[v] = i
-    lcp = [0] * (n - 1)
-    h = 0
-    for i in range(n):
-        if h:
-            h -= 1
-        if rnk[i] == 0:
-            continue
-        j = sa[rnk[i] - 1]
-        while j + h < n and i + h < n and s[j + h] == s[i + h]:
-            h += 1
-        lcp[rnk[i] - 1] = h
+    lcp, h = [0] * (n - 1), 0
+    for i, r in enumerate(rnk):
+        h = max(0, h - 1)
+        if r:
+            j = sa[r - 1]
+            # 一致したまま先に末尾に達するのは辞書順で前の j。
+            while j + h < n and s[i + h] == s[j + h]:
+                h += 1
+            lcp[r - 1] = h
     return lcp
 
 
-# suffix をソートして T <= x なる suffix x のインデックスを返す
-# T <= S[SA[i] : SA[i] + len(T)] を満たす最小の i
+# T <= S[SA[i] : SA[i] + len(T)] を満たす最小の i を返す。
+# 該当する i がなければ len(SA) を返す。
 def suffix_array_bisect(S, SA, T):
-    ng, ok = -1, len(S)
-    while ok - ng > 1:
-        mid = (ok + ng) // 2
-        idx = SA[mid]
-        if T <= S[idx : idx + len(T)]:
-            ok = mid
-        else:
-            ng = mid
-    return ok
-
-
-# SA = suffix_array(S)
+    return bisect_left(SA, T, key=lambda i: S[i : i + len(T)])
 # END LIBRARY
 
 

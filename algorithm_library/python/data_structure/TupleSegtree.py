@@ -49,28 +49,26 @@ class TupleSegtree:  # すべて 0-index
         for i in range(z - 1, 0, -1):
             d[i] = op(d[2 * i], d[2 * i + 1])
 
+    def _rebuild(s, p):
+        d, op = s.d, s.op
+        while p > 1:
+            p >>= 1
+            d[p] = op(d[2 * p], d[2 * p + 1])
+
     # 1 点更新
     def set(s, p, x):
         assert 0 <= p < s.n
-        d, op = s.d, s.op
         p += s.z
-        d[p] = x
-        p >>= 1
-        while p:
-            d[p] = op(d[2 * p], d[2 * p + 1])
-            p >>= 1
+        s.d[p] = x
+        s._rebuild(p)
 
     # 1 点加算（タプルの成分ごとに加算）
     def add(s, p, x):
         assert 0 <= p < s.n
         assert len(x) == len(s.e)  # 変更: この行を追加
-        d, op = s.d, s.op
         p += s.z
-        d[p] = tuple(a + b for a, b in zip(d[p], x))  # 変更: d[p] += x を置き換える
-        p >>= 1
-        while p:
-            d[p] = op(d[2 * p], d[2 * p + 1])
-            p >>= 1
+        s.d[p] = tuple(a + b for a, b in zip(s.d[p], x))  # 変更: s.d[p] += x を置き換える
+        s._rebuild(p)
 
     # 元の配列の p 番目の要素を取得
     def get(s, p):
