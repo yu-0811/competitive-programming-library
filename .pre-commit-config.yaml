@@ -7,9 +7,3 @@ repos:
         language: system
         pass_filenames: false
         files: ^(algorithm_library/python/|library-checker-submitcode/)
-      - id: generate-python-notebook
-        name: Generate Python notebook PDF
-        entry: python3 tools/build_notebook.py --stage
-        language: system
-        pass_filenames: false
-        files: ^(algorithm_library/python/.*\.py$|algorithm_library/stress(-spj|-judge)?$|tools/build_notebook\.py$|tools/notebook-exclude\.txt$)
