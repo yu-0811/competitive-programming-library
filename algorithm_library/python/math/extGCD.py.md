@@ -29,17 +29,19 @@ data:
     \u308A\u3001x \u306F a/g \u306E mod m/g \u306B\u304A\u3051\u308B\u9006\u5143\n\
     \    return x * (b // g) % (m // g)\n\n\n# \u4E2D\u56FD\u5270\u4F59\u5B9A\u7406\
     \n# x \u2261 B[i] (mod M[i]) \u3092\u6E80\u305F\u3059 x \u2261 r (mod lcm(M))\
-    \ \u3092\u6C42\u3081\u308B\n# \u8FD4\u308A\u5024\uFF1A\u89E3 r, lcm(M)\ndef chineseRem(B:\
-    \ list[int], M: list[int]) -> tuple[int, int]:\n    assert len(B) == len(M)\n\
-    \    n = len(B)\n    r = 0\n    m = 1\n    for i in range(n):\n        d, p, q\
-    \ = extGCD(m, M[i])\n        if (B[i] - r) % d != 0:\n            return None,\
-    \ None  # \u89E3\u306A\u3057\n        tmp = (B[i] - r) // d * p % (M[i] // d)\n\
-    \        r += m * tmp\n        m *= M[i] // d\n    return r % m, m\n"
+    \ \u3092\u6C42\u3081\u308B\n# \u8FD4\u308A\u5024\uFF1A\u89E3 r, lcm(M) (r\u306F\
+    \u6761\u4EF6\u3092\u6E80\u305F\u3059\u6700\u5C0F\u5024\u306B\u306A\u3063\u3066\
+    \u308B)\ndef chineseRem(B: list[int], M: list[int]) -> tuple[int, int]:\n    assert\
+    \ len(B) == len(M)\n    n = len(B)\n    r = 0\n    m = 1\n    for i in range(n):\n\
+    \        d, p, q = extGCD(m, M[i])\n        if (B[i] - r) % d != 0:\n        \
+    \    return None, None  # \u89E3\u306A\u3057\n        tmp = (B[i] - r) // d *\
+    \ p % (M[i] // d)\n        r += m * tmp\n        m *= M[i] // d\n    return r\
+    \ % m, m\n"
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/python/math/extGCD.py
   requiredBy: []
-  timestamp: '2026-11-17 18:24:35+09:00'
+  timestamp: '2026-12-10 18:39:06+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/python/math/extGCD.py

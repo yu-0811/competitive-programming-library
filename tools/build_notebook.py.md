@@ -80,14 +80,14 @@ data:
     \\usepackage[left=10mm,right=6mm,top=7mm,bottom=8mm,footskip=5mm]{geometry}\n\\\
     usepackage{luatexja-fontspec}\n\\setmainjfont{IPAexGothic}\n\\setsansjfont{IPAexGothic}\n\
     \\setmonojfont{IPAexGothic}\n\\usepackage{fvextra}\n\\makeatletter\n% Give empty\
-    \ source lines a 5 pt box and keep their line numbers.\n\\let\\NotebookCodeLine\\\
+    \ source lines a 4 pt box and keep their line numbers.\n\\let\\NotebookCodeLine\\\
     FV@ListProcessLine@Break\n\\def\\FV@ListProcessLine@Break#1{%\n  \\if\\relax\\\
     detokenize{#1}\\relax\n    \\hbox to \\hsize{\\kern\\leftmargin\\FV@LeftListNumber\n\
-    \      \\vrule width 0pt height 4pt depth 1pt\\hfil}%\n    \\baselineskip\\z@\\\
+    \      \\vrule width 0pt height 3pt depth 1pt\\hfil}%\n    \\baselineskip\\z@\\\
     lineskip\\z@\n  \\else\n    \\NotebookCodeLine{#1}%\n  \\fi\n}\n\\makeatother\n\
     \n\\usepackage{xcolor}\n\\usepackage{fancyhdr}\n\\usepackage[hidelinks,unicode]{hyperref}\n\
     \\pagestyle{fancy}\n\\fancyhf{}\n\\renewcommand{\\headrulewidth}{0pt}\n\\fancyfoot[R]{\\\
-    fontsize{11}{13}\\selectfont\\thepage}\n\\setlength{\\columnsep}{7mm}\n\n\\makeatletter\n\
+    fontsize{11}{13}\\selectfont\\thepage}\n\\setlength{\\columnsep}{5mm}\n\n\\makeatletter\n\
     \\renewcommand\\section{\\@startsection{section}{1}{\\z@}\n  {-2.1ex plus -.5ex\
     \ minus -.2ex}{1.1ex plus .2ex}{\\normalfont\\Large\\bfseries}}\n\\renewcommand\\\
     subsection{\\@startsection{subsection}{2}{\\z@}\n  {-1.7ex plus -.4ex minus -.2ex}{.65ex\
@@ -96,23 +96,24 @@ data:
     \\@starttoc{toc}\n\\makeatother\n\"\"\"\n    with tempfile.TemporaryDirectory(prefix=\"\
     python-notebook-\") as directory:\n        work = Path(directory)\n        formatter\
     \ = LatexFormatter(\n            style=\"friendly\",\n            verboptions=r\"\
-    fontsize=\\fontsize{9}{9}\\selectfont,numbers=left,numbersep=3pt,breaklines=true,breakanywhere=true,tabsize=4\"\
+    fontsize=\\fontsize{9.5}{9.5}\\selectfont,numbers=left,numbersep=3pt,breaklines=true,breakanywhere=true,tabsize=4\"\
     ,\n        )\n        parts = [\n            preamble.replace(\n             \
     \   r\"\\begin{document}\",\n                formatter.get_style_defs() + \"\\\
     n\" + r\"\\begin{document}\",\n            )\n        ]\n        category = None\n\
-    \        for path in files:\n            if path.parent == source.parent:\n  \
-    \              relative = Path(path.name)\n                group = \"\u30E9\u30F3\
-    \u30C6\u30B9\"\n                lexer = BashLexer()\n            else:\n     \
-    \           relative = path.relative_to(source)\n                group = relative.parent.as_posix()\n\
-    \                if group in {\".\", \"gen\"}:\n                    group = \"\
-    Templates, gen\"\n                lexer = PythonLexer()\n            if group\
-    \ != category:\n                category = group\n                parts.append(\n\
-    \                    r\"\\section{\"\n                    + escape(group)\n  \
-    \                  + \"}\\n\"\n                )\n            title = path.name\n\
-    \            if relative.as_posix() in PARTIAL_CLASSES:\n                title\
-    \ += \"\uFF08\u5DEE\u5206\uFF09\"\n            parts.append(r\"\\subsection{\"\
-    \ + escape(title) + \"}\\n\")\n            # Pygments escapes TeX characters;\
-    \ source code is never executed.\n            parts.append(\n                highlight(notebook_code(path,\
+    \        template_group = \"Templates, gen, \u30E9\u30F3\u30C6\u30B9\"\n     \
+    \   for path in files:\n            if path.parent == source.parent:\n       \
+    \         relative = Path(path.name)\n                group = template_group\n\
+    \                lexer = BashLexer()\n            else:\n                relative\
+    \ = path.relative_to(source)\n                group = relative.parent.as_posix()\n\
+    \                if group in {\".\", \"gen\"}:\n                    group = template_group\n\
+    \                lexer = PythonLexer()\n            if group != category:\n  \
+    \              category = group\n                parts.append(\n             \
+    \       r\"\\section{\"\n                    + escape(group)\n               \
+    \     + \"}\\n\"\n                )\n            title = path.name\n         \
+    \   if relative.as_posix() in PARTIAL_CLASSES:\n                title += \"\uFF08\
+    \u5DEE\u5206\uFF09\"\n            parts.append(r\"\\subsection{\" + escape(title)\
+    \ + \"}\\n\")\n            # Pygments escapes TeX characters; source code is never\
+    \ executed.\n            parts.append(\n                highlight(notebook_code(path,\
     \ relative), lexer, formatter)\n            )\n        parts.append(r\"\\end{document}\"\
     )\n        (work / \"notebook.tex\").write_text(\"\".join(parts), encoding=\"\
     utf-8\")\n        # Lay out the table of contents before reading its updated page\
@@ -135,7 +136,7 @@ data:
   isVerificationFile: false
   path: tools/build_notebook.py
   requiredBy: []
-  timestamp: '2026-11-30 11:32:19+09:00'
+  timestamp: '2026-12-01 12:53:11+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tools/build_notebook.py
