@@ -31,7 +31,7 @@ def modlin(a, b, m) -> int:
 
 # 中国剰余定理
 # x ≡ B[i] (mod M[i]) を満たす x ≡ r (mod lcm(M)) を求める
-# 返り値：解 r, lcm(M)
+# 返り値：解 r, lcm(M) (rは条件を満たす最小値になってる)
 def chineseRem(B: list[int], M: list[int]) -> tuple[int, int]:
     assert len(B) == len(M)
     n = len(B)
