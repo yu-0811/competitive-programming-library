@@ -4,26 +4,40 @@
 
 def main():
     N = int(readline())
-    values = list(map(int, readline().split()))
+
+    # 状態の上位ビットに総和、下位ビットに頂点数を格納する。
+    # 頂点数は併合後も N 以下なので、加算で上位ビットに繰り上がらない。
+    count_bits = N.bit_length()
+    count_mask = (1 << count_bits) - 1
+    packed_mod = mod << count_bits
+    vertex_state = [(value << count_bits) | 1 for value in map(int, readline().split())]
+
+    # 辺の係数も、どちらも mod 未満なので一つの整数に格納する。
+    coefficient_bits = mod.bit_length()
+    coefficient_mask = (1 << coefficient_bits) - 1
     g = [[] for _ in range(N)]
     for _ in range(N - 1):
         u, v, b, c = map(int, readline().split())
-        g[u].append((v, (b, c)))
-        g[v].append((u, (b, c)))
+        weight = (b << coefficient_bits) | c
+        g[u].append((v, weight))
+        g[v].append((u, weight))
 
-    # 状態は (値の総和, 頂点数)。
     def merge(a, b):
-        return ((a[0] + b[0]) % mod, a[1] + b[1])
+        return (a + b) % packed_mod
 
     def add_vertex(x, v):
-        return ((x[0] + values[v]) % mod, x[1] + 1)
+        return (x + vertex_state[v]) % packed_mod
 
-    def add_edge(x, w):
-        b, c = w
-        return ((b * x[0] + c * x[1]) % mod, x[1])
+    def add_edge(x, weight):
+        b = weight >> coefficient_bits
+        c = weight & coefficient_mask
+        total = x >> count_bits
+        count = x & count_mask
+        total = (b * total + c * count) % mod
+        return (total << count_bits) | count
 
-    dp = rerooting(g, (0, 0), merge, add_vertex, add_edge)
-    print(*(x[0] for x in dp))
+    ans = rerooting(g, 0, merge, add_vertex, add_edge, return_subtrees=False)
+    print(" ".join([str(x >> count_bits) for x in ans]))
 
 
 if __name__ == "__main__":

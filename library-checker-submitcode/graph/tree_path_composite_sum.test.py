@@ -105,23 +105,28 @@ def column_storage(n, initial):
     return _TupleColumns(n, initial)
 
 
-def rerooting(g, e, merge, add_vertex, add_edge, *, storage=_list_storage):
+def rerooting(
+    g, e, merge, add_vertex, add_edge, *, storage=_list_storage, return_subtrees=True
+):
     """
     merge は結合的で、e はその単位元。各頂点では g[v] の順に併合する。
     storage(n, e) は e で初期化された長さ n の格納先を作る。
     格納先は整数の添字で状態を読み書きできるものを使う。
 
-    戻り値：
+    デフォルトでは (ans, sub_down, sub_up) を返す。
+    return_subtrees=False の場合は ans だけを返す。
       ans[r] = r を根としたときの木全体の dp の状態
       sub_down[v] = 頂点 0 を根としたとき、辺 (parent[v], v) を切ったときの v 側部分木の dp の状態
       sub_up[v] = 頂点 0 を根としたとき、辺 (parent[v], v) を切ったときの親側部分木の dp の状態
       sub_down[0] と sub_up[0] は e
     """
     n = len(g)
+    ans = storage(n, e)
     if n == 1:
-        ans = storage(1, e)
         ans[0] = add_vertex(e, 0)
-        return ans, storage(1, e), storage(1, e)
+        if return_subtrees:
+            return ans, storage(1, e), storage(1, e)
+        return ans
 
     parent = [-1] * n
     order = [0]
@@ -132,9 +137,8 @@ def rerooting(g, e, merge, add_vertex, add_edge, *, storage=_list_storage):
                 parent[u] = v
                 order.append(u)
 
-    # sub_down[v]：v 側部分木そのものの状態。down[v]：そこから辺を渡って親へ届く情報。
-    sub_down = storage(n, e)
-    down = storage(n, e)
+    # ここでは ans[v] に v から親へ辺を渡って届く値を格納する。
+    sub_down = storage(n, e) if return_subtrees else None
     for v in order[:0:-1]:
         row = g[v]
         degree = len(row)
@@ -146,9 +150,9 @@ def rerooting(g, e, merge, add_vertex, add_edge, *, storage=_list_storage):
             if degree == 2:
                 (u, parent_edge), (other, w) = row
                 if u == p:
-                    x = down[other]
+                    x = ans[other]
                 else:
-                    x = down[u]
+                    x = ans[u]
                     parent_edge = w
             else:
                 x = e
@@ -156,15 +160,15 @@ def rerooting(g, e, merge, add_vertex, add_edge, *, storage=_list_storage):
                     if u == p:
                         parent_edge = w
                     else:
-                        value = down[u]
+                        value = ans[u]
                         x = value if x is e else merge(x, value)
-        sub_down[v] = x = add_vertex(x, v)
-        down[v] = add_edge(x, parent_edge)
+        x = add_vertex(x, v)
+        if sub_down is not None:
+            sub_down[v] = x
+        ans[v] = add_edge(x, parent_edge)
 
-    # sub_up[v]：親側部分木そのものの状態。
-    # ans[v] は計算前は親側から v へ届く情報、計算後は v を根とする答え。
-    sub_up = storage(n, e)
-    ans = storage(n, e)
+    # 親の処理で ans[v] に親側から届く値を書き、v の処理で答えに置き換える。
+    sub_up = storage(n, e) if return_subtrees else None
     for v in order:
         incoming, row = ans[v], g[v]
         degree = len(row)
@@ -173,8 +177,10 @@ def rerooting(g, e, merge, add_vertex, add_edge, *, storage=_list_storage):
                 ans[v] = add_vertex(incoming, v)
             else:
                 u, w = row[0]
-                ans[v] = add_vertex(down[u], v)
-                sub_up[u] = x = add_vertex(e, v)
+                ans[v] = add_vertex(ans[u], v)
+                x = add_vertex(e, v)
+                if sub_up is not None:
+                    sub_up[u] = x
                 ans[u] = add_edge(x, w)
             continue
 
@@ -183,44 +189,54 @@ def rerooting(g, e, merge, add_vertex, add_edge, *, storage=_list_storage):
             (u, w), (other, other_w) = row
             if u == p:
                 u, w = other, other_w
-                x = merge(incoming, down[u])
+                x = merge(incoming, ans[u])
             else:
-                x = merge(down[u], incoming)
+                x = merge(ans[u], incoming)
             ans[v] = add_vertex(x, v)
-            sub_up[u] = x = add_vertex(incoming, v)
+            x = add_vertex(incoming, v)
+            if sub_up is not None:
+                sub_up[u] = x
             ans[u] = add_edge(x, w)
             continue
 
         # right[i] は row[i] より右にある辺から届く値を併合したもの。
         right = [e] * (degree - 1)
         u, _ = row[-1]
-        suffix = incoming if u == p else down[u]
+        suffix = incoming if u == p else ans[u]
         for i in range(degree - 2, 0, -1):
             right[i] = suffix
             u, _ = row[i]
-            value = incoming if u == p else down[u]
+            value = incoming if u == p else ans[u]
             suffix = merge(value, suffix)
 
         u, w = row[0]
-        left = incoming if u == p else down[u]
+        left = incoming if u == p else ans[u]
         ans[v] = add_vertex(merge(left, suffix), v)
         if u != p:
-            sub_up[u] = x = add_vertex(suffix, v)
+            x = add_vertex(suffix, v)
+            if sub_up is not None:
+                sub_up[u] = x
             ans[u] = add_edge(x, w)
         for i in range(1, degree - 1):
             u, w = row[i]
             if u == p:
                 value = incoming
             else:
-                sub_up[u] = x = add_vertex(merge(left, right[i]), v)
+                value = ans[u]  # 子から届いた値を上書き前に読む。
+                x = add_vertex(merge(left, right[i]), v)
+                if sub_up is not None:
+                    sub_up[u] = x
                 ans[u] = add_edge(x, w)
-                value = down[u]
             left = merge(left, value)
         u, w = row[-1]
         if u != p:
-            sub_up[u] = x = add_vertex(left, v)
+            x = add_vertex(left, v)
+            if sub_up is not None:
+                sub_up[u] = x
             ans[u] = add_edge(x, w)
-    return ans, sub_down, sub_up
+    if return_subtrees:
+        return ans, sub_down, sub_up
+    return ans
 
 
 # 情報 a と b を累積する
@@ -243,31 +259,47 @@ def rerooting(g, e, merge, add_vertex, add_edge, *, storage=_list_storage):
 # ans, down, up = rerooting(G, e, merge, add_vertex, add_edge)
 # 2以上なら
 # ans, down, up = rerooting(G, e, merge, add_vertex, add_edge, storage=column_storage)
+# 答えだけが必要なら
+# ans = rerooting(G, e, merge, add_vertex, add_edge, return_subtrees=False)
 # END LIBRARY
 
 
 def main():
     N = int(readline())
-    values = list(map(int, readline().split()))
+
+    # 状態の上位ビットに総和、下位ビットに頂点数を格納する。
+    # 頂点数は併合後も N 以下なので、加算で上位ビットに繰り上がらない。
+    count_bits = N.bit_length()
+    count_mask = (1 << count_bits) - 1
+    packed_mod = mod << count_bits
+    vertex_state = [(value << count_bits) | 1 for value in map(int, readline().split())]
+
+    # 辺の係数も、どちらも mod 未満なので一つの整数に格納する。
+    coefficient_bits = mod.bit_length()
+    coefficient_mask = (1 << coefficient_bits) - 1
     g = [[] for _ in range(N)]
     for _ in range(N - 1):
         u, v, b, c = map(int, readline().split())
-        g[u].append((v, (b, c)))
-        g[v].append((u, (b, c)))
+        weight = (b << coefficient_bits) | c
+        g[u].append((v, weight))
+        g[v].append((u, weight))
 
-    # 状態は (値の総和, 頂点数)。
     def merge(a, b):
-        return ((a[0] + b[0]) % mod, a[1] + b[1])
+        return (a + b) % packed_mod
 
     def add_vertex(x, v):
-        return ((x[0] + values[v]) % mod, x[1] + 1)
+        return (x + vertex_state[v]) % packed_mod
 
-    def add_edge(x, w):
-        b, c = w
-        return ((b * x[0] + c * x[1]) % mod, x[1])
+    def add_edge(x, weight):
+        b = weight >> coefficient_bits
+        c = weight & coefficient_mask
+        total = x >> count_bits
+        count = x & count_mask
+        total = (b * total + c * count) % mod
+        return (total << count_bits) | count
 
-    dp = rerooting(g, (0, 0), merge, add_vertex, add_edge)
-    print(*(x[0] for x in dp))
+    ans = rerooting(g, 0, merge, add_vertex, add_edge, return_subtrees=False)
+    print(" ".join([str(x >> count_bits) for x in ans]))
 
 
 if __name__ == "__main__":
