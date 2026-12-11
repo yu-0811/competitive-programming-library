@@ -1,6 +1,78 @@
 ---
 data:
   libraryCategories:
+  - name: algorithm_library/codon/data_structure
+    pages:
+    - icon: ':warning:'
+      path: algorithm_library/codon/data_structure/BIT.py
+      title: algorithm_library/codon/data_structure/BIT.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/data_structure/CartesianTree.py
+      title: algorithm_library/codon/data_structure/CartesianTree.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/data_structure/DisjointSparseTable.py
+      title: algorithm_library/codon/data_structure/DisjointSparseTable.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/data_structure/Segtree.py
+      title: algorithm_library/codon/data_structure/Segtree.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/data_structure/SparseTable.py
+      title: algorithm_library/codon/data_structure/SparseTable.py
+  - name: algorithm_library/codon/graph
+    pages:
+    - icon: ':warning:'
+      path: algorithm_library/codon/graph/LCA.py
+      title: algorithm_library/codon/graph/LCA.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/graph/PotentialUnionFind.py
+      title: algorithm_library/codon/graph/PotentialUnionFind.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/graph/SCC.py
+      title: algorithm_library/codon/graph/SCC.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/graph/UnionFind.py
+      title: algorithm_library/codon/graph/UnionFind.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/graph/cycle_detect.py
+      title: algorithm_library/codon/graph/cycle_detect.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/graph/hungarian.py
+      title: algorithm_library/codon/graph/hungarian.py
+  - name: algorithm_library/codon/math
+    pages:
+    - icon: ':warning:'
+      path: algorithm_library/codon/math/MatrixPower.py
+      title: algorithm_library/codon/math/MatrixPower.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/math/PIE.py
+      title: algorithm_library/codon/math/PIE.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/math/mobius.py
+      title: algorithm_library/codon/math/mobius.py
+  - name: algorithm_library/codon/string
+    pages:
+    - icon: ':warning:'
+      path: algorithm_library/codon/string/RollingHash.py
+      title: algorithm_library/codon/string/RollingHash.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/string/SuffixArray.py
+      title: algorithm_library/codon/string/SuffixArray.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/string/Z_algo.py
+      title: algorithm_library/codon/string/Z_algo.py
+  - name: algorithm_library/codon/techniques
+    pages:
+    - icon: ':warning:'
+      path: algorithm_library/codon/techniques/2-SAT.py
+      title: algorithm_library/codon/techniques/2-SAT.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/techniques/Doubling.py
+      title: algorithm_library/codon/techniques/Doubling.py
+  - name: algorithm_library/codon
+    pages:
+    - icon: ':warning:'
+      path: algorithm_library/codon/template.py
+      title: algorithm_library/codon/template.py
   - name: algorithm_library/cpp
     pages:
     - icon: ':warning:'
@@ -57,6 +129,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/cpp/maxflow.cpp
       title: algorithm_library/cpp/maxflow.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp/template.cpp
+      title: algorithm_library/cpp/template.cpp
   - name: algorithm_library/cpp-from-py/data-structure
     pages:
     - icon: ':warning:'
@@ -206,6 +281,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/python/ICPCtemplate.py
       title: algorithm_library/python/ICPCtemplate.py
+    - icon: ':warning:'
+      path: algorithm_library/python/codon.py
+      title: algorithm_library/python/codon.py
     - icon: ':warning:'
       path: algorithm_library/python/template.py
       title: algorithm_library/python/template.py
