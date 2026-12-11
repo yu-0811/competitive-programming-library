@@ -52,12 +52,18 @@ data:
     \        ranks[v] = i\n    lcp, h = [0] * max(0, n - 1), 0\n    for i, r in enumerate(ranks):\n\
     \        h = max(0, h - 1)\n        if r:\n            j = sa[r - 1]\n       \
     \     while j + h < n and s[i + h] == s[j + h]:\n                h += 1\n    \
-    \        lcp[r - 1] = h\n    return lcp\n"
+    \        lcp[r - 1] = h\n    return lcp\n\n\n# pattern \u4EE5\u4E0A\u306E\u63A5\
+    \u5C3E\u8F9E\u304C\u59CB\u307E\u308B\u9806\u4F4D\u3002\u6BD4\u8F03\u3059\u308B\
+    \u6DFB\u5B57\u306F\u30D0\u30A4\u30C8\u5358\u4F4D\u3002\ndef suffix_array_bisect(s:\
+    \ str, sa: list[int], pattern: str) -> int:\n    l, r = 0, len(sa)\n    while\
+    \ l < r:\n        m = (l + r) // 2\n        start = sa[m]\n        if s[start:start\
+    \ + len(pattern)] < pattern:\n            l = m + 1\n        else:\n         \
+    \   r = m\n    return l\n"
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/codon/string/SuffixArray.py
   requiredBy: []
-  timestamp: '2026-12-11 16:29:36+09:00'
+  timestamp: '2026-12-11 19:58:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/codon/string/SuffixArray.py

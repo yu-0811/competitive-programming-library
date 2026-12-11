@@ -20,18 +20,22 @@ data:
     \ if folded >= _ROLLING_HASH_MOD else folded\n\n\nclass RollingHash:\n    # \u6CD5\
     \u306F 2^61 - 1\u3002\u6BD4\u8F03\u3059\u308B\u6587\u5B57\u5217\u306B\u306F\u540C\
     \u3058\u5E95 2 <= base < 2^61 - 1 \u3092\u4F7F\u3046\u3002\n    def __init__(self,\
-    \ s: str, base: int = 1237):\n        n = len(s)\n        hashes = self.hashes\
-    \ = [0] * (n + 1)\n        powers = self.powers = [1] * (n + 1)\n        for i,\
-    \ c in enumerate(s):\n            hashes[i + 1] = _rolling_hash_mul_add(hashes[i],\
-    \ base, ord(c) + 1)\n            powers[i + 1] = _rolling_hash_mul_add(powers[i],\
-    \ base, 0)\n\n    def get_hash(self, l: int, r: int) -> int:  # [l, r)\n     \
-    \   value = self.hashes[r] - _rolling_hash_mul_add(self.hashes[l], self.powers[r\
+    \ s: str, base: int = 1237):\n        self.base = base\n        self.hashes =\
+    \ [0]\n        self.powers = [1]\n        self.reset(s)\n\n    # \u540C\u3058\u5E95\
+    \u306E\u6B21\u306E\u6587\u5B57\u5217\u306B\u5207\u308A\u66FF\u3048\u308B\u3002\
+    \u8A08\u7B97\u6E08\u307F\u306E\u5E95\u306E\u7D2F\u4E57\u3092\u518D\u5229\u7528\
+    \u3059\u308B\u3002\n    def reset(self, s: str):\n        n = len(s)\n       \
+    \ hashes = self.hashes = [0] * (n + 1)\n        powers, base = self.powers, self.base\n\
+    \        while len(powers) <= n:\n            powers.append(_rolling_hash_mul_add(powers[-1],\
+    \ base, 0))\n        for i, c in enumerate(s):\n            hashes[i + 1] = _rolling_hash_mul_add(hashes[i],\
+    \ base, ord(c) + 1)\n\n    def get_hash(self, l: int, r: int) -> int:  # [l, r)\n\
+    \        value = self.hashes[r] - _rolling_hash_mul_add(self.hashes[l], self.powers[r\
     \ - l], 0)\n        return value + _ROLLING_HASH_MOD if value < 0 else value\n"
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/codon/string/RollingHash.py
   requiredBy: []
-  timestamp: '2026-12-11 16:29:36+09:00'
+  timestamp: '2026-12-11 19:58:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/codon/string/RollingHash.py

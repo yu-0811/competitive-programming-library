@@ -50,12 +50,50 @@ data:
     \n    def get(s, p):\n        return s.prod(p, p + 1)\n\n    def prod0(s, r):\n\
     \        res = 0\n        while r:\n            res += s.d[r - 1]\n          \
     \  r &= r - 1\n        return res\n\n    def prod(s, l, r):\n        assert 0\
-    \ <= l <= r <= s.n\n        return s.prod0(r) - s.prod0(l)\n"
+    \ <= l <= r <= s.n\n        return s.prod0(r) - s.prod0(l)\n\n\nclass XorBIT:\
+    \  # 1\u70B9XOR\u533A\u9593XOR\n    def __init__(self, a):\n        d = self.d\
+    \ = a\n        n = self.n = len(d)\n        for i in range(n):\n            j\
+    \ = i | (i + 1)\n            if j < n:\n                d[j] ^= d[i]\n\n    def\
+    \ add(s, p, x):  # a[p] ^= x\n        assert 0 <= p < s.n\n        d = s.d\n \
+    \       while p < s.n:\n            d[p] ^= x\n            p |= p + 1\n\n    def\
+    \ set(s, p, x):\n        s.add(p, x ^ s.get(p))\n\n    def get(s, p):\n      \
+    \  return s.prod(p, p + 1)\n\n    def prod0(s, r):\n        res = 0\n        while\
+    \ r:\n            res ^= s.d[r - 1]\n            r &= r - 1\n        return res\n\
+    \n    def prod(s, l, r):\n        assert 0 <= l <= r <= s.n\n        return s.prod0(r)\
+    \ ^ s.prod0(l)\n\n\nclass ExtremumBIT:  # \u7247\u65B9\u5411\u306E\u66F4\u65B0\
+    \u3068\u533A\u9593\u6975\u5024\n    def __init__(self, a: list[int], maximize:\
+    \ bool):\n        self.maximize = maximize\n        self.e = -9223372036854775807\
+    \ - 1 if maximize else 9223372036854775807\n        self.a = a\n        n = self.n\
+    \ = len(a)\n        op = self.op\n        # \u5185\u90E8\u306F 1-indexed\u3002\
+    b0[i] \u306F i \u304C\u53F3\u7AEF\u3001b1[i] \u306F i \u304C\u5DE6\u7AEF\u3002\
+    \n        b0 = self.b0 = [self.e] + a\n        b1 = self.b1 = b0[:]\n        for\
+    \ i in range(1, n + 1):\n            j = i + (i & -i)\n            if j <= n:\n\
+    \                b0[j] = op(b0[j], b0[i])\n        for i in range(n, 0, -1):\n\
+    \            j = i & (i - 1)\n            if j:\n                b1[j] = op(b1[j],\
+    \ b1[i])\n\n    def cmp(s, a: int, b: int) -> bool:\n        return a > b if s.maximize\
+    \ else a < b\n\n    def op(s, a: int, b: int) -> int:\n        return a if s.cmp(a,\
+    \ b) else b\n\n    def set(s, p, x):\n        n = s.n\n        assert 0 <= p <\
+    \ n\n        a, b0, b1, cmp = s.a, s.b0, s.b1, s.cmp\n        y = a[p]\n     \
+    \   assert cmp(x, y) or x == y\n        a[p] = x\n        # \u89AA\u306F\u5B50\
+    \u306E\u533A\u9593\u3092\u542B\u3080\u306E\u3067\u3001\u6975\u5024\u304C\u5909\
+    \u308F\u3089\u306A\u3044\u6642\u70B9\u3067\u6B62\u3081\u308B\u3002\n        i\
+    \ = p + 1\n        while i <= n and cmp(x, b0[i]):\n            b0[i] = x\n  \
+    \          i += i & -i\n        i = p + 1\n        while i and cmp(x, b1[i]):\n\
+    \            b1[i] = x\n            i &= i - 1\n\n    def get(s, p):\n       \
+    \ assert 0 <= p < s.n\n        return s.a[p]\n\n    def prod0(s, r):\n       \
+    \ return s.prod(0, r)\n\n    def prod(s, l, r):\n        assert 0 <= l <= r <=\
+    \ s.n\n        res = s.e\n        if l == r:\n            return res\n       \
+    \ b0, b1, op = s.b0, s.b1, s.op\n        l += 1\n        while l < r:\n      \
+    \      j = l + (l & -l)\n            if j > r:\n                break\n      \
+    \      res = op(res, b1[l])\n            l = j\n        while l < r:\n       \
+    \     res = op(res, b0[r])\n            r &= r - 1\n        return op(res, s.a[l\
+    \ - 1])\n\n\ndef MinBIT(a: list[int]):\n    return ExtremumBIT(a, False)\n\n\n\
+    def MaxBIT(a: list[int]):\n    return ExtremumBIT(a, True)\n"
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/codon/data_structure/BIT.py
   requiredBy: []
-  timestamp: '2026-12-11 16:29:36+09:00'
+  timestamp: '2026-12-11 19:58:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/codon/data_structure/BIT.py
