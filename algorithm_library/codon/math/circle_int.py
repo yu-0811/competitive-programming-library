@@ -1,0 +1,106 @@
+# line_int.py と併用する。
+Circle = tuple[Point, int]
+
+
+def radius2(c: Circle) -> int:
+    assert c[1] >= 0
+    return c[1] * c[1]
+
+
+# 点 p と円 c の位置関係。-1: 内部, 0: 円周上, 1: 外部
+def point_circle_relation(p: Point, c: Circle) -> int:
+    return sgn(dist2(p, c[0]) - radius2(c))
+
+
+# 点 p が円 c の円周上にあるか
+def point_on_circle(p: Point, c: Circle) -> bool:
+    return point_circle_relation(p, c) == 0
+
+
+# 点 p が円 c の内部または円周上にあるか
+def point_in_circle(p: Point, c: Circle) -> bool:
+    return point_circle_relation(p, c) <= 0
+
+
+# 直線 l と円 c の交点数。ゼロ長直線の場合は assert で落とす
+def line_circle_intersection_count(l: Line, c: Circle) -> int:
+    v2 = norm(vec(l))
+    assert v2 > 0
+    cr = cross(sub(c[0], l[0]), vec(l))
+    x = Int[128](cr) * Int[128](cr) - Int[128](radius2(c)) * Int[128](v2)
+    if x > Int[128](0):
+        return 0
+    return 1 if x == Int[128](0) else 2
+
+
+# 直線 l と円 c が交わるか。接する場合も True
+def line_circle_intersect(l: Line, c: Circle) -> bool:
+    return line_circle_intersection_count(l, c) > 0
+
+
+# 線分 l と円 c の円周が交わるか。端点で接する場合も True
+def segment_circle_intersect(l: Line, c: Circle) -> bool:
+    r2 = radius2(c)
+    d0 = dist2(l[0], c[0])
+    d1 = dist2(l[1], c[0])
+    if l[0] == l[1]:
+        return d0 == r2
+    if d0 == r2 or d1 == r2:
+        return True
+    if d0 < r2 and d1 < r2:
+        return False
+    if (d0 < r2) != (d1 < r2):
+        return True
+
+    v = vec(l)
+    v2 = norm(v)
+    assert v2 > 0
+    if dot(sub(c[0], l[0]), v) < 0 or dot(sub(c[0], l[1]), mul(v, -1)) < 0:
+        return False
+    cr = cross(sub(c[0], l[0]), v)
+    return Int[128](cr) * Int[128](cr) <= Int[128](r2) * Int[128](v2)
+
+
+# 2円 c1, c2 の交点数。完全に一致する場合は -1 を返す
+def circle_intersection_count(c1: Circle, c2: Circle) -> int:
+    center1, radius1 = c1
+    center2, radius2_ = c2
+    assert radius1 >= 0 and radius2_ >= 0
+    d2 = dist2(center1, center2)
+    if d2 == 0:
+        return -1 if radius1 == radius2_ else 0
+
+    diff2 = abs(radius1 - radius2_) ** 2
+    sum2 = (radius1 + radius2_) ** 2
+    if d2 < diff2 or sum2 < d2:
+        return 0
+    if d2 == diff2 or d2 == sum2:
+        return 1
+    return 2
+
+
+# 2円 c1, c2 の円周が交わるか。完全に一致する場合も True
+def circle_intersect(c1: Circle, c2: Circle) -> bool:
+    return circle_intersection_count(c1, c2) != 0
+
+
+# 2円 c1, c2 の共通接線の本数。完全に一致する場合は -1 を返す
+def common_tangent_count(c1: Circle, c2: Circle) -> int:
+    center1, radius1 = c1
+    center2, radius2_ = c2
+    assert radius1 >= 0 and radius2_ >= 0
+    d2 = dist2(center1, center2)
+    if d2 == 0 and radius1 == radius2_:
+        return -1
+
+    diff2 = abs(radius1 - radius2_) ** 2
+    sum2 = (radius1 + radius2_) ** 2
+    if d2 < diff2:
+        return 0
+    if d2 == diff2:
+        return 1
+    if d2 < sum2:
+        return 2
+    if d2 == sum2:
+        return 3
+    return 4

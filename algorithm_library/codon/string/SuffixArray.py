@@ -78,3 +78,16 @@ def lcp_array(s: str, sa: list[int]) -> list[int]:
                 h += 1
             lcp[r - 1] = h
     return lcp
+
+
+# pattern 以上の接尾辞が始まる順位。比較する添字はバイト単位。
+def suffix_array_bisect(s: str, sa: list[int], pattern: str) -> int:
+    l, r = 0, len(sa)
+    while l < r:
+        m = (l + r) // 2
+        start = sa[m]
+        if s[start:start + len(pattern)] < pattern:
+            l = m + 1
+        else:
+            r = m
+    return l
