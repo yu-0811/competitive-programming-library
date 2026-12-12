@@ -62,7 +62,7 @@ if __name__ == "__main__":
 
 ## 追加済みの提出コード
 
-39 個のライブラリを、38 問・53 本の提出コードで確認できます。
+40 個のライブラリを、40 問・56 本の提出コードで確認できます。
 同じ問題に複数の実装を用意しているものもあります。
 
 | ライブラリ | 提出コード | Library Checker 問題 |
@@ -119,6 +119,9 @@ if __name__ == "__main__":
 | `math/factorization.py`（素数フラグ表・大きいケースは奇数の篩） | [math/enumerate_primes_eratosthenes.test.py](math/enumerate_primes_eratosthenes.test.py) | [Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) |
 | `math/AngularSort.py` + `techniques/CmpSort.py` | [math/sort_points_by_argument.test.py](math/sort_points_by_argument.test.py) | [Sort Points by Argument](https://judge.yosupo.jp/problem/sort_points_by_argument) |
 | `techniques/2-SAT.py` | [techniques/two_sat.test.py](techniques/two_sat.test.py) | [2 Sat](https://judge.yosupo.jp/problem/two_sat) |
+| `techniques/TupleSort.py`（先頭1成分） | [data_structure/associative_array.test.py](data_structure/associative_array.test.py) | [Associative Array](https://judge.yosupo.jp/problem/associative_array) |
+| `techniques/TupleSort.py`（先頭2成分） + `data_structure/BIT.py` | [data_structure/rectangle_sum.test.py](data_structure/rectangle_sum.test.py) | [Rectangle Sum](https://judge.yosupo.jp/problem/rectangle_sum) |
+| `techniques/TupleSort.py`（全3成分） | [data_structure/static_range_frequency_tuple_sort.test.py](data_structure/static_range_frequency_tuple_sort.test.py) | [Static Range Frequency](https://judge.yosupo.jp/problem/static_range_frequency) |
 | `techniques/Compression.py` + `data_structure/BIT.py`（Mo テンプレートの具体化） | [techniques/static_range_inversions_query.test.py](techniques/static_range_inversions_query.test.py) | [Static Range Inversions Query](https://judge.yosupo.jp/problem/static_range_inversions_query) |
 
 ## ローカルでの確認

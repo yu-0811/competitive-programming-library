@@ -704,6 +704,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/python/techniques/RunLengthCompression.py
       title: algorithm_library/python/techniques/RunLengthCompression.py
+    - icon: ':warning:'
+      path: algorithm_library/python/techniques/TupleSort.py
+      title: algorithm_library/python/techniques/TupleSort.py
   - name: heuristic_library/cpp
     pages:
     - icon: ':warning:'
@@ -752,6 +755,9 @@ data:
   - name: library-checker-submitcode/src/data_structure
     pages:
     - icon: ':warning:'
+      path: library-checker-submitcode/src/data_structure/associative_array.py
+      title: library-checker-submitcode/src/data_structure/associative_array.py
+    - icon: ':warning:'
       path: library-checker-submitcode/src/data_structure/cartesian_tree.py
       title: library-checker-submitcode/src/data_structure/cartesian_tree.py
     - icon: ':warning:'
@@ -794,11 +800,17 @@ data:
       path: library-checker-submitcode/src/data_structure/range_affine_range_sum_tuple.py
       title: library-checker-submitcode/src/data_structure/range_affine_range_sum_tuple.py
     - icon: ':warning:'
+      path: library-checker-submitcode/src/data_structure/rectangle_sum.py
+      title: library-checker-submitcode/src/data_structure/rectangle_sum.py
+    - icon: ':warning:'
       path: library-checker-submitcode/src/data_structure/static_range_frequency.py
       title: library-checker-submitcode/src/data_structure/static_range_frequency.py
     - icon: ':warning:'
       path: library-checker-submitcode/src/data_structure/static_range_frequency_positions.py
       title: library-checker-submitcode/src/data_structure/static_range_frequency_positions.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/src/data_structure/static_range_frequency_tuple_sort.py
+      title: library-checker-submitcode/src/data_structure/static_range_frequency_tuple_sort.py
     - icon: ':warning:'
       path: library-checker-submitcode/src/data_structure/static_range_sum.py
       title: library-checker-submitcode/src/data_structure/static_range_sum.py
@@ -1010,6 +1022,9 @@ data:
   - name: library-checker-submitcode/data_structure
     pages:
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/data_structure/associative_array.test.py
+      title: library-checker-submitcode/data_structure/associative_array.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/data_structure/cartesian_tree.test.py
       title: library-checker-submitcode/data_structure/cartesian_tree.test.py
     - icon: ':heavy_check_mark:'
@@ -1052,11 +1067,17 @@ data:
       path: library-checker-submitcode/data_structure/range_affine_range_sum_tuple.test.py
       title: library-checker-submitcode/data_structure/range_affine_range_sum_tuple.test.py
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/data_structure/rectangle_sum.test.py
+      title: library-checker-submitcode/data_structure/rectangle_sum.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/data_structure/static_range_frequency.test.py
       title: library-checker-submitcode/data_structure/static_range_frequency.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/data_structure/static_range_frequency_positions.test.py
       title: library-checker-submitcode/data_structure/static_range_frequency_positions.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/data_structure/static_range_frequency_tuple_sort.test.py
+      title: library-checker-submitcode/data_structure/static_range_frequency_tuple_sort.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/data_structure/static_range_sum.test.py
       title: library-checker-submitcode/data_structure/static_range_sum.test.py
