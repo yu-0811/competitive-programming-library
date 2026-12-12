@@ -109,6 +109,10 @@
 
 ## techniques
 
+- TupleSort.py
+    - 2・3要素タプルを先頭 k 成分の辞書順で安定ソート。整数キーは PyPy 向けの基数ソートで処理
+    - [使い方・PyPy での速度測定](documents/algo_library/techniques/TupleSort.md)
+
 - CmpSort.py
     - 任意の比較関数を直接渡せる安定ソート。入力リストを並べ替えて返す
     - [使い方・PyPy での速度測定](documents/algo_library/techniques/CmpSort.md)
