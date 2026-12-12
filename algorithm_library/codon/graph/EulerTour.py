@@ -1,4 +1,43 @@
-# BIT.py と template.py の bit_length を使う。
+def _euler_tour_bit_length(n: int) -> int:
+    return 64 - n.__ctlz__()
+
+
+class _EulerTourBIT:  # 1点加算区間和
+    def __init__(self):
+        self.d: list[int] = []
+        self.n = 0
+
+    def _build(s, a):
+        d = s.d = a
+        n = s.n = len(d)
+        for i in range(n):
+            j = i | (i + 1)
+            if j < n:
+                d[j] += d[i]
+
+    def add(s, p, x):
+        assert 0 <= p < s.n
+        d = s.d
+        while p < s.n:
+            d[p] += x
+            p |= p + 1
+
+    def set(s, p, x):
+        s.add(p, x - s.get(p))
+
+    def get(s, p):
+        return s.prod(p, p + 1)
+
+    def prod0(s, r):
+        res = 0
+        while r:
+            res += s.d[r - 1]
+            r &= r - 1
+        return res
+
+    def prod(s, l, r):
+        assert 0 <= l <= r <= s.n
+        return s.prod0(r) - s.prod0(l)
 
 
 class EulerTour:
@@ -14,7 +53,7 @@ class EulerTour:
         self.es: list[int] = []
         self.depth: list[int] = []
         self.root = 0
-        self.fen = BIT([0][:0])
+        self.fen = _EulerTourBIT()
         self.lca_tab: list[list[int]] = []
         self.rank: list[int] = []
         self.order: list[int] = []
@@ -27,13 +66,8 @@ class EulerTour:
         s.G[v].append((u, w, s.m))
 
     def _build_fentree(s):
+        s.fen._build(s.ws[:])
         s.has_fen = True
-        n = s.fen.n = len(s.ws)
-        d = s.fen.d = s.ws[:]
-        for i in range(n):
-            j = i | (i + 1)
-            if j < n:
-                d[j] += d[i]
 
     def _build_lca(s):
         s.has_lca = True
@@ -44,7 +78,7 @@ class EulerTour:
         # 行きがけ順で u<v なら、区間 (u,v] の親の最小順位が LCA。
         a = [rank[abs(s.vs[s._in[v] - 1])] for v in order[1:]]
         tab = s.lca_tab = [a]
-        for k in range(bit_length(len(a)) - 1):
+        for k in range(_euler_tour_bit_length(len(a)) - 1):
             prev = tab[-1]
             row = prev[1 << k :]
             for i in range(len(row)):
@@ -106,7 +140,7 @@ class EulerTour:
         if not s.has_lca:
             s._build_lca()
         l, r = s.rank[u], s.rank[v]
-        k = bit_length(r - l) - 1
+        k = _euler_tour_bit_length(r - l) - 1
         row = s.lca_tab[k]
         return s.order[min(row[l], row[r - (1 << k)])]
 
