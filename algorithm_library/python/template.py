@@ -1,4 +1,5 @@
 # library: https://github.com/yu-0811/competitive-programming-library
+# memo: https://amethyst-offer-c50.notion.site/58310f389ad34156bdfe2a3530056035?source=copy_link
 import sys,math;sys.setrecursionlimit(10**8)
 # import pypyjit
 # pypyjit.set_param('max_unroll_recursion=-1')
