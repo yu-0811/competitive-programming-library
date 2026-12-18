@@ -5,6 +5,7 @@ INF = 10**18
 
 Point = tuple[float, float]
 Line = tuple[Point, Point]
+LineABC = tuple[float, float, float]  # ax + by + c = 0
 
 
 # 補助関数
@@ -111,6 +112,26 @@ def ccw(a: Point, b: Point, c: Point) -> int:
 # /////////////////////////////////////////////
 
 
+# 異なる 2 点を通る直線を係数形式に変換する
+def line_to_abc(l: Line) -> LineABC:
+    assert not point_eq(*l)
+    dx, dy = vec(l)
+    return dy, -dx, -cross(l[0], l[1])
+
+
+# ax + by + c = 0 を直線上の 2 点に変換する
+def line_from_abc(a: float, b: float, c: float) -> Line:
+    assert a != 0 or b != 0
+    # 絶対値の大きい係数で割り、切片の大きさに合わせて 2 点を離す
+    if abs(a) > abs(b):
+        x = -c / a
+        t = max(1.0, abs(x))
+        return (x, 0.0), (x - (b / a) * t, t)
+    y = -c / b
+    t = max(1.0, abs(y))
+    return (0.0, y), (t, y - (a / b) * t)
+
+
 # 点 p が直線 l 上にあるか
 def point_on_line(p: Point, l: Line) -> bool:
     return abs(cross(sub(p, l[0]), vec(l))) < eps
@@ -119,6 +140,20 @@ def point_on_line(p: Point, l: Line) -> bool:
 # 点 p が線分 l 上にあるか
 def point_on_segment(p: Point, l: Line) -> bool:
     return point_on_line(p, l) and dot(sub(p, l[0]), sub(p, l[1])) < eps
+
+
+# 異なる 2 点 p, q を結ぶ線分の垂直二等分線を、中点と直線上のもう 1 点で返す
+def perpendicular_bisector(p: Point, q: Point) -> Line:
+    assert not point_eq(p, q)
+    m = mul(add(p, q), 0.5)
+    return m, add(m, rotate90(sub(q, p)))
+
+
+# 異なる 2 点 p, q を結ぶ線分の垂直二等分線を係数形式で返す
+def perpendicular_bisector_abc(p: Point, q: Point) -> LineABC:
+    assert not point_eq(p, q)
+    d = sub(q, p)
+    return d[0], d[1], -dot(d, mul(add(p, q), 0.5))
 
 
 # 点 p から直線 l へ下ろした垂線の足
@@ -155,6 +190,26 @@ def is_parallel(l1: Line, l2: Line) -> bool:
 # 2直線が直交するか
 def is_orthogonal(l1: Line, l2: Line) -> bool:
     return abs(dot(vec(l1), vec(l2))) < eps
+
+
+# 2直線が共通点を持つか。一致する場合も True
+def line_intersect(l1: Line, l2: Line) -> bool:
+    return not is_parallel(l1, l2) or point_on_line(l1[0], l2)
+
+
+# 係数形式の 2 直線が共通点を持つか。一致する場合も True
+def line_intersect_abc(l1: LineABC, l2: LineABC) -> bool:
+    a, b, c = l1
+    d, e, f = l2
+    # 係数の倍率に依存しないよう、法線の長さを 1 に揃える
+    u, v = math.hypot(a, b), math.hypot(d, e)
+    assert u > 0 and v > 0
+    a, b, c = a / u, b / u, c / u
+    d, e, f = d / v, e / v, f / v
+    if abs(a * e - b * d) >= eps:
+        return True
+    offset = c - f if a * d + b * e > 0 else c + f
+    return abs(offset) < eps
 
 
 # 2直線の交点。平行な場合は assert で落とす

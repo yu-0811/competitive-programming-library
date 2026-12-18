@@ -1,5 +1,9 @@
+from math import gcd
+from typing import Optional
+
 Point = tuple[int, int]
 Line = tuple[Point, Point]
+LineABC = tuple[int, int, int]  # ax + by + c = 0
 
 
 # 符号を返す。正: 1, 負: -1, 0: 0
@@ -81,9 +85,48 @@ def ccw(a: Point, b: Point, c: Point) -> int:
     return 0
 
 
+# 異なる 2 点を通る直線を係数形式に変換する
+def line_to_abc(l: Line) -> LineABC:
+    assert not point_eq(*l)
+    dx, dy = vec(l)
+    return dy, -dx, -cross(l[0], l[1])
+
+
+# 同一直線が同じタプルになるよう、係数を互いに素にして最初の非零係数を正にする
+def normalize_line_abc(l: LineABC) -> LineABC:
+    a, b, c = l
+    assert a != 0 or b != 0
+    g = gcd(a, b, c)
+    if a < 0 or (a == 0 and b < 0):
+        g = -g
+    return a // g, b // g, c // g
+
+
+# ax + by + c = 0 を直線上の 2 格子点に変換する。格子点がなければ None
+def line_from_abc(a: int, b: int, c: int) -> Optional[Line]:
+    g = gcd(a, b)
+    assert g != 0
+    if c % g != 0:
+        return None
+    a, b, c = a // g, b // g, c // g
+    if b == 0:
+        x = -c // a
+        return (x, 0), (x, 1)
+    # ax ≡ -c (mod |b|) を解き、方向ベクトル (b, -a) だけ移動する
+    x = -c * pow(a, -1, abs(b)) % abs(b)
+    y = (-c - a * x) // b
+    return (x, y), (x + b, y - a)
+
+
 # 点 p が直線 l 上にあるか
 def point_on_line(p: Point, l: Line) -> bool:
     return cross(sub(p, l[0]), vec(l)) == 0
+
+
+# 点 p が係数形式の直線 l 上にあるか
+def point_on_line_abc(p: Point, l: LineABC) -> bool:
+    a, b, c = l
+    return a * p[0] + b * p[1] + c == 0
 
 
 # 点 p が線分 l 上にあるか
@@ -91,14 +134,46 @@ def point_on_segment(p: Point, l: Line) -> bool:
     return point_on_line(p, l) and dot(sub(p, l[0]), sub(p, l[1])) <= 0
 
 
+# 異なる 2 点 p, q を結ぶ線分の垂直二等分線 ax + by + c = 0 の (a, b, c) を返す
+# 直線上に格子点がない場合もあるため、整数係数で表す
+def perpendicular_bisector_abc(p: Point, q: Point) -> LineABC:
+    assert not point_eq(p, q)
+    dx, dy = sub(q, p)
+    return 2 * dx, 2 * dy, norm(p) - norm(q)
+
+
 # 2直線が平行か
 def is_parallel(l1: Line, l2: Line) -> bool:
     return cross(vec(l1), vec(l2)) == 0
 
 
+# 係数形式の 2 直線が平行か
+def is_parallel_abc(l1: LineABC, l2: LineABC) -> bool:
+    return l1[0] * l2[1] == l1[1] * l2[0]
+
+
 # 2直線が直交するか
 def is_orthogonal(l1: Line, l2: Line) -> bool:
     return dot(vec(l1), vec(l2)) == 0
+
+
+# 係数形式の 2 直線が直交するか
+def is_orthogonal_abc(l1: LineABC, l2: LineABC) -> bool:
+    return l1[0] * l2[0] + l1[1] * l2[1] == 0
+
+
+# 2直線が共通点を持つか。一致する場合も True
+def line_intersect(l1: Line, l2: Line) -> bool:
+    return not is_parallel(l1, l2) or point_on_line(l1[0], l2)
+
+
+# 係数形式の 2 直線が共通点を持つか。一致する場合も True
+def line_intersect_abc(l1: LineABC, l2: LineABC) -> bool:
+    if not is_parallel_abc(l1, l2): # 同一直線なら
+        return True
+    a, b, c = l1
+    d, e, f = l2
+    return a * f == c * d and b * f == c * e
 
 
 # 2線分が交差するか。端点で接する場合も True
