@@ -62,7 +62,7 @@ if __name__ == "__main__":
 
 ## 追加済みの提出コード
 
-40 個のライブラリを、40 問・56 本の提出コードで確認できます。
+41 個のライブラリを、40 問・57 本の提出コードで確認できます。
 同じ問題に複数の実装を用意しているものもあります。
 
 | ライブラリ | 提出コード | Library Checker 問題 |
@@ -84,6 +84,7 @@ if __name__ == "__main__":
 | `data_structure/TupleHeap.py`（距離だけで比較） | [graph/shortest_path_tuple_heap.test.py](graph/shortest_path_tuple_heap.test.py) | [Shortest Path](https://judge.yosupo.jp/problem/shortest_path) |
 | `data_structure/BIT.py` | [data_structure/point_add_range_sum_bit.test.py](data_structure/point_add_range_sum_bit.test.py) | [Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) |
 | `data_structure/BIT.py` | [data_structure/predecessor_problem_bit.test.py](data_structure/predecessor_problem_bit.test.py) | [Predecessor Problem](https://judge.yosupo.jp/problem/predecessor_problem) |
+| `data_structure/Deque.py` | [data_structure/deque.test.py](data_structure/deque.test.py) | [Deque](https://judge.yosupo.jp/problem/deque) |
 | `data_structure/BucketList.py` | [data_structure/deque_bucket_list.test.py](data_structure/deque_bucket_list.test.py) | [Deque](https://judge.yosupo.jp/problem/deque) |
 | `data_structure/SortedSet.py` | [data_structure/ordered_set.test.py](data_structure/ordered_set.test.py) | [Ordered Set](https://judge.yosupo.jp/problem/ordered_set) |
 | `data_structure/SortedMultiset.py` | [data_structure/ordered_set_multiset.test.py](data_structure/ordered_set_multiset.test.py) | [Ordered Set](https://judge.yosupo.jp/problem/ordered_set) |

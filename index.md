@@ -460,9 +460,6 @@ data:
       path: algorithm_library/python/ICPCtemplate.py
       title: algorithm_library/python/ICPCtemplate.py
     - icon: ':warning:'
-      path: algorithm_library/python/codon.py
-      title: algorithm_library/python/codon.py
-    - icon: ':warning:'
       path: algorithm_library/python/template.py
       title: algorithm_library/python/template.py
   - name: algorithm_library/python/data_structure
@@ -479,6 +476,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/python/data_structure/CartesianTree.py
       title: algorithm_library/python/data_structure/CartesianTree.py
+    - icon: ':warning:'
+      path: algorithm_library/python/data_structure/Deque.py
+      title: algorithm_library/python/data_structure/Deque.py
     - icon: ':warning:'
       path: algorithm_library/python/data_structure/DisjointSparseTable.py
       title: algorithm_library/python/data_structure/DisjointSparseTable.py
@@ -761,6 +761,9 @@ data:
       path: library-checker-submitcode/src/data_structure/cartesian_tree.py
       title: library-checker-submitcode/src/data_structure/cartesian_tree.py
     - icon: ':warning:'
+      path: library-checker-submitcode/src/data_structure/deque.py
+      title: library-checker-submitcode/src/data_structure/deque.py
+    - icon: ':warning:'
       path: library-checker-submitcode/src/data_structure/deque_bucket_list.py
       title: library-checker-submitcode/src/data_structure/deque_bucket_list.py
     - icon: ':warning:'
@@ -930,6 +933,16 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/src/techniques/two_sat.py
       title: library-checker-submitcode/src/techniques/two_sat.py
+  - name: problem
+    pages:
+    - icon: ':warning:'
+      path: problem/judge.py
+      title: problem/judge.py
+  - name: problem/path-xor-root-to-vertex
+    pages:
+    - icon: ':warning:'
+      path: problem/path-xor-root-to-vertex/generate.py
+      title: problem/path-xor-root-to-vertex/generate.py
   - name: tatyam_set
     pages:
     - icon: ':warning:'
@@ -1013,11 +1026,6 @@ data:
     - icon: ':warning:'
       path: tatyam_set/test/test_SortedSet.py
       title: tatyam_set/test/test_SortedSet.py
-  - name: tools
-    pages:
-    - icon: ':warning:'
-      path: tools/build_notebook.py
-      title: tools/build_notebook.py
   verificationCategories:
   - name: library-checker-submitcode/data_structure
     pages:
@@ -1027,6 +1035,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/data_structure/cartesian_tree.test.py
       title: library-checker-submitcode/data_structure/cartesian_tree.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/data_structure/deque.test.py
+      title: library-checker-submitcode/data_structure/deque.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/data_structure/deque_bucket_list.test.py
       title: library-checker-submitcode/data_structure/deque_bucket_list.test.py
