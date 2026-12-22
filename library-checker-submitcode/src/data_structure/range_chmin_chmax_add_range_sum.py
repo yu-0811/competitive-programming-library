@@ -3,26 +3,20 @@
 
 
 def main():
-    data = list(map(int, sys.stdin.buffer.read().split()))
-    N, Q = data[0], data[1]
-    seg = SegtreeBeats(data[2 : 2 + N])
+    N, Q = map(int, readline().split())
+    seg = SegtreeBeats(list(map(int, readline().split())))
     ans = []
-    i = 2 + N
-    end = len(data)
-    while i < end:
-        t = data[i]
+    for _ in range(Q):
+        q = list(map(int, readline().split()))
+        t, l, r = q[0], q[1], q[2]
         if t == 0:
-            seg.range_chmin(data[i + 1], data[i + 2], data[i + 3])
-            i += 4
+            seg.range_chmin(l, r, q[3])
         elif t == 1:
-            seg.range_chmax(data[i + 1], data[i + 2], data[i + 3])
-            i += 4
+            seg.range_chmax(l, r, q[3])
         elif t == 2:
-            seg.range_add(data[i + 1], data[i + 2], data[i + 3])
-            i += 4
+            seg.range_add(l, r, q[3])
         else:
-            ans.append(str(seg.range_sum(data[i + 1], data[i + 2])))
-            i += 3
+            ans.append(str(seg.range_sum(l, r)))
     sys.stdout.write("\n".join(ans) + ("\n" if ans else ""))
 
 

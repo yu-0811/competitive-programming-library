@@ -1,479 +1,667 @@
-# 区間 chmin / chmax / 加算 / 更新と区間 sum / min / max（すべて 0-index、半開区間 [l, r)）。
-# 計算量: 構築 O(N)、空間 O(N)。
-#   chmin / chmax: 償却 O(log N)（加算併用時は償却 O(log^2 N)）。
-#   加算 / 更新 / sum / min / max / set / get: O(log N)、all_sum: O(1)。
-# 扱う要素と更新値は (-inf, inf) の範囲にあること（既定 inf = 1 << 62）。
+from bisect import bisect_left, bisect_right
+
+# 区間 chmin / chmax / 加算 / 代入と区間 sum / min / max。0-index、半開区間 [l, r)。
 # seg = SegtreeBeats(a)
 # seg.range_chmin(l, r, x); seg.range_chmax(l, r, x); seg.range_add(l, r, x)
 # seg.range_update(l, r, x); seg.range_sum(l, r); seg.range_min(l, r); seg.range_max(l, r)
+# seg.set(i, x); seg.get(i); seg.all_sum(); seg.all_min(); seg.all_max()
+# 各要素の値は (-inf, inf) に収める。区間和にはこの制限はない。
 
 
-class SegtreeBeats:  # すべて 0-index
-    def __init__(s, v, inf=1 << 62):
-        n = s.n = len(v)
-        s.inf = inf
-        s.log = (max(1, n) - 1).bit_length()
-        z = s.z = 1 << s.log
-        n2 = 2 * z
-        # 各ノード 8 要素を 1 本の int 配列に詰める（1 キャッシュライン = 64B）:
-        # 0:max1, 1:max2, 2:maxc, 3:min1, 4:min2, 5:minc, 6:(ln<<1)|pend, 7:add
-        # 区間和 sm は 64-bit を超えても d が int 配列のまま保たれるよう分離する。
-        d = s.d = [0, -inf, 1, 0, inf, 1, 2, 0] * n2
-        sm = s.sm = [0] * n2
-        s._st = []
-        s._up = []
-        for i, val in enumerate(v, z):
-            j = i << 3
-            d[j] = d[j + 3] = sm[i] = val
-        for i in range(z - 1, 0, -1):
-            d[(i << 3) + 6] = d[(i << 4) + 6] << 1
-        s._update_nodes(list(range(1, z)))
+# 木の各節点は [l, r) を担当し、葉だけが raw の値を直接参照する。
+# add が未伝播ならまず足し、clip が立っていれば次に [lo, hi] に収める。
+# lo == hi のときは子や raw の状態を無視して区間全体がその値になる。
+class _BeatsNode:
+    __slots__ = (
+        "l", "r", "left", "right", "inf", "lo", "hi", "lo2", "hi2",
+        "nlo", "nhi", "total", "add", "clip",
+    )
 
-    def _update_nodes(s, nodes):
-        d = s.d
-        sm = s.sm
-        while nodes:
-            k = nodes.pop()
-            c0 = k << 1
-            p = k << 3
-            l = p << 1
-            r = l + 8
-            sm[k] = sm[c0] + sm[c0 + 1]
-            a1, b1 = d[l], d[r]
-            if a1 > b1:
-                d[p] = a1
-                d[p + 2] = d[l + 2]
-                a2 = d[l + 1]
-                d[p + 1] = a2 if a2 > b1 else b1
-            elif a1 < b1:
-                d[p] = b1
-                d[p + 2] = d[r + 2]
-                b2 = d[r + 1]
-                d[p + 1] = a1 if a1 > b2 else b2
-            else:
-                d[p] = a1
-                d[p + 2] = d[l + 2] + d[r + 2]
-                a2, b2 = d[l + 1], d[r + 1]
-                d[p + 1] = a2 if a2 > b2 else b2
-            a1, b1 = d[l + 3], d[r + 3]
-            if a1 < b1:
-                d[p + 3] = a1
-                d[p + 5] = d[l + 5]
-                a2 = d[l + 4]
-                d[p + 4] = a2 if a2 < b1 else b1
-            elif a1 > b1:
-                d[p + 3] = b1
-                d[p + 5] = d[r + 5]
-                b2 = d[r + 4]
-                d[p + 4] = a1 if a1 < b2 else b2
-            else:
-                d[p + 3] = a1
-                d[p + 5] = d[l + 5] + d[r + 5]
-                a2, b2 = d[l + 4], d[r + 4]
-                d[p + 4] = a2 if a2 < b2 else b2
+    def __init__(s, l, r, inf, left=None, right=None):
+        s.l, s.r, s.inf = l, r, inf
+        s.left, s.right = left, right
+        s.add = 0
+        s.clip = False
 
-    def _apply_add(s, k, x):
-        d = s.d
-        p = k << 3
-        s.sm[k] += x * (d[p + 6] >> 1)
-        d[p] += x
-        if d[p + 1] != -s.inf:
-            d[p + 1] += x
-        d[p + 3] += x
-        if d[p + 4] != s.inf:
-            d[p + 4] += x
-        if k < s.z:
-            d[p + 7] += x
-            d[p + 6] |= 1
+    # lo, hi は常に正確。nlo > 0 は第2極値まで確定、-1 は和まで、0 は和も未確定。
+    def flat(s, x):
+        n = s.r - s.l
+        s.lo = s.hi = x
+        s.lo2, s.hi2 = s.inf, -s.inf
+        s.nlo = s.nhi = n
+        s.total = x * n
+        s.add = 0
+        s.clip = False
 
-    def _apply_update(s, k, x):
-        d = s.d
-        p = k << 3
-        ln = d[p + 6] >> 1
-        s.sm[k] = x * ln
-        d[p] = d[p + 3] = x
-        d[p + 1] = -s.inf
-        d[p + 4] = s.inf
-        d[p + 2] = d[p + 5] = ln
-        if k < s.z:
-            d[p + 7] = 0
-            d[p + 6] |= 1
-
-    def _push(s, k):
-        d = s.d
-        p = k << 3
-        lp = d[p + 6]
-        if not (lp & 1):
+    def shift(s, x):
+        if s.lo == s.hi:
+            s.flat(s.lo + x)
             return
-        d[p + 6] = lp ^ 1
-        mx = d[p]
-        mn = d[p + 3]
-        c0 = k << 1
-        inner = c0 < s.z
-        sm = s.sm
-        inf = s.inf
-        ln = lp >> 2
-        # 区間が一様なら子も同じ値に揃える（range_update 後の伝播も兼ねる）
-        if mx == mn:
-            d[p + 7] = 0
-            sm_v = mx * ln
-            c = c0
-            q = p << 1
-            while True:
-                if d[q] != mx or d[q + 3] != mx:
-                    sm[c] = sm_v
-                    d[q] = d[q + 3] = mx
-                    d[q + 1] = -inf
-                    d[q + 4] = inf
-                    d[q + 2] = d[q + 5] = ln
-                    if inner:
-                        d[q + 7] = 0
-                        d[q + 6] |= 1
-                if c != c0:
-                    return
-                c += 1
-                q += 8
-        a = d[p + 7]
-        if a:
-            d[p + 7] = 0
-        c = c0
-        q = p << 1
+        s.lo += x
+        s.hi += x
+        if s.nlo:
+            s.total += (s.r - s.l) * x
+            if s.nlo > 0:
+                s.lo2 += x
+                s.hi2 += x
+        s.add += x
+
+    def cap(s, x):
+        if s.hi <= x:
+            return
+        if x <= s.lo:
+            s.flat(x)
+            return
+        if s.nlo > 0 and x > s.hi2:
+            s.total += (x - s.hi) * s.nhi
+            if s.lo2 == s.hi:
+                s.lo2 = x
+        elif s.nlo > 0 and x <= s.lo2:
+            s.nhi = s.r - s.l - s.nlo
+            s.total = s.lo * s.nlo + x * s.nhi
+            s.lo2, s.hi2 = x, s.lo
+        else:
+            s.nlo = 0
+        s.hi = x
+        s.clip = True
+
+    def floor(s, x):
+        if s.lo >= x:
+            return
+        if x >= s.hi:
+            s.flat(x)
+            return
+        if s.nlo > 0 and x < s.lo2:
+            s.total += (x - s.lo) * s.nlo
+            if s.hi2 == s.lo:
+                s.hi2 = x
+        elif s.nlo > 0 and x >= s.hi2:
+            s.nlo = s.r - s.l - s.nhi
+            s.total = x * s.nlo + s.hi * s.nhi
+            s.lo2, s.hi2 = s.hi, x
+        else:
+            s.nlo = 0
+        s.lo = x
+        s.clip = True
+
+    # 部分更新の境界でのみ使う。加算と上下限を一度に合成し、集約は後回しにする。
+    def fuse(s, d, lo, hi):
+        a, b = s.lo + d, s.hi + d
+        if b <= lo:
+            s.flat(lo)
+        elif a >= hi:
+            s.flat(hi)
+        elif a == b:
+            s.flat(a)
+        else:
+            if a < lo:
+                a = lo
+            if b > hi:
+                b = hi
+            s.lo, s.hi = a, b
+            s.add += d
+            s.clip = True
+            s.nlo = 0
+
+    def clamp(s, lo, hi):
+        # 上位1種類だけが残る場合は下限から処理し、個数を失わない。
+        if s.nlo > 0 and s.hi2 <= lo:
+            s.floor(lo)
+            s.cap(hi)
+        else:
+            s.cap(hi)
+            s.floor(lo)
+
+    def push(s, updating):
+        lo, hi, d, clip = s.lo, s.hi, s.add, s.clip
+        c = s.left
         while True:
-            ch = False
-            if a:
-                sm[c] += a * ln
-                d[q] += a
-                if d[q + 1] != -inf:
-                    d[q + 1] += a
-                d[q + 3] += a
-                if d[q + 4] != inf:
-                    d[q + 4] += a
-                if inner:
-                    d[q + 7] += a
-                    ch = True
-            cmx = d[q]
-            if mx < cmx:
-                sm[c] += (mx - cmx) * d[q + 2]
-                if d[q + 3] == cmx:
-                    d[q + 3] = mx
-                elif d[q + 4] == cmx:
-                    d[q + 4] = mx
-                d[q] = mx
-                ch = True
-            cmn = d[q + 3]
-            if mn > cmn:
-                sm[c] += (mn - cmn) * d[q + 5]
-                if d[q] == cmn:
-                    d[q] = mn
-                elif d[q + 1] == cmn:
-                    d[q + 1] = mn
-                d[q + 3] = mn
-                ch = True
-            if ch and inner:
-                d[q + 6] |= 1
-            if c != c0:
+            if lo == hi:
+                c.flat(lo)
+            elif updating and clip:
+                c.fuse(d, lo, hi)
+            else:
+                if d:
+                    c.shift(d)
+                if clip:
+                    c.clamp(lo, hi)
+            if c is s.right:
+                break
+            c = s.right
+        s.add = 0
+        s.clip = False
+
+    def pull(s):
+        a, b = s.left, s.right
+        s.total = a.total + b.total
+        if a.lo < b.lo:
+            s.lo = a.lo
+            s.nlo = a.nlo
+            s.lo2 = a.lo2 if a.lo2 < b.lo else b.lo
+        elif a.lo > b.lo:
+            s.lo = b.lo
+            s.nlo = b.nlo
+            s.lo2 = b.lo2 if b.lo2 < a.lo else a.lo
+        else:
+            s.lo = a.lo
+            s.nlo = a.nlo + b.nlo
+            s.lo2 = a.lo2 if a.lo2 < b.lo2 else b.lo2
+        if a.hi > b.hi:
+            s.hi = a.hi
+            s.nhi = a.nhi
+            s.hi2 = a.hi2 if a.hi2 > b.hi else b.hi
+        elif a.hi < b.hi:
+            s.hi = b.hi
+            s.nhi = b.nhi
+            s.hi2 = b.hi2 if b.hi2 > a.hi else a.hi
+        else:
+            s.hi = a.hi
+            s.nhi = a.nhi + b.nhi
+            s.hi2 = a.hi2 if a.hi2 > b.hi2 else b.hi2
+
+    # 末端ブロックの完全な要約を復元する。raw 自体は書き換えない。
+    def finish(s, raw):
+        lo, hi, d = s.lo, s.hi, s.add
+        lo2, hi2 = s.inf, -s.inf
+        nlo = nhi = total = 0
+        for i in range(s.l, s.r):
+            v = raw[i] + d
+            if v < lo:
+                v = lo
+            elif v > hi:
+                v = hi
+            if v == lo:
+                nlo += 1
+            elif v < lo2:
+                lo2 = v
+            if v == hi:
+                nhi += 1
+            elif v > hi2:
+                hi2 = v
+            total += v
+        s.lo2, s.hi2 = lo2, hi2
+        s.nlo, s.nhi = nlo, nhi
+        s.total = total
+
+    # 部分更新するブロックだけ遅延を反映し、第2極値の計算を省く。
+    def edit(s, raw, l, r, x, op):
+        lo, hi, d = s.lo, s.hi, s.add
+        mn, mx, total = s.inf, -s.inf, 0
+        for i in range(s.l, s.r):
+            v = raw[i] + d
+            if v < lo:
+                v = lo
+            elif v > hi:
+                v = hi
+            if l <= i < r:
+                if op == 2:
+                    v += x
+                elif op == 3 or (op == 0 and v > x) or (op == 1 and v < x):
+                    v = x
+            if v < mn:
+                mn = v
+            if v > mx:
+                mx = v
+            raw[i] = v
+            total += v
+        if mn == mx:
+            s.flat(mn)
+        else:
+            s.lo, s.hi, s.total = mn, mx, total
+            s.add = 0
+            s.clip = False
+            s.nlo = -1
+
+
+class _BeatsTree:
+    _BLOCK = 32
+    _RUN_LIMIT = 256
+
+    def __init__(s, raw, inf):
+        s.raw = raw
+        s.ends = s.vals = None
+        s.until = 1
+        s.todo = []
+        s.up = []
+        s.fix = []
+        n = len(raw)
+        block = s._BLOCK
+        level = []
+        for l in range(0, n, block):
+            r = min(n, l + block)
+            p = _BeatsNode(l, r, inf)
+            a = raw[l:r]
+            p.lo, p.hi = min(a), max(a)
+            if p.lo == p.hi:
+                p.flat(p.lo)
+            else:
+                p.finish(raw)
+            level.append(p)
+        while len(level) > 1:
+            parents = []
+            for i in range(1, len(level), 2):
+                a, b = level[i - 1], level[i]
+                p = _BeatsNode(a.l, b.r, inf, a, b)
+                p.pull()
+                parents.append(p)
+            if len(level) & 1:
+                parents.append(level[-1])
+            level = parents
+        s.root = level[0] if n else None
+
+    def _segments(s):
+        # 左から (区間の右端, 値) を返す。隣り合う区間が同値でもよい。
+        if s.ends is not None:
+            yield from zip(s.ends, s.vals)
+            return
+        if s.root is None:
+            return
+        todo = [s.root]
+        while todo:
+            p = todo.pop()
+            if p.lo == p.hi:
+                yield p.r, p.lo
+            elif p.left is None:
+                for i in range(p.l, p.r):
+                    yield i + 1, min(p.hi, max(p.lo, s.raw[i] + p.add))
+            else:
+                if p.clip or p.add:
+                    p.push(False)
+                todo.append(p.right)
+                todo.append(p.left)
+
+    def _compress(s):
+        # 同値の連続区間が少ないときだけ、木の代わりに短いリストを使う。
+        # 数が多いと分かった時点で走査を打ち切る。
+        ends, vals = [], []
+        for r, v in s._segments():
+            if vals and vals[-1] == v:
+                ends[-1] = r
+            else:
+                if len(ends) == s._RUN_LIMIT:
+                    return
+                ends.append(r)
+                vals.append(v)
+        s.ends, s.vals = ends, vals
+        s.lower, s.upper = s.root.lo, s.root.hi
+
+    # 更新の op は 0: chmin, 1: chmax, 2: add, 3: 代入。
+    # 安定分割を継続するか判断するため、部分更新の有無を返す。
+    def change(s, l, r, x, op):
+        if l == r:
+            return False
+        if s.ends is None:
+            s.until -= 1
+            if s.until == 0:
+                s._compress()
+                s.until = 2 * s._RUN_LIMIT
+            if s.ends is None:
+                return s._change_tree(l, r, x, op)
+        # リスト使用中の lower, upper は全要素を含む保守的な上下界。
+        # 片方の部分列が変化しない場合は二分探索も不要。
+        if op == 0:
+            if x >= s.upper:
+                return False
+            if x < s.lower:
+                s.lower = x
+        elif op == 1:
+            if x <= s.lower:
+                return False
+            if x > s.upper:
+                s.upper = x
+        elif op == 2:
+            if x > 0:
+                s.upper += x
+            else:
+                s.lower += x
+        else:
+            s.lower, s.upper = min(s.lower, x), max(s.upper, x)
+        ends, vals = s.ends, s.vals
+        i = bisect_right(ends, l)
+        j = bisect_left(ends, r, i)
+        if i == j:
+            y = vals[i]
+            if (op == 0 and y <= x) or (op == 1 and y >= x) or (op == 3 and y == x):
+                return False
+        # [l, r) の両端で分割。右端を先に処理すると i は変わらない。
+        if ends[j] > r:
+            ends.insert(j, r)
+            vals.insert(j, vals[j])
+        if l and (i == 0 or ends[i - 1] < l):
+            ends.insert(i, l)
+            vals.insert(i, vals[i])
+            i += 1
+            j += 1
+        # 左の隣も含めて同値区間をまとめ、最後に右の隣との境界を確認。
+        w = i
+        changed = False
+        for k in range(i, j + 1):
+            v = vals[k]
+            if op == 2:
+                v += x
+                changed = True
+            elif op == 3 or (op == 0 and v > x) or (op == 1 and v < x):
+                v = x
+                changed = True
+            if w and v == vals[w - 1]:
+                ends[w - 1] = ends[k]
+            else:
+                ends[w], vals[w] = ends[k], v
+                w += 1
+        if j + 1 < len(ends) and vals[w - 1] == vals[j + 1]:
+            w -= 1
+        if w <= j:
+            del vals[w : j + 1]
+            del ends[w : j + 1]
+        if len(ends) > 2 * s._RUN_LIMIT:
+            # 更新で増えた変化点だけ木に復元する。長さ N の再構築は行わない。
+            s.ends = s.vals = None
+            s.root.flat(vals[-1])
+            a = 0
+            for k in range(len(ends) - 1):
+                s._change_tree(a, ends[k], vals[k], 3)
+                a = ends[k]
+        return changed and (l != 0 or r != s.root.r)
+
+    def _query_runs(s, l, r, op):
+        ends, vals = s.ends, s.vals
+        i = bisect_right(ends, l)
+        if r <= ends[i]:
+            return (r - l) * vals[i] if op == 0 else vals[i]
+        j = bisect_left(ends, r, i + 1)
+        if op:
+            return min(vals[i : j + 1]) if op == 1 else max(vals[i : j + 1])
+        res = (ends[i] - l) * vals[i]
+        for k in range(i + 1, j):
+            res += (ends[k] - ends[k - 1]) * vals[k]
+        return res + (r - ends[j - 1]) * vals[j]
+
+    def _change_tree(s, l, r, x, op):
+        root = s.root
+        if (op == 0 and root.hi <= x) or (op == 1 and root.lo >= x):
+            return False
+        todo, up = s.todo, s.up
+        todo.append(root)
+        while todo:
+            p = todo.pop()
+            if (op == 0 and p.hi <= x) or (op == 1 and p.lo >= x):
+                continue
+            if l <= p.l and p.r <= r:
+                if op == 0:
+                    p.cap(x)
+                elif op == 1:
+                    p.floor(x)
+                elif op == 2:
+                    p.shift(x)
+                else:
+                    p.flat(x)
+                continue
+            a = p.left
+            if a is None:
+                p.edit(s.raw, l, r, x, op)
+                continue
+            if p.clip or p.add or p.lo == p.hi:
+                p.push(True)
+            up.append(p)
+            if l < a.r:
+                todo.append(a)
+            if a.r < r:
+                todo.append(p.right)
+
+        # 部分更新の祖先では第2極値を作り直さない。
+        while up:
+            p = up.pop()
+            a, b = p.left, p.right
+            lo = a.lo if a.lo < b.lo else b.lo
+            hi = a.hi if a.hi > b.hi else b.hi
+            if lo == hi:
+                p.flat(lo)
+            else:
+                p.lo, p.hi = lo, hi
+                if a.nlo and b.nlo:
+                    p.total = a.total + b.total
+                    p.nlo = -1
+                else:
+                    p.nlo = 0
+        return l != 0 or r != root.r
+
+    def repair(s, node):
+        # 和を求める区間に含まれる節点だけ、子から順に完全な要約へ戻す。
+        fix = s.fix
+        fix.append(node)
+        i = 0
+        while i < len(fix):
+            p = fix[i]
+            i += 1
+            if p.left is None:
+                p.finish(s.raw)
+                continue
+            if p.clip or p.add:
+                p.push(False)
+            if p.left.nlo <= 0:
+                fix.append(p.left)
+            if p.right.nlo <= 0:
+                fix.append(p.right)
+        while fix:
+            p = fix.pop()
+            if p.left is not None:
+                p.pull()
+
+    # op = 0: sum, 1: min, 2: max
+    def query(s, l, r, op):
+        if s.ends is not None:
+            return s._query_runs(l, r, op)
+        todo = s.todo
+        todo.append(s.root)
+        ans = 0 if op == 0 else s.root.inf if op == 1 else -s.root.inf
+        while todo:
+            p = todo.pop()
+            lo, hi = p.lo, p.hi
+            if l <= p.l and p.r <= r:
+                if op == 0:
+                    if not p.nlo:
+                        s.repair(p)
+                    ans += p.total
+                elif op == 1:
+                    if lo < ans:
+                        ans = lo
+                elif hi > ans:
+                    ans = hi
+                continue
+            if lo == hi:
+                if op == 0:
+                    ans += (min(r, p.r) - max(l, p.l)) * lo
+                elif op == 1:
+                    if lo < ans:
+                        ans = lo
+                elif hi > ans:
+                    ans = hi
+                continue
+            if p.left is None:
+                for i in range(max(l, p.l), min(r, p.r)):
+                    v = s.raw[i] + p.add
+                    if v < lo:
+                        v = lo
+                    elif v > hi:
+                        v = hi
+                    if op == 0:
+                        ans += v
+                    elif op == 1:
+                        if v < ans:
+                            ans = v
+                    elif v > ans:
+                        ans = v
+                continue
+            if p.clip or p.add:
+                p.push(False)
+            if l < p.left.r:
+                todo.append(p.left)
+            if p.left.r < r:
+                todo.append(p.right)
+        return ans
+
+    def values(s):
+        res = []
+        for r, v in s._segments():
+            res.extend([v] * (r - len(res)))
+        return res
+
+
+class SegtreeBeats:
+    """半開区間の chmin / chmax / 加算 / 代入、総和 / 最小値 / 最大値。
+
+    構築・空間 O(N)。既定では更新 O(log N)、sum は必要な区間を復元するため
+    単発最悪 O(N)。Q 操作の合計 O(N log N + Q log^2 N)。
+    min / max / get は O(log N)、all_min / all_max は O(1)、文字列化は O(N)。
+    eager=True は更新時に和まで確定させる。更新は単発最悪 O(N) になるが、
+    range_sum は O(log N)、all_sum は O(1)。合計時間の上界は同じ。
+    """
+
+    def __init__(s, v, inf=1 << 62, *, eager=False):
+        a = list(v)
+        s.n = n = len(a)
+        s.inf = inf
+        s._eager = eager
+        s._rank = s._high = None
+        s._debt = 0
+        s._limit = n // max(1, n.bit_length()) + 1
+
+        # 初期値で安定分割し、累積個数で元の区間を各部分列の区間に変換する。
+        # 同じ値の連続区間が半減するか、2 群の間隔が両群の幅の和より大きい場合だけ採用。
+        if n >= 2:
+            lo, hi = min(a), max(a)
+            pivot = (lo + hi) // 2
+            low_max, high_min = lo, hi
+            prev = last_lo = last_hi = inf
+            runs = projected = 0
+            for x in a:
+                if x != prev:
+                    runs += 1
+                    prev = x
+                    if x <= pivot:
+                        if x != last_lo:
+                            last_lo = x
+                            projected += 1
+                        if x > low_max:
+                            low_max = x
+                    else:
+                        if x != last_hi:
+                            last_hi = x
+                            projected += 1
+                        if x < high_min:
+                            high_min = x
+            gap = high_min - low_max > (low_max - lo) + (hi - high_min)
+            if 2 * projected <= runs or (gap and runs > 2):
+                low, high, rank = [], [], [0]
+                for x in a:
+                    if x <= pivot:
+                        low.append(x)
+                    else:
+                        high.append(x)
+                    rank.append(len(low))
+                s._rank = rank
+                s._low = _BeatsTree(low, inf)
+                s._high = _BeatsTree(high, inf)
                 return
-            c += 1
-            q += 8
+        s._low = _BeatsTree(a, inf)
 
-    def _push_path(s, p, start, stop):
-        push = s._push
-        for i in range(stop, start - 1, -1):
-            push(p >> i)
+    def _values(s):
+        low = s._low.values()
+        rank = s._rank
+        if rank is None:
+            return low
+        high = s._high.values()
+        values = []
+        for i in range(s.n):
+            k = rank[i]
+            values.append(low[k] if k != rank[i + 1] else high[i - k])
+        return values
 
-    def _push_ancestors(s, l, r):
-        left = (l & -l).bit_length()
-        h = (l ^ (r - 1)).bit_length()
-        s._push_path(l, left, s.log)
-        s._push_path(r, (r & -r).bit_length(), min(s.log, max(left, h) - 1))
+    def _merge(s):
+        s._low = _BeatsTree(s._values(), s.inf)
+        s._rank = s._high = None
 
-    def _collect_ancestors(s, l, r, up):
-        left = (l & -l).bit_length()
-        right = (r & -r).bit_length()
-        top = s.log + 1
-        stop = max((l ^ r).bit_length(), right)
-        if stop > top:
-            stop = top
-        for i in range(top - 1, right - 1, -1):
-            up.append(r >> i)
-        for i in range(stop - 1, left - 1, -1):
-            up.append(l >> i)
+    def _change(s, l, r, x, op):
+        assert 0 <= l <= r <= s.n
+        if l == r or (op == 2 and not x):
+            return
+        rank = s._rank
+        if rank is None:
+            s._low.change(l, r, x, op)
+        else:
+            a, b = rank[l], rank[r]
+            u = s._low.change(a, b, x, op)
+            v = s._high.change(l - a, r - b, x, op)
+            # 両方で部分更新が続くと分割の利点が薄れるので、一度だけ元に戻す。
+            if u and v:
+                s._debt += 1
+            elif u != v and s._debt:
+                s._debt -= 1
+        if s._eager:
+            if rank is not None and s._debt >= s._limit:
+                s._merge()
+            for tree in (s._low, s._high):
+                if tree is not None and tree.ends is None and not tree.root.nlo:
+                    tree.repair(tree.root)
 
-    # 区間 [l, r) の各要素を min(a[i], x) に更新（償却 O(log N)、加算併用時は O(log^2 N)）
     def range_chmin(s, l, r, x):
-        assert 0 <= l <= r <= s.n
-        d = s.d
-        if l == r or x >= d[8]:
-            return
-        z = s.z
-        sm = s.sm
-        inf = s.inf
-        push = s._push
-        l += z
-        r += z
-        s._push_ancestors(l, r)
-        l2, r2 = l, r
-        st = s._st
-        while l < r:
-            if l & 1:
-                if x < d[l << 3]:
-                    st.append(l)
-                l += 1
-            if r & 1:
-                r -= 1
-                if x < d[r << 3]:
-                    st.append(r)
-            l >>= 1
-            r >>= 1
-        if not st:
-            return
-        up = s._up
-        s._collect_ancestors(l2, r2, up)
-        while st:
-            k = st.pop()
-            p = k << 3
-            if x <= d[p + 3]:
-                ln = d[p + 6] >> 1
-                sm[k] = x * ln
-                d[p] = d[p + 3] = x
-                d[p + 1] = -inf
-                d[p + 4] = inf
-                d[p + 2] = d[p + 5] = ln
-                if k < z:
-                    d[p + 7] = 0
-                    d[p + 6] |= 1
-            elif x > d[p + 1]:
-                mx = d[p]
-                sm[k] += (x - mx) * d[p + 2]
-                if d[p + 3] == mx:
-                    d[p + 3] = x
-                elif d[p + 4] == mx:
-                    d[p + 4] = x
-                d[p] = x
-                if k < z:
-                    d[p + 6] |= 1
-            else:
-                push(k)
-                up.append(k)
-                c = k << 1
-                if x < d[c << 3]:
-                    st.append(c)
-                c += 1
-                if x < d[c << 3]:
-                    st.append(c)
-        s._update_nodes(up)
+        s._change(l, r, x, 0)
 
-    # 区間 [l, r) の各要素を max(a[i], x) に更新（償却 O(log N)、加算併用時は O(log^2 N)）
     def range_chmax(s, l, r, x):
-        assert 0 <= l <= r <= s.n
-        d = s.d
-        if l == r or x <= d[11]:
-            return
-        z = s.z
-        sm = s.sm
-        inf = s.inf
-        push = s._push
-        l += z
-        r += z
-        s._push_ancestors(l, r)
-        l2, r2 = l, r
-        st = s._st
-        while l < r:
-            if l & 1:
-                if x > d[(l << 3) + 3]:
-                    st.append(l)
-                l += 1
-            if r & 1:
-                r -= 1
-                if x > d[(r << 3) + 3]:
-                    st.append(r)
-            l >>= 1
-            r >>= 1
-        if not st:
-            return
-        up = s._up
-        s._collect_ancestors(l2, r2, up)
-        while st:
-            k = st.pop()
-            p = k << 3
-            if x >= d[p]:
-                ln = d[p + 6] >> 1
-                sm[k] = x * ln
-                d[p] = d[p + 3] = x
-                d[p + 1] = -inf
-                d[p + 4] = inf
-                d[p + 2] = d[p + 5] = ln
-                if k < z:
-                    d[p + 7] = 0
-                    d[p + 6] |= 1
-            elif x < d[p + 4]:
-                mn = d[p + 3]
-                sm[k] += (x - mn) * d[p + 5]
-                if d[p] == mn:
-                    d[p] = x
-                elif d[p + 1] == mn:
-                    d[p + 1] = x
-                d[p + 3] = x
-                if k < z:
-                    d[p + 6] |= 1
-            else:
-                push(k)
-                up.append(k)
-                c = k << 1
-                if x > d[(c << 3) + 3]:
-                    st.append(c)
-                c += 1
-                if x > d[(c << 3) + 3]:
-                    st.append(c)
-        s._update_nodes(up)
+        s._change(l, r, x, 1)
 
-    # 区間 [l, r) の各要素に x を加算（O(log N)）
     def range_add(s, l, r, x):
-        assert 0 <= l <= r <= s.n
-        if l == r or x == 0:
-            return
-        apply_add = s._apply_add
-        l += s.z
-        r += s.z
-        s._push_ancestors(l, r)
-        l2, r2 = l, r
-        while l < r:
-            if l & 1:
-                apply_add(l, x)
-                l += 1
-            if r & 1:
-                r -= 1
-                apply_add(r, x)
-            l >>= 1
-            r >>= 1
-        up = s._up
-        s._collect_ancestors(l2, r2, up)
-        s._update_nodes(up)
+        s._change(l, r, x, 2)
 
-    # option: 区間 [l, r) の各要素を x に更新（O(log N)）
     def range_update(s, l, r, x):
+        s._change(l, r, x, 3)
+
+    def _query(s, l, r, op):
         assert 0 <= l <= r <= s.n
         if l == r:
-            return
-        apply_update = s._apply_update
-        l += s.z
-        r += s.z
-        s._push_ancestors(l, r)
-        l2, r2 = l, r
-        while l < r:
-            if l & 1:
-                apply_update(l, x)
-                l += 1
-            if r & 1:
-                r -= 1
-                apply_update(r, x)
-            l >>= 1
-            r >>= 1
-        up = s._up
-        s._collect_ancestors(l2, r2, up)
-        s._update_nodes(up)
+            return 0 if op == 0 else s.inf if op == 1 else -s.inf
+        rank = s._rank
+        if rank is None:
+            return s._low.query(l, r, op)
+        if op == 0 and s._debt >= s._limit:
+            s._merge()
+            return s._low.query(l, r, op)
+        a, b = rank[l], rank[r]
+        if a == b:
+            return s._high.query(l - a, r - b, op)
+        u = s._low.query(a, b, op)
+        if b - a == r - l:
+            return u
+        v = s._high.query(l - a, r - b, op)
+        if op == 0:
+            return u + v
+        return min(u, v) if op == 1 else max(u, v)
 
-    # 区間 [l, r) の総和を返す（O(log N)）
     def range_sum(s, l, r):
-        assert 0 <= l <= r <= s.n
-        if l == r:
-            return 0
-        sm = s.sm
-        l += s.z
-        r += s.z
-        s._push_ancestors(l, r)
-        res = 0
-        while l < r:
-            if l & 1:
-                res += sm[l]
-                l += 1
-            if r & 1:
-                res += sm[r - 1]
-            l >>= 1
-            r >>= 1
-        return res
+        return s._query(l, r, 0)
 
-    # option: 区間 [l, r) の最小値を返す（O(log N)）
     def range_min(s, l, r):
-        assert 0 <= l <= r <= s.n
-        if l == r:
-            return s.inf
-        d = s.d
-        l += s.z
-        r += s.z
-        s._push_ancestors(l, r)
-        res = s.inf
-        while l < r:
-            if l & 1:
-                v = d[(l << 3) + 3]
-                if v < res:
-                    res = v
-                l += 1
-            if r & 1:
-                v = d[((r - 1) << 3) + 3]
-                if v < res:
-                    res = v
-            l >>= 1
-            r >>= 1
-        return res
+        return s._query(l, r, 1)
 
-    # option: 区間 [l, r) の最大値を返す（O(log N)）
     def range_max(s, l, r):
-        assert 0 <= l <= r <= s.n
-        if l == r:
-            return -s.inf
-        d = s.d
-        l += s.z
-        r += s.z
-        s._push_ancestors(l, r)
-        res = -s.inf
-        while l < r:
-            if l & 1:
-                v = d[l << 3]
-                if v > res:
-                    res = v
-                l += 1
-            if r & 1:
-                v = d[(r - 1) << 3]
-                if v > res:
-                    res = v
-            l >>= 1
-            r >>= 1
-        return res
+        return s._query(l, r, 2)
 
-    # option: 一点更新（O(log N)）
     def set(s, p, x):
         assert 0 <= p < s.n
-        push = s._push
-        p += s.z
-        for i in range(s.log, 0, -1):
-            push(p >> i)
-        j = p << 3
-        s.d[j] = s.d[j + 3] = s.sm[p] = x
-        up = s._up
-        for i in range(s.log, 0, -1):
-            up.append(p >> i)
-        s._update_nodes(up)
+        s._change(p, p + 1, x, 3)
 
-    # option: a[p] を取得する（O(log N)）
     def get(s, p):
         assert 0 <= p < s.n
-        push = s._push
-        p += s.z
-        for i in range(s.log, 0, -1):
-            push(p >> i)
-        return s.d[p << 3]
+        return s._query(p, p + 1, 1)
 
-    # option: 全区間の総和（O(1)）・最小値・最大値（O(log N)）を返す
     def all_sum(s):
-        return s.sm[1]
+        return s._query(0, s.n, 0)
 
     def all_min(s):
-        return s.d[11] if s.n == s.z else s.range_min(0, s.n)
+        return s._query(0, s.n, 1)
 
     def all_max(s):
-        return s.d[8] if s.n == s.z else s.range_max(0, s.n)
+        return s._query(0, s.n, 2)
 
-    # option: print(seg) で遅延を反映した要素を表示（O(N log N)）
     def __str__(s):
-        return str([s.get(i) for i in range(s.n)])
+        return str(s._values())
