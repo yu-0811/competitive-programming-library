@@ -62,7 +62,7 @@ if __name__ == "__main__":
 
 ## 追加済みの提出コード
 
-41 個のライブラリを、40 問・57 本の提出コードで確認できます。
+42 個のライブラリを、41 問・58 本の提出コードで確認できます。
 同じ問題に複数の実装を用意しているものもあります。
 
 | ライブラリ | 提出コード | Library Checker 問題 |
@@ -101,6 +101,7 @@ if __name__ == "__main__":
 | `data_structure/CartesianTree.py` | [data_structure/cartesian_tree.test.py](data_structure/cartesian_tree.test.py) | [Cartesian Tree](https://judge.yosupo.jp/problem/cartesian_tree) |
 | `data_structure/LazySegtree.py` | [data_structure/range_affine_range_sum.test.py](data_structure/range_affine_range_sum.test.py) | [Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) |
 | `data_structure/TupleLazySegtree.py` | [data_structure/range_affine_range_sum_tuple.test.py](data_structure/range_affine_range_sum_tuple.test.py) | [Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) |
+| `data_structure/SegtreeBeats.py` | [data_structure/range_chmin_chmax_add_range_sum.test.py](data_structure/range_chmin_chmax_add_range_sum.test.py) | [Range Chmin Chmax Add Range Sum](https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum) |
 | `string/SuffixArray.py` | [string/suffixarray.test.py](string/suffixarray.test.py) | [Suffix Array](https://judge.yosupo.jp/problem/suffixarray) |
 | `string/SuffixArray.py` | [string/number_of_substrings.test.py](string/number_of_substrings.test.py) | [Number of Substrings](https://judge.yosupo.jp/problem/number_of_substrings) |
 | `string/SuffixArray.py` | [string/longest_common_substring.test.py](string/longest_common_substring.test.py) | [Longest Common Substring](https://judge.yosupo.jp/problem/longest_common_substring) |

@@ -45,6 +45,9 @@ data:
       path: algorithm_library/codon/data_structure/Segtree.py
       title: algorithm_library/codon/data_structure/Segtree.py
     - icon: ':warning:'
+      path: algorithm_library/codon/data_structure/SegtreeBeats.py
+      title: algorithm_library/codon/data_structure/SegtreeBeats.py
+    - icon: ':warning:'
       path: algorithm_library/codon/data_structure/SortedMultiset.py
       title: algorithm_library/codon/data_structure/SortedMultiset.py
     - icon: ':warning:'
@@ -498,6 +501,9 @@ data:
       path: algorithm_library/python/data_structure/Segtree.py
       title: algorithm_library/python/data_structure/Segtree.py
     - icon: ':warning:'
+      path: algorithm_library/python/data_structure/SegtreeBeats.py
+      title: algorithm_library/python/data_structure/SegtreeBeats.py
+    - icon: ':warning:'
       path: algorithm_library/python/data_structure/SortedMultiset.py
       title: algorithm_library/python/data_structure/SortedMultiset.py
     - icon: ':warning:'
@@ -570,6 +576,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/python/graph/cycle_detect.py
       title: algorithm_library/python/graph/cycle_detect.py
+    - icon: ':warning:'
+      path: algorithm_library/python/graph/functional_graph.py
+      title: algorithm_library/python/graph/functional_graph.py
     - icon: ':warning:'
       path: algorithm_library/python/graph/hamiltonian.py
       title: algorithm_library/python/graph/hamiltonian.py
@@ -802,6 +811,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/src/data_structure/range_affine_range_sum_tuple.py
       title: library-checker-submitcode/src/data_structure/range_affine_range_sum_tuple.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/src/data_structure/range_chmin_chmax_add_range_sum.py
+      title: library-checker-submitcode/src/data_structure/range_chmin_chmax_add_range_sum.py
     - icon: ':warning:'
       path: library-checker-submitcode/src/data_structure/rectangle_sum.py
       title: library-checker-submitcode/src/data_structure/rectangle_sum.py
@@ -1077,6 +1089,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/data_structure/range_affine_range_sum_tuple.test.py
       title: library-checker-submitcode/data_structure/range_affine_range_sum_tuple.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/data_structure/range_chmin_chmax_add_range_sum.test.py
+      title: library-checker-submitcode/data_structure/range_chmin_chmax_add_range_sum.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/data_structure/rectangle_sum.test.py
       title: library-checker-submitcode/data_structure/rectangle_sum.test.py
