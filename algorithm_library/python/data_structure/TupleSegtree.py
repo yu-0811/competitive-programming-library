@@ -34,6 +34,21 @@ class Columns3:
     def __setitem__(s, i, x):
         s.a[i], s.b[i], s.c[i] = x
 
+class Columns4:
+    __slots__ = ("a", "b", "c", "d")
+
+    def __init__(s, n, e):
+        s.a = [e[0]] * n
+        s.b = [e[1]] * n
+        s.c = [e[2]] * n
+        s.d = [e[3]] * n
+
+    def __getitem__(s, i):
+        return s.a[i], s.b[i], s.c[i], s.d[i]
+
+    def __setitem__(s, i, x):
+        s.a[i], s.b[i], s.c[i], s.d[i] = x
+
 
 class TupleSegtree:  # すべて 0-index
     # 変更: __init__ 全体を差し替える。
