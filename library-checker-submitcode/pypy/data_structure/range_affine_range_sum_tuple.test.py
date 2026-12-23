@@ -19,8 +19,11 @@ mod = 998244353
 
 # problem: https://judge.yosupo.jp/problem/range_affine_range_sum
 # BEGIN LIBRARY: algorithm_library/python/data_structure/TupleLazySegtree.py
-# 成分ごとの配列を指定して使う遅延セグ木。
-# TupleLazySegtree(v, op, e, mp, comp, ide, Columns2, Columns2)
+# タプルは成分ごとの配列に、整数は通常のリストに格納する遅延セグ木。
+# タプルの側だけ成分数に合う Columns クラスを指定する。
+# TupleLazySegtree(v, op, (0, 0), mp, comp, 0, columns=Columns2)      # 値だけタプル
+# TupleLazySegtree(v, op, 0, mp, comp, (1, 0), lazy_columns=Columns2) # 作用だけタプル
+# TupleLazySegtree(v, op, e, mp, comp, ide, Columns2, Columns2)       # 両方タプル
 # LazySegtree.py を写経済みなら、必要な Columns クラスを追加し、
 # __init__ を下のものに差し替えればよい。pend は常に bytearray を使う。
 
@@ -53,20 +56,66 @@ class Columns3:
     def __setitem__(s, i, x):
         s.a[i], s.b[i], s.c[i] = x
 
+class Columns4:
+    __slots__ = ("a", "b", "c", "d")
+
+    def __init__(s, n, e):
+        s.a = [e[0]] * n
+        s.b = [e[1]] * n
+        s.c = [e[2]] * n
+        s.d = [e[3]] * n
+
+    def __getitem__(s, i):
+        return s.a[i], s.b[i], s.c[i], s.d[i]
+
+    def __setitem__(s, i, x):
+        s.a[i], s.b[i], s.c[i], s.d[i] = x
+
+class Columns5:
+    __slots__ = ("a", "b", "c", "d", "e")
+
+    def __init__(s, n, e):
+        s.a = [e[0]] * n
+        s.b = [e[1]] * n
+        s.c = [e[2]] * n
+        s.d = [e[3]] * n
+        s.e = [e[4]] * n
+
+    def __getitem__(s, i):
+        return s.a[i], s.b[i], s.c[i], s.d[i], s.e[i]
+
+    def __setitem__(s, i, x):
+        s.a[i], s.b[i], s.c[i], s.d[i], s.e[i] = x
+
+class Columns6:
+    __slots__ = ("a", "b", "c", "d", "e", "f")
+
+    def __init__(s, n, e):
+        s.a = [e[0]] * n
+        s.b = [e[1]] * n
+        s.c = [e[2]] * n
+        s.d = [e[3]] * n
+        s.e = [e[4]] * n
+        s.f = [e[5]] * n
+
+    def __getitem__(s, i):
+        return s.a[i], s.b[i], s.c[i], s.d[i], s.e[i], s.f[i]
+
+    def __setitem__(s, i, x):
+        s.a[i], s.b[i], s.c[i], s.d[i], s.e[i], s.f[i] = x
 
 class TupleLazySegtree:
-    # columns は data 用、lazy_columns は lazy 用のクラスを直接指定する。
-    def __init__(s, v, op, e, mp, comp, ide, columns, lazy_columns):
+    def __init__(s, v, op, e, mp, comp, ide, columns=None, lazy_columns=None):
         s.n = len(v)
         s.log = (max(1, s.n) - 1).bit_length()
         z = s.z = 1 << s.log
-        s.e = e = tuple(e)
-        s.ide = ide = tuple(ide)
+        s.e = tuple(e) if columns is not None else e
+        s.ide = tuple(ide) if lazy_columns is not None else ide
         s.op = op
         s.mp = mp
         s.comp = comp
-        d = s.d = columns(2 * z, e)  # data のリストを Columns に置き換える
-        s.lz = lazy_columns(z, ide)  # lazy のリストを Columns に置き換える
+        d = s.d = columns(2 * z, s.e) if columns is not None else [e] * (2 * z)
+        s.lz = lazy_columns(z, s.ide) if lazy_columns is not None else [ide] * z
         s.pend = bytearray(z)  # 各内部ノードに未伝播のタグがあるか
         for i, value in enumerate(v, z):  # Columns はスライス代入できないので1点ずつ
             d[i] = value
@@ -88,7 +137,7 @@ class TupleLazySegtree:
         s._all_apply((k << 1) | 1, f)
 
     def set(s, p, x):
-        """p 番目の値をタプル x に更新する。"""
+        """p 番目の値を x に更新する。"""
         assert 0 <= p < s.n
         d, op, push = s.d, s.op, s._push
         p += s.z
