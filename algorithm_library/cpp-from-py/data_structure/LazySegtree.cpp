@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+#include "Segtree.cpp"
 #ifndef CPP_FROM_PY_LAZY_SEGTREE
 #define CPP_FROM_PY_LAZY_SEGTREE
 using namespace std;
@@ -59,12 +59,20 @@ template <class T, class Op, class Map, class Compose, class F> struct lazy_segt
         push_path(p + z);
         return d[p + z];
     }
-    void apply_point(int p, F f) { set(p, mp(f, get(p))); }
+    void apply_point(int p, F f) {
+        assert(0 <= p && p < n);
+        p += z;
+        push_path(p);
+        act(p, f);
+        while (p > 1) pull(p >>= 1);
+    }
     T all_prod() const { return d[1]; }
     void push_bounds(int l, int r) {
+        // 端点が揃っている段では伝播しない。
+        int left = __builtin_ctz(l), right = __builtin_ctz(r);
         for (int h = height; h; --h) {
-            if ((l >> h) << h != l) push(l >> h);
-            if ((r >> h) << h != r) push((r - 1) >> h);
+            if (h > left) push(l >> h);
+            if (h > right) push(r >> h);
         }
     }
     void apply(int l, int r, F f) {
@@ -73,28 +81,24 @@ template <class T, class Op, class Map, class Compose, class F> struct lazy_segt
         l += z;
         r += z;
         push_bounds(l, r);
-        for (int a = l, b = r; a < b; a /= 2, b /= 2) {
-            if (a & 1) act(a++, f);
-            if (b & 1) act(--b, f);
-        }
-        for (int h = 1; h <= height; h++) {
-            if ((l >> h) << h != l) pull(l >> h);
-            if ((r >> h) << h != r) pull((r - 1) >> h);
+        auto update = [&](int i) { act(i, f); };
+        segtree_detail::cover(l, r, update, update);
+        int left = __builtin_ctz(l), right = __builtin_ctz(r);
+        for (int h = 1; h <= height; ++h) {
+            if (h > left) pull(l >> h);
+            if (h > right) pull(r >> h);
         }
     }
     T prod(int l, int r) {
         assert(0 <= l && l <= r && r <= n);
         if (l == r) return e;
+        if (l == 0 && r == n) return all_prod();
         l += z;
         r += z;
         push_bounds(l, r);
         T a = e, b = e;
-        while (l < r) {
-            if (l & 1) a = op(a, d[l++]);
-            if (r & 1) b = op(d[--r], b);
-            l /= 2;
-            r /= 2;
-        }
+        segtree_detail::cover(l, r, [&](int i) { a = op(a, d[i]); },
+                              [&](int i) { b = op(d[i], b); });
         return op(a, b);
     }
     template <class Check> int max_right(int l, Check check) {

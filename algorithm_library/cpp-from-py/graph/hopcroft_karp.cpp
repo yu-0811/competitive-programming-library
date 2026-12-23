@@ -3,55 +3,117 @@ using namespace std;
 
 // 右頂点の番号は [0,m)。左頂点ごとの相手を返す。未マッチは -1。
 vector<int> hopcroft_karp(const vector<vector<int>>& g, int m) {
-    int n = g.size();
-    vector<int> left(n, -1), right(m, -1), dist(n), it(n), que, path;
-    while (true) {
-        que.clear();
-        fill(dist.begin(), dist.end(), -1);
-        fill(it.begin(), it.end(), 0);
-        for (int u = 0; u < n; u++)
-            if (left[u] < 0) {
-                dist[u] = 0;
-                que.push_back(u);
-            }
-        int limit = n + 1;
-        for (int i = 0; i < (int)que.size(); ++i) {
-            int u = que[i];
-            if (dist[u] >= limit) break;
-            for (int v : g[u]) {
-                int w = right[v];
-                if (w < 0)
-                    limit = dist[u] + 1;
-                else if (dist[w] < 0) {
-                    dist[w] = dist[u] + 1;
-                    que.push_back(w);
-                }
+    int n = (int)g.size();
+    vector<int> left(n, -1), right(m, -1);
+    vector<int> fhead(n + 1, 0), rhead(m + 1, 0);
+    for (int u = 0; u < n; ++u) {
+        fhead[u + 1] = fhead[u] + (int)g[u].size();
+        for (int v : g[u]) {
+            ++rhead[v + 1];
+            if (left[u] < 0 && right[v] < 0) {
+                left[u] = v;
+                right[v] = u;
             }
         }
-        if (limit > n) return left;
-        // 最短増加路を反復 DFS で探し、終点から順にマッチを反転する。
-        for (int s = 0; s < n; s++)
-            if (left[s] < 0) {
-                path = {s};
-                while (!path.empty()) {
-                    int u = path.back();
-                    if (it[u] == (int)g[u].size()) {
-                        dist[u] = -1;
-                        path.pop_back();
-                        continue;
+    }
+    int E = fhead[n];
+    if (!E) return left;
+    vector<int> fto(E);
+    for (int u = 0; u < n; ++u)
+        copy(g[u].begin(), g[u].end(), fto.begin() + fhead[u]);
+    for (int v = 0; v < m; ++v) rhead[v + 1] += rhead[v];
+    vector<int> rto(E), ptr(rhead.begin(), rhead.end() - 1);
+    for (int u = 0; u < n; ++u)
+        for (int e = fhead[u]; e < fhead[u + 1]; ++e)
+            rto[ptr[fto[e]]++] = u;
+
+    vector<int> free_l, src_r;
+    free_l.reserve(n);
+    src_r.reserve(m);
+    for (int u = 0; u < n; ++u)
+        if (left[u] < 0 && fhead[u] < fhead[u + 1]) free_l.push_back(u);
+    for (int v = 0; v < m; ++v)
+        if (right[v] < 0 && rhead[v] < rhead[v + 1]) src_r.push_back(v);
+
+    vector<int> dist(n), it(n), que(m), nxt_que(m), path_u(n + 1);
+    while (!free_l.empty() && !src_r.empty()) {
+        fill(dist.begin(), dist.end(), -1);
+        int qn = 0;
+        for (int v : src_r)
+            if (right[v] < 0) que[qn++] = v;
+        src_r.assign(que.begin(), que.begin() + qn);
+        if (!qn) break;
+
+        // 未マッチ右頂点から逆向き BFS で、右側の空きへ届く左頂点にだけ距離を振る。
+        int d = 1;
+        bool reached = false;
+        while (qn > 0) {
+            int nn = 0;
+            for (int qi = 0; qi < qn; ++qi) {
+                int v = que[qi];
+                for (int e = rhead[v]; e < rhead[v + 1]; ++e) {
+                    int u = rto[e];
+                    if (dist[u] < 0) {
+                        dist[u] = d;
+                        int w = left[u];
+                        if (w >= 0)
+                            nxt_que[nn++] = w;
+                        else
+                            reached = true;
                     }
-                    int v = g[u][it[u]++], w = right[v];
-                    if (w < 0) {
-                        if (dist[u] + 1 != limit) continue;
-                        while (!path.empty()) {
-                            int x = path.back();
-                            path.pop_back();
-                            right[v] = x;
-                            swap(v, left[x]);
-                        }
-                    } else if (dist[w] == dist[u] + 1 && dist[w] < limit)
-                        path.push_back(w);
                 }
             }
+            que.swap(nxt_que);
+            qn = nn;
+            ++d;
+        }
+        if (!reached) break;
+
+        copy(fhead.begin(), fhead.begin() + n, it.begin());
+        int next_free = 0;
+        for (int s : free_l) {
+            if (dist[s] <= 0) continue;
+            int sp = 0;
+            path_u[0] = s;
+            bool augmented = false;
+            while (sp >= 0) {
+                int u = path_u[sp];
+                int want = dist[u] - 1;
+                int e = it[u], end_e = fhead[u + 1];
+                bool pushed = false;
+                while (e < end_e) {
+                    int v = fto[e++];
+                    int w = right[v];
+                    if (w < 0) {
+                        if (want == 0) {
+                            it[u] = e;
+                            int cur_v = v;
+                            for (int i = sp; i >= 0; --i) {
+                                int x = path_u[i];
+                                right[cur_v] = x;
+                                swap(cur_v, left[x]);
+                            }
+                            augmented = true;
+                            sp = -1;
+                            pushed = true;
+                            break;
+                        }
+                    } else if (dist[w] == want) {
+                        it[u] = e;
+                        path_u[++sp] = w;
+                        pushed = true;
+                        break;
+                    }
+                }
+                if (!pushed) {
+                    it[u] = end_e;
+                    dist[u] = -1;
+                    --sp;
+                }
+            }
+            if (!augmented) free_l[next_free++] = s;
+        }
+        free_l.resize(next_free);
     }
+    return left;
 }

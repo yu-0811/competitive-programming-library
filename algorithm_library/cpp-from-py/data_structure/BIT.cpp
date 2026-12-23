@@ -6,50 +6,56 @@ using namespace std;
 // すべて 0-index、半開区間 [l, r)。
 struct RangeAddBIT {
     int n;
-    vector<long long> b0, b1;
-    explicit RangeAddBIT(int n) : n(n), b0(n), b1(n) {}
+    // b0, b1 を隣接配置して同じ添字の参照を 1 キャッシュラインにまとめる。
+    vector<pair<long long, long long>> b;
+    explicit RangeAddBIT(int n) : n(n), b(n) {}
     explicit RangeAddBIT(const vector<long long>& a) : RangeAddBIT(a.size()) {
         for (int i = 0; i < n; i++) {
             long long d = a[i] - (i ? a[i - 1] : 0);
-            b0[i] -= i * d;
-            b1[i] += d;
+            b[i].first -= i * d;
+            b[i].second += d;
             int j = i | (i + 1);
             if (j < n) {
-                b0[j] += b0[i];
-                b1[j] += b1[i];
+                b[j].first += b[i].first;
+                b[j].second += b[i].second;
             }
         }
     }
     void rangeadd(int l, int r, long long x) {
         assert(0 <= l && l <= r && r <= n);
+        long long lx = l * x, rx = r * x;
         for (int i = l; i < n; i |= i + 1) {
-            b0[i] -= l * x;
-            b1[i] += x;
+            b[i].first -= lx;
+            b[i].second += x;
         }
         for (int i = r; i < n; i |= i + 1) {
-            b0[i] += r * x;
-            b1[i] -= x;
+            b[i].first += rx;
+            b[i].second -= x;
         }
     }
     long long prefix(int r) const {
-        long long a = 0, b = 0;
+        long long s0 = 0, s1 = 0;
         for (int i = r; i; i &= i - 1) {
-            a += b0[i - 1];
-            b += b1[i - 1];
+            s0 += b[i - 1].first;
+            s1 += b[i - 1].second;
         }
-        return a + b * r;
+        return s0 + s1 * r;
     }
     long long sum(int l, int r) const { return prefix(r) - prefix(l); }
     // 非負列で累積和が w 以上になる最初の添字。見つからなければ n。
     int lower_bound(long long w) const {
+        if (w <= 0) return 0;
         int p = 0;
-        long long a = 0, b = 0;
+        long long s0 = 0, s1 = 0;
         for (int step = n ? 1 << (31 - __builtin_clz(n)) : 0; step; step >>= 1) {
             int i = p + step;
-            if (i <= n && a + b0[i - 1] + (b + b1[i - 1]) * i < w) {
-                p = i;
-                a += b0[i - 1];
-                b += b1[i - 1];
+            if (i <= n) {
+                long long t0 = s0 + b[i - 1].first, t1 = s1 + b[i - 1].second;
+                if (t0 + t1 * i < w) {
+                    p = i;
+                    s0 = t0;
+                    s1 = t1;
+                }
             }
         }
         return p;

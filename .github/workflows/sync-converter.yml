@@ -1,0 +1,21 @@
+name: Notify PyPy converter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - algorithm_library/python/**
+      - algorithm_library/codon/**
+      - algorithm_library/cpp-from-py/**
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request library sync on the converter's main branch
+        env:
+          GH_TOKEN: ${{ secrets.PYPY_TO_CODON_TOKEN || secrets.GH_PAT }}
+        run: gh workflow run sync-libraries.yml --repo yu-0811/pypy_to_codon --ref main

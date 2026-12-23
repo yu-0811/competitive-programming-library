@@ -1,15 +1,17 @@
 #include <bits/stdc++.h>
+#include "Barrett.cpp"
 using namespace std;
 
 struct FFT {
     int mod, g;
+    Barrett barrett;
 
     using T = long long;
     static int bsf(unsigned x) { return __builtin_ctz(x); }
     int rank2;
     vector<T> root, iroot, rate2, irate2, rate3, irate3;
     explicit FFT(int m)
-        : mod(m), g(primitive_root_constexpr(m)), rank2(bsf(m - 1)), root(rank2 + 1),
+        : mod(m), g(primitive_root_constexpr(m)), barrett(m), rank2(bsf(m - 1)), root(rank2 + 1),
           iroot(rank2 + 1), rate2(rank2), irate2(rank2), rate3(rank2), irate3(rank2) {
         root[rank2] = modpow(g, (mod - 1) >> rank2);
         iroot[rank2] = modpow(root[rank2], mod - 2);
@@ -75,6 +77,7 @@ struct FFT {
         }
     }
 
+    T mul_mod(T a, T b) const { return barrett.reduce(a * b); }
     T plus_mod(T a, T b) const { return a + b >= mod ? a + b - mod : a + b; }
     T minus_mod(T a, T b) const { return a < b ? a + mod - b : a - b; }
 
@@ -93,28 +96,28 @@ struct FFT {
                 if (step == 1) {
                     for (int i = 0; i < p; i++) {
                         T x = b[i], y = b[i + p];
-                        if (!Inv) y = y * w % mod;
+                        if (!Inv) y = mul_mod(y, w);
                         b[i] = plus_mod(x, y);
                         b[i + p] = minus_mod(x, y);
-                        if (Inv) b[i + p] = b[i + p] * w % mod;
+                        if (Inv) b[i + p] = mul_mod(b[i + p], w);
                     }
                 } else {
-                    T w2 = w * w % mod, w3 = w2 * w % mod, imag = Inv ? iroot[2] : root[2];
+                    T w2 = mul_mod(w, w), w3 = mul_mod(w2, w), imag = Inv ? iroot[2] : root[2];
                     for (int i = 0; i < p; i++) {
                         T x = b[i], y = b[i + p], z = b[i + 2 * p], t = b[i + 3 * p];
                         if constexpr (Inv) {
                             T a0 = plus_mod(x, y), a1 = minus_mod(x, y);
-                            T a2 = plus_mod(z, t), a3 = minus_mod(z, t) * imag % mod;
+                            T a2 = plus_mod(z, t), a3 = mul_mod(minus_mod(z, t), imag);
                             b[i] = plus_mod(a0, a2);
-                            b[i + p] = plus_mod(a1, a3) * w % mod;
-                            b[i + 2 * p] = minus_mod(a0, a2) * w2 % mod;
-                            b[i + 3 * p] = minus_mod(a1, a3) * w3 % mod;
+                            b[i + p] = mul_mod(plus_mod(a1, a3), w);
+                            b[i + 2 * p] = mul_mod(minus_mod(a0, a2), w2);
+                            b[i + 3 * p] = mul_mod(minus_mod(a1, a3), w3);
                         } else {
-                            y = y * w % mod;
-                            z = z * w2 % mod;
-                            t = t * w3 % mod;
+                            y = mul_mod(y, w);
+                            z = mul_mod(z, w2);
+                            t = mul_mod(t, w3);
                             T a0 = plus_mod(x, z), a1 = minus_mod(x, z);
-                            T a2 = plus_mod(y, t), a3 = minus_mod(y, t) * imag % mod;
+                            T a2 = plus_mod(y, t), a3 = mul_mod(minus_mod(y, t), imag);
                             b[i] = plus_mod(a0, a2);
                             b[i + p] = minus_mod(a0, a2);
                             b[i + 2 * p] = plus_mod(a1, a3);
@@ -122,7 +125,7 @@ struct FFT {
                         }
                     }
                 }
-                if (s + 1 < groups) w = w * rate[bsf(~s)] % mod;
+                if (s + 1 < groups) w = mul_mod(w, rate[bsf(~s)]);
             }
             done += step;
         }
@@ -134,21 +137,24 @@ struct FFT {
         butterfly_inv(a);
         T inv = modpow(a.size(), mod - 2);
         for (T& x : a)
-            x = x * inv % mod;
+            x = mul_mod(x, inv);
     }
 
     vector<long long> convolution(vector<long long> a, vector<long long> b) const {
         int n = (int)a.size(), m = (int)b.size();
         if (n == 0 || m == 0) return {};
-        for (auto& x : a)
-            x = (x % mod + mod) % mod;
-        for (auto& x : b)
-            x = (x % mod + mod) % mod;
+        auto normalize = [&](T& x) {
+            if (uint64_t(x) < uint64_t(mod)) return;
+            x %= mod;
+            if (x < 0) x += mod;
+        };
+        for (auto& x : a) normalize(x);
+        for (auto& x : b) normalize(x);
         if (min(n, m) <= 40) {
             vector<long long> res(n + m - 1);
             for (int i = 0; i < n; i++)
                 for (int j = 0; j < m; j++)
-                    res[i + j] = (res[i + j] + a[i] * b[j]) % mod;
+                    res[i + j] = barrett.reduce(res[i + j] + a[i] * b[j]);
             return res;
         }
         int z = 1;
@@ -159,7 +165,7 @@ struct FFT {
         ntt(a, false);
         ntt(b, false);
         for (int i = 0; i < z; i++)
-            a[i] = a[i] * b[i] % mod;
+            a[i] = mul_mod(a[i], b[i]);
         ntt(a, true);
         a.resize(n + m - 1);
         return a;

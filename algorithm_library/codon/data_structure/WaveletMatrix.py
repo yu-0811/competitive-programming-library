@@ -6,15 +6,14 @@ from bisect import bisect_left
 class _WaveletLevel:
     bit: int
     mid: int
-    zeros: list[u64]
-    prefix: list[u32]
+    blocks: list[tuple[u64, int]]
 
     def rank0(s, l: int, r: int) -> tuple[int, int]:
-        # [0, l), [0, r) の 0 の個数をまとめて求める。
-        li = l >> 6
-        ri = r >> 6
-        a = int(s.prefix[li]) + (s.zeros[li] & ((u64(1) << u64(l & 63)) - u64(1))).popcnt()
-        b = int(s.prefix[ri]) + (s.zeros[ri] & ((u64(1) << u64(r & 63)) - u64(1))).popcnt()
+        # ビット列とその直前までの累積個数を同じ場所から読む。
+        left, a = s.blocks[l >> 6]
+        right, b = s.blocks[r >> 6]
+        a += (left & ((u64(1) << u64(l & 63)) - u64(1))).popcnt()
+        b += (right & ((u64(1) << u64(r & 63)) - u64(1))).popcnt()
         return a, b
 
 
@@ -27,45 +26,46 @@ class WaveletMatrix:
 
     def __init__(self, data: list[T], T: type):
         self.n = n = len(data)
-        unique = set(data)
         self.values: list[T] = []
-        self.rank: dict[T, int] = {}
+        self.rank: dict[T, int] = {x: 0 for x in data}
         a: list[int] = []
         # 整数の値域が狭ければ最小値を引くだけで、座標圧縮に比べて高々 1 段増える。
         if isinstance(data, list[int]) and n:
-            lo, hi = min(unique), max(unique)
-            if Int[128](hi) - Int[128](lo) < Int[128](2 * len(unique)):
+            lo, hi = min(self.rank), max(self.rank)
+            if Int[128](hi) - Int[128](lo) < Int[128](2 * len(self.rank)):
                 self.values = [lo + i for i in range(hi - lo + 1)]
                 a = [x - lo for x in data]
+                self.rank = {}
         if not self.values:
-            self.values = sorted(unique)
-            self.rank = {x: i for i, x in enumerate(self.values)}
+            self.values = sorted(self.rank)
+            for i, x in enumerate(self.values):
+                self.rank[x] = i
             a = [self.rank[x] for x in data]
         self.levels: list[_WaveletLevel] = []
-        ones = [0] * n
+        ones = Array[int](n)
         num_blocks = (n >> 6) + 1
         for shift in range(bit_length(max(0, len(self.values) - 1)) - 1, -1, -1):
-            # r = n でもブロックを参照できるようにする。
-            zeros = [u64(0)] * num_blocks
-            prefix = [u32(0)] * num_blocks
+            # r = n でも参照できるよう、末尾の空ブロックも含める。
+            blocks = List[tuple[u64, int]](num_blocks)
             z = 0
-            for i in range(n):
-                x = a[i]
-                if ((x >> shift) & 1) == 0:
-                    zeros[i >> 6] |= u64(1) << u64(i & 63)
+            for block in range(num_blocks):
+                start = z
+                bits = u64(0)
+                base = block << 6
+                for i in range(base, min(base + 64, n)):
+                    x = a[i]
+                    zero = 1 ^ ((x >> shift) & 1)
+                    bits |= u64(zero) << u64(i - base)
+                    # 両側の末尾に仮置きし、採用する側の添字だけ進める。
                     a[z] = x
-                    z += 1
-                else:
                     ones[i - z] = x
-            total = 0
-            for i in range(num_blocks):
-                prefix[i] = u32(total)
-                total += zeros[i].popcnt()
-            self.levels.append(_WaveletLevel(1 << shift, total, zeros, prefix))
+                    z += zero
+                blocks.append((bits, start))
+            self.levels.append(_WaveletLevel(1 << shift, z, blocks))
             if shift and z < n:
                 str.memcpy(
                     (a.arr.ptr + z).as_byte(),
-                    ones.arr.ptr.as_byte(),
+                    ones.ptr.as_byte(),
                     (n - z) * 8,
                 )
 
@@ -109,6 +109,8 @@ class WaveletMatrix:
             if i == len(s.values) or s.values[i] != x:
                 return 0
         for level in s.levels:
+            if l == r:
+                break
             a, b = level.rank0(l, r)
             if i & level.bit:
                 l, r = level.mid + l - a, level.mid + r - b
@@ -126,6 +128,8 @@ class WaveletMatrix:
             return r - l
         less = 0
         for level in s.levels:
+            if l == r:
+                break
             a, b = level.rank0(l, r)
             if i & level.bit:
                 # 0 側はすべて x 未満。1 側だけを次の段で調べる。

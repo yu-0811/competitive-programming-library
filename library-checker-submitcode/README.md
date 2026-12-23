@@ -67,12 +67,14 @@ if __name__ == "__main__":
 
 ## 追加済みの提出コード
 
-42 個のライブラリを、42 問・59 本の提出コードで確認できます。
+43 個のライブラリを、55 問・72 本の提出コードで確認できます。
 同じ問題に複数の実装を用意しているものもあります。
 
 | ライブラリ | 提出コード | Library Checker 問題 |
 | --- | --- | --- |
 | `graph/UnionFind.py` | [pypy/graph/unionfind.test.py](pypy/graph/unionfind.test.py) | [Unionfind](https://judge.yosupo.jp/problem/unionfind) |
+| `graph/UnionFind.py` + `techniques/TupleSort.py` | [pypy/graph/minimum_spanning_tree.test.py](pypy/graph/minimum_spanning_tree.test.py) | [Minimum Spanning Tree](https://judge.yosupo.jp/problem/minimum_spanning_tree) |
+| `graph/CSR.py` | [pypy/graph/shortest_path.test.py](pypy/graph/shortest_path.test.py) | [Shortest Path](https://judge.yosupo.jp/problem/shortest_path) |
 | `graph/PotentialUnionFind.py` | [pypy/graph/unionfind_with_potential.test.py](pypy/graph/unionfind_with_potential.test.py) | [Unionfind with Potential](https://judge.yosupo.jp/problem/unionfind_with_potential) |
 | `graph/SCC.py` | [pypy/graph/scc.test.py](pypy/graph/scc.test.py) | [Strongly Connected Components](https://judge.yosupo.jp/problem/scc) |
 | `graph/LCA.py` | [pypy/graph/lca.test.py](pypy/graph/lca.test.py) | [Lowest Common Ancestor](https://judge.yosupo.jp/problem/lca) |
@@ -85,12 +87,15 @@ if __name__ == "__main__":
 | `graph/cycle_detect.py` | [pypy/graph/cycle_detection_undirected.test.py](pypy/graph/cycle_detection_undirected.test.py) | [Cycle Detection (Undirected)](https://judge.yosupo.jp/problem/cycle_detection_undirected) |
 | `graph/maxflow.py` | [pypy/graph/bipartitematching.test.py](pypy/graph/bipartitematching.test.py) | [Bipartite Matching](https://judge.yosupo.jp/problem/bipartitematching) |
 | `graph/hopcroft_karp.py` | [pypy/graph/bipartitematching_hopcroft_karp.test.py](pypy/graph/bipartitematching_hopcroft_karp.test.py) | [Bipartite Matching](https://judge.yosupo.jp/problem/bipartitematching) |
+| `graph/hopcroft_karp.py` | [pypy/graph/bipartite_independent_set.test.py](pypy/graph/bipartite_independent_set.test.py) | [Independent Set on Bipartite Graph](https://judge.yosupo.jp/problem/bipartite_independent_set) |
 | `graph/hungarian.py` | [pypy/graph/assignment.test.py](pypy/graph/assignment.test.py) | [Assignment Problem](https://judge.yosupo.jp/problem/assignment) |
 | `data_structure/BIT.py` | [pypy/data_structure/point_add_range_sum_bit.test.py](pypy/data_structure/point_add_range_sum_bit.test.py) | [Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) |
 | `data_structure/BIT.py` | [pypy/data_structure/predecessor_problem_bit.test.py](pypy/data_structure/predecessor_problem_bit.test.py) | [Predecessor Problem](https://judge.yosupo.jp/problem/predecessor_problem) |
 | `data_structure/Deque.py` | [pypy/data_structure/deque.test.py](pypy/data_structure/deque.test.py) | [Deque](https://judge.yosupo.jp/problem/deque) |
 | `data_structure/BucketList.py` | [pypy/data_structure/deque_bucket_list.test.py](pypy/data_structure/deque_bucket_list.test.py) | [Deque](https://judge.yosupo.jp/problem/deque) |
 | `data_structure/SortedSet.py` | [pypy/data_structure/ordered_set.test.py](pypy/data_structure/ordered_set.test.py) | [Ordered Set](https://judge.yosupo.jp/problem/ordered_set) |
+| `data_structure/SortedSet.py` | [pypy/data_structure/point_set_range_frequency.test.py](pypy/data_structure/point_set_range_frequency.test.py) | [Point Set Range Frequency](https://judge.yosupo.jp/problem/point_set_range_frequency) |
+| `data_structure/Segtree.py` + `data_structure/SortedSet.py` | [pypy/data_structure/majority_voting.test.py](pypy/data_structure/majority_voting.test.py) | [Majority Voting](https://judge.yosupo.jp/problem/majority_voting) |
 | `data_structure/SortedMultiset.py` | [pypy/data_structure/ordered_set_multiset.test.py](pypy/data_structure/ordered_set_multiset.test.py) | [Ordered Set](https://judge.yosupo.jp/problem/ordered_set) |
 | `data_structure/SortedMultiset.py` | [pypy/data_structure/double_ended_priority_queue_multiset.test.py](pypy/data_structure/double_ended_priority_queue_multiset.test.py) | [Double-Ended Priority Queue](https://judge.yosupo.jp/problem/double_ended_priority_queue) |
 | `data_structure/Segtree.py` | [pypy/data_structure/point_add_range_sum_segtree.test.py](pypy/data_structure/point_add_range_sum_segtree.test.py) | [Point Add Range Sum](https://judge.yosupo.jp/problem/point_add_range_sum) |
@@ -106,6 +111,10 @@ if __name__ == "__main__":
 | `data_structure/WaveletMatrix.py`（直前の出現位置） | [pypy/data_structure/static_range_count_distinct.test.py](pypy/data_structure/static_range_count_distinct.test.py) | [Static Range Count Distinct](https://judge.yosupo.jp/problem/static_range_count_distinct) |
 | `data_structure/CartesianTree.py` | [pypy/data_structure/cartesian_tree.test.py](pypy/data_structure/cartesian_tree.test.py) | [Cartesian Tree](https://judge.yosupo.jp/problem/cartesian_tree) |
 | `data_structure/LazySegtree.py` | [pypy/data_structure/range_affine_range_sum.test.py](pypy/data_structure/range_affine_range_sum.test.py) | [Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) |
+| `data_structure/LazySegtree.py` | [pypy/data_structure/range_add_range_min.test.py](pypy/data_structure/range_add_range_min.test.py) | [Range Add Range Min](https://judge.yosupo.jp/problem/range_add_range_min) |
+| `data_structure/LazySegtree.py` | [pypy/data_structure/range_affine_point_get.test.py](pypy/data_structure/range_affine_point_get.test.py) | [Range Affine Point Get](https://judge.yosupo.jp/problem/range_affine_point_get) |
+| `data_structure/LazySegtree.py` | [pypy/data_structure/range_set_range_composite.test.py](pypy/data_structure/range_set_range_composite.test.py) | [Range Set Range Composite](https://judge.yosupo.jp/problem/range_set_range_composite) |
+| `data_structure/LazySegtree.py` + `techniques/TupleSort.py` | [pypy/data_structure/area_of_union_of_rectangles.test.py](pypy/data_structure/area_of_union_of_rectangles.test.py) | [Area of Union of Rectangles](https://judge.yosupo.jp/problem/area_of_union_of_rectangles) |
 | `data_structure/TupleLazySegtree.py` | [pypy/data_structure/range_affine_range_sum_tuple.test.py](pypy/data_structure/range_affine_range_sum_tuple.test.py) | [Range Affine Range Sum](https://judge.yosupo.jp/problem/range_affine_range_sum) |
 | `data_structure/SegtreeBeats.py` | [pypy/data_structure/range_chmin_chmax_add_range_sum.test.py](pypy/data_structure/range_chmin_chmax_add_range_sum.test.py) | [Range Chmin Chmax Add Range Sum](https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum) |
 | `string/SuffixArray.py` | [pypy/string/suffixarray.test.py](pypy/string/suffixarray.test.py) | [Suffix Array](https://judge.yosupo.jp/problem/suffixarray) |
@@ -121,6 +130,7 @@ if __name__ == "__main__":
 | `math/MatrixPower.py`（`vec_mul`） | [pypy/math/pow_of_matrix_vec.test.py](pypy/math/pow_of_matrix_vec.test.py) | [Power of Matrix](https://judge.yosupo.jp/problem/pow_of_matrix) |
 | `math/mobius.py` | [pypy/math/bitwise_and_convolution.test.py](pypy/math/bitwise_and_convolution.test.py) | [Bitwise And Convolution](https://judge.yosupo.jp/problem/bitwise_and_convolution) |
 | `math/PIE.py` | [pypy/math/gcd_convolution.test.py](pypy/math/gcd_convolution.test.py) | [Gcd Convolution](https://judge.yosupo.jp/problem/gcd_convolution) |
+| `math/PIE.py` | [pypy/math/lcm_convolution.test.py](pypy/math/lcm_convolution.test.py) | [Lcm Convolution](https://judge.yosupo.jp/problem/lcm_convolution) |
 | `math/factorization.py`（素数列挙） | [pypy/math/enumerate_primes.test.py](pypy/math/enumerate_primes.test.py) | [Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) |
 | `math/factorization.py`（試し割り・64 ビット素数判定） | [pypy/math/primality_test.test.py](pypy/math/primality_test.test.py) | [Primality Test](https://judge.yosupo.jp/problem/primality_test) |
 | `math/factorization.py`（最小素因数表・大きいケースは奇数の篩） | [pypy/math/enumerate_primes_spf.test.py](pypy/math/enumerate_primes_spf.test.py) | [Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) |
@@ -129,8 +139,11 @@ if __name__ == "__main__":
 | `techniques/2-SAT.py` | [pypy/techniques/two_sat.test.py](pypy/techniques/two_sat.test.py) | [2 Sat](https://judge.yosupo.jp/problem/two_sat) |
 | `techniques/TupleSort.py`（先頭1成分） | [pypy/data_structure/associative_array.test.py](pypy/data_structure/associative_array.test.py) | [Associative Array](https://judge.yosupo.jp/problem/associative_array) |
 | `techniques/TupleSort.py`（先頭2成分） + `data_structure/BIT.py` | [pypy/data_structure/rectangle_sum.test.py](pypy/data_structure/rectangle_sum.test.py) | [Rectangle Sum](https://judge.yosupo.jp/problem/rectangle_sum) |
+| `techniques/TupleSort.py`（先頭2成分） + `data_structure/BIT.py` | [pypy/data_structure/static_range_sum_with_upper_bound.test.py](pypy/data_structure/static_range_sum_with_upper_bound.test.py) | [Static Range Sum with Upper Bound](https://judge.yosupo.jp/problem/static_range_sum_with_upper_bound) |
 | `techniques/TupleSort.py`（全3成分） | [pypy/data_structure/static_range_frequency_tuple_sort.test.py](pypy/data_structure/static_range_frequency_tuple_sort.test.py) | [Static Range Frequency](https://judge.yosupo.jp/problem/static_range_frequency) |
 | `techniques/Compression.py` + `data_structure/BIT.py`（Mo テンプレートの具体化） | [pypy/techniques/static_range_inversions_query.test.py](pypy/techniques/static_range_inversions_query.test.py) | [Static Range Inversions Query](https://judge.yosupo.jp/problem/static_range_inversions_query) |
+| `techniques/Compression.py`（ロールバック Mo） | [pypy/techniques/static_range_mode_query.test.py](pypy/techniques/static_range_mode_query.test.py) | [Static Range Mode Query](https://judge.yosupo.jp/problem/static_range_mode_query) |
+| `data_structure/Segtree.py` + `techniques/Compression.py` | [pypy/techniques/longest_increasing_subsequence.test.py](pypy/techniques/longest_increasing_subsequence.test.py) | [Longest Increasing Subsequence](https://judge.yosupo.jp/problem/longest_increasing_subsequence) |
 
 ## ローカルでの確認
 

@@ -44,7 +44,8 @@ class EulerTour:
     # 任意の頂点番号・根・辺重み。頂点は 0..N-1 または 1..N。
     def __init__(self, N):
         self.N = N
-        self.G: list[list[tuple[int, int, int]]] = [[] for _ in range(N + 1)]
+        # 木の平均次数は 2 未満。各隣接リストの初期容量を抑える。
+        self.G = [List[tuple[int, int, int]](2) for _ in range(N + 1)]
         self._in = [-1] * (N + 1)
         self._out = [-1] * (N + 1)
         self.m = 0
@@ -54,6 +55,8 @@ class EulerTour:
         self.depth: list[int] = []
         self.root = 0
         self.fen = _EulerTourBIT()
+        self.parent_rank: list[int] = []
+        self.mask: list[int] = []
         self.lca_tab: list[list[int]] = []
         self.rank: list[int] = []
         self.order: list[int] = []
@@ -71,14 +74,36 @@ class EulerTour:
 
     def _build_lca(s):
         s.has_lca = True
-        order = s.order = [v for v, e in zip(s.vs, s.es) if e >= 0]
-        rank = s.rank = [0] * (s.N + 1)
-        for i, v in enumerate(order):
-            rank[v] = i
         # 行きがけ順で u<v なら、区間 (u,v] の親の最小順位が LCA。
-        a = [rank[abs(s.vs[s._in[v] - 1])] for v in order[1:]]
-        tab = s.lca_tab = [a]
-        for k in range(_euler_tour_bit_length(len(a)) - 1):
+        # 行きがけの直前に訪れた頂点が親なので、巡回列を順に読むだけでよい。
+        order = s.order = [s.root]
+        rank = s.rank = [0] * (s.N + 1)
+        a = s.parent_rank = List[int](s.N)
+        for i in range(1, len(s.vs)):
+            if s.es[i] > 0:
+                v = s.vs[i]
+                rank[v] = len(order)
+                order.append(v)
+                a.append(rank[abs(s.vs[i - 1])])
+        n = len(a)
+        # 64 要素ずつ、最小値の候補を単調スタックに積み、添字をビット集合で残す。
+        masks = s.mask = [0] * n
+        blocks = []
+        for base in range(0, n, 64):
+            mask = 0
+            for i in range(base, min(base + 64, n)):
+                while mask:
+                    j = 63 - mask.__ctlz__()
+                    if a[base + j] < a[i]:
+                        break
+                    mask ^= 1 << j
+                mask |= 1 << (i - base)
+                masks[i] = mask
+            blocks.append(a[base + mask.__cttz__()])
+
+        # Sparse Table にはブロックごとの最小値だけを載せる。
+        tab = s.lca_tab = [blocks]
+        for k in range(_euler_tour_bit_length(len(blocks)) - 1):
             prev = tab[-1]
             row = prev[1 << k :]
             for i in range(len(row)):
@@ -110,7 +135,8 @@ class EulerTour:
                         ws[t], es[t] = w, i
                     else:
                         parent[u] = v
-                        stack.extend((~u, u))
+                        stack.append(~u)
+                        stack.append(u)
             else:
                 child = ~v
                 v = parent[child]
@@ -139,10 +165,19 @@ class EulerTour:
             return u
         if not s.has_lca:
             s._build_lca()
-        l, r = s.rank[u], s.rank[v]
-        k = _euler_tour_bit_length(r - l) - 1
-        row = s.lca_tab[k]
-        return s.order[min(row[l], row[r - (1 << k)])]
+        l, r = s.rank[u], s.rank[v] - 1
+        # 両端のブロックは区間内に残る候補のうち、最下位ビットが最小値の位置。
+        a, b = l >> 6, r >> 6
+        end = min(r, (a << 6) + 63)
+        candidates = s.mask[end] & (-1 << (l & 63))
+        best = s.parent_rank[(a << 6) + candidates.__cttz__()]
+        if a < b:
+            best = min(best, s.parent_rank[(b << 6) + s.mask[r].__cttz__()])
+        if a + 1 < b:
+            k = _euler_tour_bit_length(b - a - 1) - 1
+            row = s.lca_tab[k]
+            best = min(best, row[a + 1], row[b - (1 << k)])
+        return s.order[best]
 
     def get_distance(s, u, v):
         a = s.lca(u, v)

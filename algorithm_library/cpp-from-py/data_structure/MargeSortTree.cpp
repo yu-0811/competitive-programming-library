@@ -2,70 +2,147 @@
 using namespace std;
 
 template <class T> auto range_frequency(const vector<T>& data) {
-    unordered_map<T, vector<int>> pos;
-    for (int i = 0; i < (int)data.size(); i++)
-        pos[data[i]].push_back(i);
-    return [pos = move(pos)](int l, int r, const T& x) -> int {
-        auto it = pos.find(x);
-        if (it == pos.end()) return 0;
-        const auto& a = it->second;
-        return lower_bound(a.begin(), a.end(), r) - lower_bound(a.begin(), a.end(), l);
+    int n = (int)data.size();
+    vector<T> values;
+    vector<int> offsets, indices;
+    if (n > 0) {
+        vector<pair<T, int>> ord(n);
+        for (int i = 0; i < n; ++i) ord[i] = {data[i], i};
+        sort(ord.begin(), ord.end());
+        values.reserve(n);
+        offsets.reserve(n + 1);
+        indices.resize(n);
+        for (int i = 0; i < n; ++i) {
+            if (values.empty() || values.back() < ord[i].first) {
+                values.push_back(ord[i].first);
+                offsets.push_back(i);
+            }
+            indices[i] = ord[i].second;
+        }
+        offsets.push_back(n);
+    }
+    return [values = move(values), offsets = move(offsets),
+            indices = move(indices)](int l, int r, const T& x) -> int {
+        if (l >= r) return 0;
+        auto it = lower_bound(values.begin(), values.end(), x);
+        if (it == values.end() || x < *it) return 0;
+        int id = (int)(it - values.begin());
+        auto beg = indices.begin() + offsets[id];
+        auto end = indices.begin() + offsets[id + 1];
+        if (end - beg == 1) return (*beg >= l && *beg < r) ? 1 : 0;
+        return (int)(lower_bound(beg, end, r) - lower_bound(beg, end, l));
     };
 }
 
-// 親の先頭 k 要素に含まれる左の子の要素数を保持し、二分探索を根だけで行う。
+// ソート済み配列と元添字のビットベクトル木で区間内の値域個数を O(log n) で求める。
 template <class T> struct MergeSortTree {
-    int size = 1;
-    vector<vector<T>> tree;
-    vector<vector<int>> link;
-    explicit MergeSortTree(const vector<T>& a) {
-        while (size < (int)a.size())
-            size *= 2;
-        tree.resize(2 * size);
-        link.resize(size);
-        for (int i = 0; i < (int)a.size(); i++)
-            tree[size + i] = {a[i]};
-        for (int i = size - 1; i; i--) {
-            auto &l = tree[i * 2], &r = tree[i * 2 + 1];
-            tree[i].reserve(l.size() + r.size());
-            link[i].reserve(l.size() + r.size() + 1);
-            link[i].push_back(0);
-            int x = 0, y = 0;
-            while (x < (int)l.size() || y < (int)r.size()) {
-                if (y == (int)r.size() || (x < (int)l.size() && !(r[y] < l[x])))
-                    tree[i].push_back(l[x++]);
-                else
-                    tree[i].push_back(r[y++]);
-                link[i].push_back(x);
+    static int popcnt64(uint64_t x) {
+#ifdef __POPCNT__
+        return __builtin_popcountll(x);
+#else
+        x -= (x >> 1) & 0x5555555555555555ULL;
+        x = (x & 0x3333333333333333ULL) + ((x >> 2) & 0x3333333333333333ULL);
+        return (int)((((x + (x >> 4)) & 0x0f0f0f0f0f0f0f0fULL) * 0x0101010101010101ULL) >> 56);
+#endif
+    }
+    struct Block {
+        uint64_t bit = 0;
+        uint32_t sum = 0;
+    };
+    struct Level {
+        int bit, mid = 0;
+        vector<Block> blocks;
+        Level(int bit, int n) : bit(bit), blocks((n >> 6) + 1) {}
+        int rank0(int r) const {
+            const auto& blk = blocks[r >> 6];
+            return (int)blk.sum + popcnt64(blk.bit & ((1ULL << (r & 63)) - 1));
+        }
+    };
+
+    int n = 0;
+    vector<T> values;
+    vector<int> pos;
+    vector<Level> levels;
+
+    explicit MergeSortTree(const vector<T>& a) : n(a.size()) {
+        if (!n) return;
+        vector<pair<T, int>> ord(n);
+        for (int i = 0; i < n; ++i) ord[i] = {a[i], i};
+        sort(ord.begin(), ord.end());
+        values.reserve(n);
+        pos.resize(n);
+        for (int i = 0; i < n; ++i) {
+            values.push_back(move(ord[i].first));
+            pos[i] = ord[i].second;
+        }
+        vector<int> cur = pos, ones(n);
+        for (int bit = n > 1 ? 1 << (31 - __builtin_clz(n - 1)) : 0; bit; bit >>= 1) {
+            auto& level = levels.emplace_back(bit, n);
+            int z = 0, o = 0;
+            for (int i = 0; i < n; ++i) {
+                int x = cur[i];
+                if (!(x & bit)) {
+                    level.blocks[i >> 6].bit |= 1ULL << (i & 63);
+                    cur[z++] = x;
+                } else {
+                    ones[o++] = x;
+                }
             }
+            uint32_t total = 0;
+            for (auto& blk : level.blocks) {
+                blk.sum = total;
+                total += (uint32_t)popcnt64(blk.bit);
+            }
+            level.mid = (int)total;
+            if (bit > 1 && o > 0) copy_n(ones.begin(), o, cur.begin() + z);
         }
     }
-    int prefix(int r, int k) const {
-        if (r == size) return k;
-        int ans = 0, v = 1;
-        for (int w = size / 2; w && k; w /= 2) {
-            int left = link[v][k];
-            v *= 2;
-            if (r & w) {
-                ans += left;
-                k -= left;
-                v++;
-            } else
-                k = left;
+
+    int count_pos_lt(int lo, int hi, int bound) const {
+        if (lo >= hi || bound <= 0) return 0;
+        if (bound >= n) return hi - lo;
+        int less = 0;
+        for (const auto& level : levels) {
+            int a = level.rank0(lo), b = level.rank0(hi);
+            if (bound & level.bit) {
+                less += b - a;
+                lo += level.mid - a;
+                hi += level.mid - b;
+            } else {
+                lo = a;
+                hi = b;
+            }
+            if (lo == hi) break;
         }
-        return ans;
+        return less;
     }
+
+    int count_pos_range(int lo, int hi, int l, int r) const {
+        if (lo >= hi) return 0;
+        if (l == 0 && r == n) return hi - lo;
+        if (hi - lo <= 16) {
+            int ans = 0;
+            for (int i = lo; i < hi; ++i) ans += (pos[i] >= l && pos[i] < r);
+            return ans;
+        }
+        return count_pos_lt(lo, hi, r) - count_pos_lt(lo, hi, l);
+    }
+
     int query_leq(int l, int r, const T& x) const {
+        l = max(l, 0);
+        r = min(r, n);
         if (l >= r) return 0;
-        const auto& a = tree[1];
-        int k = upper_bound(a.begin(), a.end(), x) - a.begin();
-        return prefix(r, k) - prefix(l, k);
+        int hi = (int)(upper_bound(values.begin(), values.end(), x) - values.begin());
+        return count_pos_range(0, hi, l, r);
     }
+
     int query_range(int l, int r, const T& a, const T& b) const {
+        l = max(l, 0);
+        r = min(r, n);
         if (l >= r || !(a < b)) return 0;
-        const auto& v = tree[1];
-        int lo = lower_bound(v.begin(), v.end(), a) - v.begin(),
-            hi = lower_bound(v.begin(), v.end(), b) - v.begin();
-        return prefix(r, hi) - prefix(l, hi) - prefix(r, lo) + prefix(l, lo);
+        int lo = (int)(lower_bound(values.begin(), values.end(), a) - values.begin());
+        if (lo == n || !(values[lo] < b)) return 0;
+        int hi = (int)(lower_bound(values.begin() + lo + 1, values.end(), b) - values.begin());
+        return count_pos_range(lo, hi, l, r);
     }
 };

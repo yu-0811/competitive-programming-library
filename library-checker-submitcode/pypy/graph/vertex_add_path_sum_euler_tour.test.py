@@ -247,23 +247,38 @@ class EulerTour:
         s.G[v].append((u, w, s.m))
 
     def _build_fentree(s):
-        s.fen = BIT([])
-        n = s.fen.n = len(s.ws)
-        d = s.fen.d = s.ws[:]
-        for i in range(n):
-            j = i | (i + 1)
-            if j < n:
-                d[j] += d[i]
+        s.fen = BIT(s.ws[:])
 
     def _build_lca(s):
-        order = s.order = [v for v, e in zip(s.vs, s.es) if e >= 0]
-        rank = s.rank = [0] * (s.N + 1)
-        for i, v in enumerate(order):
-            rank[v] = i
         # 行きがけ順で u<v なら、区間 (u,v] の親の最小順位が LCA。
-        a = [rank[abs(s.vs[s._in[v] - 1])] for v in order[1:]]
-        tab = s.lca_tab = [a]
-        for k in range(len(a).bit_length() - 1):
+        # 行きがけの直前に訪れた頂点が親なので、巡回列を順に読むだけでよい。
+        order = s.order = [s.root]
+        rank = s.rank = [0] * (s.N + 1)
+        a = s.parent_rank = []
+        for i in range(1, len(s.vs)):
+            if s.es[i] > 0:
+                v = s.vs[i]
+                rank[v] = len(order)
+                order.append(v)
+                a.append(rank[abs(s.vs[i - 1])])
+        n = len(a)
+        # 16 要素ずつ、左右の端からの累積最小値を保存する。
+        pre, suf = a[:], a[:]
+        s.prefix_min, s.suffix_min = pre, suf
+        blocks = []
+        for base in range(0, n, 16):
+            end = min(base + 16, n)
+            for i in range(base + 1, end):
+                if pre[i - 1] < pre[i]:
+                    pre[i] = pre[i - 1]
+            for i in range(end - 2, base - 1, -1):
+                if suf[i + 1] < suf[i]:
+                    suf[i] = suf[i + 1]
+            blocks.append(suf[base])
+
+        # Sparse Table にはブロックごとの最小値だけを載せる。
+        tab = s.lca_tab = [blocks]
+        for k in range(len(blocks).bit_length() - 1):
             prev = tab[-1]
             row = prev[1 << k :]
             for i in range(len(row)):
@@ -294,7 +309,8 @@ class EulerTour:
                         ws[t], es[t] = w, i
                     else:
                         parent[u] = v
-                        stack.extend((~u, u))
+                        stack.append(~u)
+                        stack.append(u)
             else:
                 child = ~v
                 v = parent[child]
@@ -323,10 +339,21 @@ class EulerTour:
             return u
         if s.lca_tab is None:
             s._build_lca()
-        l, r = s.rank[u], s.rank[v]
-        k = (r - l).bit_length() - 1
-        row = s.lca_tab[k]
-        return s.order[min(row[l], row[r - (1 << k)])]
+        l, r = s.rank[u], s.rank[v] - 1
+        a, b = l >> 4, r >> 4
+        if a == b:
+            # 単一のブロック内なら最大 16 要素。
+            best = s.parent_rank[l]
+            for i in range(l + 1, r + 1):
+                if s.parent_rank[i] < best:
+                    best = s.parent_rank[i]
+        else:
+            best = min(s.suffix_min[l], s.prefix_min[r])
+        if a + 1 < b:
+            k = (b - a - 1).bit_length() - 1
+            row = s.lca_tab[k]
+            best = min(best, row[a + 1], row[b - (1 << k)])
+        return s.order[best]
 
     def get_distance(s, u, v):
         a = s.lca(u, v)

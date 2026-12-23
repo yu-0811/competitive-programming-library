@@ -1,10 +1,7 @@
-# LazySegtree.py を写経済みの場合の変更手順:
-# 1. data と lazy に使う成分数の Columns クラスを追加する（同じなら1つでよい）。
-# 2. __init__ と _push 全体を、下のものに差し替える。
-# 3. apply 内の「変更」と付けた行を反映する。
-# ほかのメソッドはそのまま使える。
-# 呼び出し: lazy_segtree(v, op, e, mp, comp, ide, Columns2, Columns2)
-# Columns は取得のたびにタプルを作るため、ide との is 比較は使わず pend で管理する。
+# 成分ごとの配列を指定して使う遅延セグ木。
+# TupleLazySegtree(v, op, e, mp, comp, ide, Columns2, Columns2)
+# LazySegtree.py を写経済みなら、必要な Columns クラスを追加し、
+# __init__ を下のものに差し替えればよい。pend は常に bytearray を使う。
 
 
 class Columns2:
@@ -37,7 +34,6 @@ class Columns3:
 
 
 class TupleLazySegtree:
-    # 変更: __init__ 全体を差し替える。
     # columns は data 用、lazy_columns は lazy 用のクラスを直接指定する。
     def __init__(s, v, op, e, mp, comp, ide, columns, lazy_columns):
         s.n = len(v)
@@ -50,27 +46,25 @@ class TupleLazySegtree:
         s.comp = comp
         d = s.d = columns(2 * z, e)  # data のリストを Columns に置き換える
         s.lz = lazy_columns(z, ide)  # lazy のリストを Columns に置き換える
-        s.pend = [False] * z  # 各内部ノードに未伝播のタグがあるか
+        s.pend = bytearray(z)  # 各内部ノードに未伝播のタグがあるか
         for i, value in enumerate(v, z):  # Columns はスライス代入できないので1点ずつ
             d[i] = value
         for i in range(z - 1, 0, -1):
             d[i] = op(d[2 * i], d[2 * i + 1])
 
-    # 変更: _push 全体を差し替える。タグの有無は pend で判定する。
+    def _all_apply(s, k, f):
+        s.d[k] = s.mp(f, s.d[k])
+        if k < s.z:
+            s.lz[k] = s.comp(f, s.lz[k]) if s.pend[k] else f
+            s.pend[k] = 1
+
     def _push(s, k):
-        pend = s.pend
-        if not pend[k]:
+        if not s.pend[k]:
             return
-        d, lz, mp, comp = s.d, s.lz, s.mp, s.comp
-        f = lz[k]
-        c = 2 * k
-        d[c] = mp(f, d[c])
-        d[c + 1] = mp(f, d[c + 1])
-        if c < s.z:
-            lz[c] = comp(f, lz[c]) if pend[c] else f
-            lz[c + 1] = comp(f, lz[c + 1]) if pend[c + 1] else f
-            pend[c] = pend[c + 1] = True
-        pend[k] = False
+        f = s.lz[k]
+        s.pend[k] = 0
+        s._all_apply(k << 1, f)
+        s._all_apply((k << 1) | 1, f)
 
     def set(s, p, x):
         """p 番目の値をタプル x に更新する。"""
@@ -93,20 +87,30 @@ class TupleLazySegtree:
             push(p >> i)
         return s.d[p]
 
+    def _push_bounds(s, l, r):
+        push = s._push
+        # 境界が揃わず、伝播・再計算が必要になる最初の段
+        left = (l & -l).bit_length()
+        right = (r & -r).bit_length()
+        # 共通の祖先は右端の経路で一度だけ処理する。
+        split = min(s.log + 1, (l ^ r).bit_length())
+        for i in range(s.log, right - 1, -1):
+            push(r >> i)
+        for i in range(split - 1, left - 1, -1):
+            push(l >> i)
+        return left, right, split
+
+    # 区間 [l,r) の演算結果を返す
     def prod(s, l, r):
         assert 0 <= l <= r <= s.n
         if l == r:
             return s.e
-        d, op, push = s.d, s.op, s._push
+        if l == 0 and r == s.n:
+            return s.d[1]
+        d, op = s.d, s.op
         l += s.z
         r += s.z
-        left = (l & -l).bit_length()
-        right = (r & -r).bit_length()
-        for i in range(s.log, 0, -1):
-            if i >= left:
-                push(l >> i)
-            if i >= right:
-                push(r >> i)
+        s._push_bounds(l, r)
         sml = smr = s.e
         while l < r:
             if l & 1:
@@ -117,6 +121,33 @@ class TupleLazySegtree:
             l >>= 1
             r >>= 1
         return op(sml, smr)
+
+    # 区間操作
+    # f は mp に与える引数の f
+    def apply(s, l, r, f):
+        assert 0 <= l <= r <= s.n
+        if l == r:
+            return
+        d, op, z = s.d, s.op, s.z
+        l += z
+        r += z
+        left, right, split = s._push_bounds(l, r)
+        l2, r2 = l, r
+        while l < r:
+            if l & 1:
+                s._all_apply(l, f)
+                l += 1
+            if r & 1:
+                r -= 1
+                s._all_apply(r, f)
+            l >>= 1
+            r >>= 1
+        for i in range(left, split):
+            k = l2 >> i
+            d[k] = op(d[2 * k], d[2 * k + 1])
+        for i in range(right, s.log + 1):
+            k = r2 >> i
+            d[k] = op(d[2 * k], d[2 * k + 1])
 
     def all_prod(s):
         return s.d[1]
@@ -132,46 +163,6 @@ class TupleLazySegtree:
         while p:
             d[p] = op(d[2 * p], d[2 * p + 1])
             p >>= 1
-
-    def apply(s, l, r, f):
-        assert 0 <= l <= r <= s.n
-        if l == r:
-            return
-        d, lz, pend = s.d, s.lz, s.pend  # 変更: pend を追加
-        op, mp, comp = s.op, s.mp, s.comp
-        push, z = s._push, s.z
-        l += z
-        r += z
-        left = (l & -l).bit_length()
-        right = (r & -r).bit_length()
-        for i in range(s.log, 0, -1):
-            if i >= left:
-                push(l >> i)
-            if i >= right:
-                push(r >> i)
-        l2, r2 = l, r
-        while l < r:
-            if l & 1:
-                d[l] = mp(f, d[l])
-                if l < z:
-                    lz[l] = comp(f, lz[l]) if pend[l] else f  # 変更: タグがなければ f を代入
-                    pend[l] = True  # 変更: この行を追加
-                l += 1
-            if r & 1:
-                r -= 1
-                d[r] = mp(f, d[r])
-                if r < z:
-                    lz[r] = comp(f, lz[r]) if pend[r] else f  # 変更: タグがなければ f を代入
-                    pend[r] = True  # 変更: この行を追加
-            l >>= 1
-            r >>= 1
-        for i in range(1, s.log + 1):
-            if i >= left:
-                k = l2 >> i
-                d[k] = op(d[2 * k], d[2 * k + 1])
-            if i >= right:
-                k = r2 >> i
-                d[k] = op(d[2 * k], d[2 * k + 1])
 
     def max_right(s, l, check):
         """check(prod(l, r)) を満たす最大の r。check(e) が真で単調であること。"""

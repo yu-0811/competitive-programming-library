@@ -1,22 +1,28 @@
 #ifndef CPP_FROM_PY_COMB
 #define CPP_FROM_PY_COMB
 #include "extGCD.cpp"
+#include "Barrett.cpp"
 // n! が mod と互いに素であること。C は O(1)、nCk は n が上限を超えても min(k,n-k)
 // が上限内なら使える。
 struct Comb {
     long long mod;
+    Barrett barrett;
     vector<long long> fact, inv;
-    Comb(int n, long long mod) : mod(mod), fact(n + 1, 1), inv(n + 1, 1) {
+    long long mul(long long a, long long b) const {
+        if (mod <= UINT32_MAX) return barrett.reduce(uint64_t(a) * b);
+        return __int128_t(a) * b % mod;
+    }
+    Comb(int n, long long mod) : mod(mod), barrett(mod), fact(n + 1, 1), inv(n + 1, 1) {
         for (int i = 2; i <= n; i++)
-            fact[i] = __int128_t(fact[i - 1]) * i % mod;
+            fact[i] = mul(fact[i - 1], i);
         inv[n] = modinv(fact[n], mod);
         for (int i = n; i > 0; i--)
-            inv[i - 1] = __int128_t(inv[i]) * i % mod;
+            inv[i - 1] = mul(inv[i], i);
     }
     long long C(int n, int k) const {
         if (k < 0 || k > n) return 0;
         assert(n < (int)fact.size());
-        return __int128_t(fact[n]) * inv[k] % mod * inv[n - k] % mod;
+        return mul(mul(fact[n], inv[k]), inv[n - k]);
     }
     long long H(int n, int r) const { return n ? C(n + r - 1, r) : r == 0; }
     long long nCk(long long n, long long k) const {
@@ -27,7 +33,7 @@ struct Comb {
         if (n < k) return 0;
         long long res = inv[k];
         for (int i = 0; i < k; i++)
-            res = __int128_t(res) * (n - i) % mod;
+            res = mul(res, n - i);
         return res;
     }
 };

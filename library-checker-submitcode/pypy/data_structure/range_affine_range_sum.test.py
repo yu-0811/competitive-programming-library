@@ -19,51 +19,109 @@ mod = 998244353
 
 # problem: https://judge.yosupo.jp/problem/range_affine_range_sum
 # BEGIN LIBRARY: algorithm_library/python/data_structure/LazySegtree.py
+class _LazyColumns:
+    # PyPy では整数列を成分別に持つと、長寿命のタプルを大量に保持せずに済む。
+    def __init__(s, n, e):
+        s.a, s.b = [e[0]] * n, [e[1]] * n
+        s.c = [e[2]] * n if len(e) == 3 else None
+        s.rows = None
+
+    def __getitem__(s, i):
+        if s.rows is not None:
+            return s.rows[i]
+        if s.c is None:
+            return s.a[i], s.b[i]
+        return s.a[i], s.b[i], s.c[i]
+
+    def __setitem__(s, i, x):
+        if s.rows is not None:
+            s.rows[i] = x
+        elif s.c is None and type(x) is tuple and len(x) == 2:
+            s.a[i], s.b[i] = x
+        elif s.c is not None and type(x) is tuple and len(x) == 3:
+            s.a[i], s.b[i], s.c[i] = x
+        else:
+            # 値が単位元と異なる型・成分数なら通常のリストに戻す。
+            s.rows = [s[j] for j in range(len(s.a))]
+            s.a = s.b = s.c = None
+            s.rows[i] = x
+
+
+def _lazy_storage(n, e):
+    if type(e) is tuple and len(e) in (2, 3) and all(type(x) is int for x in e):
+        return _LazyColumns(n, e)
+    return [e] * n
+
+
 class lazy_segtree:  # すべて 0-index
-    def _push(s, k):
-        lz = s.lz
-        f = lz[k]
-        # 初期状態・伝播済みのタグは何もしない
-        if f is s.ide:
+    def _all_apply(s, k, f):
+        s.d[k] = s.mp(f, s.d[k])
+        if k >= s.z:
             return
-        d, mp, comp = s.d, s.mp, s.comp
-        c = 2 * k
-        d[c] = mp(f, d[c])
-        d[c + 1] = mp(f, d[c + 1])
-        if c < s.z:
-            lz[c] = comp(f, lz[c])
-            lz[c + 1] = comp(f, lz[c + 1])
-        lz[k] = s.ide
+        if s.pend is None:
+            s.lz[k] = s.comp(f, s.lz[k])
+        else:
+            # 未伝播の操作がなければ合成を省略できる。
+            s.lz[k] = s.comp(f, s.lz[k]) if s.pend[k] else f
+            s.pend[k] = 1
+
+    def _push(s, k):
+        lz, pend = s.lz, s.pend
+        if pend is None:
+            f = lz[k]
+            if f is s.ide:
+                return
+            lz[k] = s.ide
+        else:
+            if not pend[k]:
+                return
+            f = lz[k]
+            pend[k] = 0
+        s._all_apply(k << 1, f)
+        s._all_apply((k << 1) | 1, f)
 
     def __init__(s, v, op, e, mp, comp, ide):
         s.n = len(v)
         s.log = (s.n - 1).bit_length()
         z = s.z = 1 << s.log
-        d = s.d = [e] * (2 * z)
-        s.lz = [ide] * z
+        d = s.d = _lazy_storage(2 * z, e)
+        s.lz = _lazy_storage(z, ide)
+        # 列ごとに持つ場合は取得時にタプルを作り直すので、単位元との is 比較は使えない。
+        s.pend = bytearray(z) if isinstance(s.lz, _LazyColumns) else None
         s.e = e
         s.op = op
         s.mp = mp
         s.comp = comp
         s.ide = ide
-        d[z : z + s.n] = v
+        for i, x in enumerate(v, z):
+            d[i] = x
         for i in range(z - 1, 0, -1):
             d[i] = op(d[2 * i], d[2 * i + 1])
+
+    def _push_bounds(s, l, r):
+        push = s._push
+        # 境界が揃わず、伝播・再計算が必要になる最初の段
+        left = (l & -l).bit_length()
+        right = (r & -r).bit_length()
+        # 共通の祖先は右端の経路で一度だけ処理する。
+        split = min(s.log + 1, (l ^ r).bit_length())
+        for i in range(s.log, right - 1, -1):
+            push(r >> i)
+        for i in range(split - 1, left - 1, -1):
+            push(l >> i)
+        return left, right, split
 
     # 区間 [l,r) の演算結果を返す
     def prod(s, l, r):
         assert 0 <= l <= r <= s.n
-        d, op, push = s.d, s.op, s._push
+        if l == r:
+            return s.e
+        if l == 0 and r == s.n:
+            return s.d[1]
+        d, op = s.d, s.op
         l += s.z
         r += s.z
-        # 境界が揃わず、伝播・再計算が必要になる最初の段
-        left = (l & -l).bit_length()
-        right = (r & -r).bit_length()
-        for i in range(s.log, 0, -1):
-            if i >= left:
-                push(l >> i)
-            if i >= right:
-                push(r >> i)
+        s._push_bounds(l, r)
         sml = smr = s.e
         while l < r:
             if l & 1:
@@ -81,40 +139,26 @@ class lazy_segtree:  # すべて 0-index
         assert 0 <= l <= r <= s.n
         if l == r:
             return
-        d, lz = s.d, s.lz
-        op, mp, comp = s.op, s.mp, s.comp
-        push, z = s._push, s.z
+        d, op, z = s.d, s.op, s.z
         l += z
         r += z
-        # 境界が揃わず、伝播・再計算が必要になる最初の段
-        left = (l & -l).bit_length()
-        right = (r & -r).bit_length()
-        for i in range(s.log, 0, -1):
-            if i >= left:
-                push(l >> i)
-            if i >= right:
-                push(r >> i)
+        left, right, split = s._push_bounds(l, r)
         l2, r2 = l, r
         while l < r:
             if l & 1:
-                d[l] = mp(f, d[l])
-                if l < z:
-                    lz[l] = comp(f, lz[l])
+                s._all_apply(l, f)
                 l += 1
             if r & 1:
                 r -= 1
-                d[r] = mp(f, d[r])
-                if r < z:
-                    lz[r] = comp(f, lz[r])
+                s._all_apply(r, f)
             l >>= 1
             r >>= 1
-        for i in range(1, s.log + 1):
-            if i >= left:
-                k = l2 >> i
-                d[k] = op(d[2 * k], d[2 * k + 1])
-            if i >= right:
-                k = r2 >> i
-                d[k] = op(d[2 * k], d[2 * k + 1])
+        for i in range(left, split):
+            k = l2 >> i
+            d[k] = op(d[2 * k], d[2 * k + 1])
+        for i in range(right, s.log + 1):
+            k = r2 >> i
+            d[k] = op(d[2 * k], d[2 * k + 1])
 
     # option: 一点更新
     def set(s, p, x):
