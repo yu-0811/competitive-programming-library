@@ -1,0 +1,136 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: algorithm_library/cpp-from-py/data_structure/BIT.cpp
+    title: algorithm_library/cpp-from-py/data_structure/BIT.cpp
+  - icon: ':warning:'
+    path: algorithm_library/cpp-from-py/graph/VertexAddSubtreeSum.cpp
+    title: algorithm_library/cpp-from-py/graph/VertexAddSubtreeSum.cpp
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: cpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://judge.yosupo.jp/problem/vertex_add_subtree_sum
+  bundledCode: "#line 1 \"library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp\"\
+    \n// problem: https://judge.yosupo.jp/problem/vertex_add_subtree_sum\n#line 1\
+    \ \"algorithm_library/cpp-from-py/data_structure/BIT.cpp\"\n\n\n#include <bits/stdc++.h>\n\
+    using namespace std;\n\n// \u3059\u3079\u3066 0-index\u3001\u534A\u958B\u533A\u9593\
+    \ [l, r)\u3002\nstruct RangeAddBIT {\n    int n;\n    vector<long long> b0, b1;\n\
+    \    explicit RangeAddBIT(int n) : n(n), b0(n), b1(n) {}\n    explicit RangeAddBIT(const\
+    \ vector<long long>& a) : RangeAddBIT(a.size()) {\n        for (int i = 0; i <\
+    \ n; i++) {\n            long long d = a[i] - (i ? a[i - 1] : 0);\n          \
+    \  b0[i] -= i * d;\n            b1[i] += d;\n            int j = i | (i + 1);\n\
+    \            if (j < n) {\n                b0[j] += b0[i];\n                b1[j]\
+    \ += b1[i];\n            }\n        }\n    }\n    void rangeadd(int l, int r,\
+    \ long long x) {\n        assert(0 <= l && l <= r && r <= n);\n        for (int\
+    \ i = l; i < n; i |= i + 1) {\n            b0[i] -= l * x;\n            b1[i]\
+    \ += x;\n        }\n        for (int i = r; i < n; i |= i + 1) {\n           \
+    \ b0[i] += r * x;\n            b1[i] -= x;\n        }\n    }\n    long long prefix(int\
+    \ r) const {\n        long long a = 0, b = 0;\n        for (int i = r; i; i &=\
+    \ i - 1) {\n            a += b0[i - 1];\n            b += b1[i - 1];\n       \
+    \ }\n        return a + b * r;\n    }\n    long long sum(int l, int r) const {\
+    \ return prefix(r) - prefix(l); }\n    // \u975E\u8CA0\u5217\u3067\u7D2F\u7A4D\
+    \u548C\u304C w \u4EE5\u4E0A\u306B\u306A\u308B\u6700\u521D\u306E\u6DFB\u5B57\u3002\
+    \u898B\u3064\u304B\u3089\u306A\u3051\u308C\u3070 n\u3002\n    int lower_bound(long\
+    \ long w) const {\n        int p = 0;\n        long long a = 0, b = 0;\n     \
+    \   for (int step = n ? 1 << (31 - __builtin_clz(n)) : 0; step; step >>= 1) {\n\
+    \            int i = p + step;\n            if (i <= n && a + b0[i - 1] + (b +\
+    \ b1[i - 1]) * i < w) {\n                p = i;\n                a += b0[i - 1];\n\
+    \                b += b1[i - 1];\n            }\n        }\n        return p;\n\
+    \    }\n};\n\ntemplate <bool Xor> struct Fenwick {\n    int n;\n    vector<long\
+    \ long> d;\n    static long long combine(long long a, long long b) { return Xor\
+    \ ? a ^ b : a + b; }\n    static long long diff(long long a, long long b) { return\
+    \ Xor ? a ^ b : a - b; }\n    explicit Fenwick(int n) : n(n), d(n) {}\n    explicit\
+    \ Fenwick(vector<long long> a) : n(a.size()), d(move(a)) {\n        for (int i\
+    \ = 0; i < n; i++) {\n            int j = i | (i + 1);\n            if (j < n)\
+    \ d[j] = combine(d[j], d[i]);\n        }\n    }\n    void add(int p, long long\
+    \ x) {\n        assert(0 <= p && p < n);\n        for (; p < n; p |= p + 1)\n\
+    \            d[p] = combine(d[p], x);\n    }\n    long long prod0(int r) const\
+    \ {\n        long long x = 0;\n        for (; r; r &= r - 1)\n            x =\
+    \ combine(x, d[r - 1]);\n        return x;\n    }\n    long long prod(int l, int\
+    \ r) const {\n        assert(0 <= l && l <= r && r <= n);\n        return diff(prod0(r),\
+    \ prod0(l));\n    }\n    long long get(int p) const { return prod(p, p + 1); }\n\
+    \    void set(int p, long long x) { add(p, diff(x, get(p))); }\n};\nusing BIT\
+    \ = Fenwick<false>;\nusing XorBIT = Fenwick<true>;\n\n// MinBIT \u306F\u6E1B\u5C11\
+    \u3001MaxBIT \u306F\u5897\u52A0\u306E\u307F\u3002\u4E21\u5411\u304D\u306E\u6728\
+    \u3067\u4EFB\u610F\u533A\u9593\u306E\u6975\u5024\u3092\u6C42\u3081\u308B\u3002\
+    \ntemplate <bool Max> struct ExtremeBIT {\n    static constexpr long long e =\
+    \ Max ? -1000000000000000000LL : 1000000000000000000LL;\n    static long long\
+    \ op(long long a, long long b) { return Max ? max(a, b) : min(a, b); }\n    int\
+    \ n;\n    vector<long long> a, b0, b1;\n    explicit ExtremeBIT(vector<long long>\
+    \ v) : n(v.size()), a(move(v)), b0(n + 1, e), b1(n + 1, e) {\n        for (int\
+    \ i = 1; i <= n; i++) {\n            b0[i] = op(b0[i], a[i - 1]);\n          \
+    \  int j = i + (i & -i);\n            if (j <= n) b0[j] = op(b0[j], b0[i]);\n\
+    \        }\n        for (int i = n; i; i--) {\n            b1[i] = op(b1[i], a[i\
+    \ - 1]);\n            int j = i & (i - 1);\n            b1[j] = op(b1[j], b1[i]);\n\
+    \        }\n    }\n    void set(int p, long long x) {\n        assert(0 <= p &&\
+    \ p < n && op(a[p], x) == x);\n        a[p] = x;\n        for (int i = p + 1;\
+    \ i <= n && op(b0[i], x) != b0[i]; i += i & -i)\n            b0[i] = x;\n    \
+    \    for (int i = p + 1; i && op(b1[i], x) != b1[i]; i &= i - 1)\n           \
+    \ b1[i] = x;\n    }\n    long long get(int p) const { return a[p]; }\n    long\
+    \ long prod(int l, int r) const {\n        assert(0 <= l && l <= r && r <= n);\n\
+    \        if (l == r) return e;\n        long long res = e;\n        ++l;\n   \
+    \     while (l + (l & -l) <= r) {\n            res = op(res, b1[l]);\n       \
+    \     l += l & -l;\n        }\n        while (l < r) {\n            res = op(res,\
+    \ b0[r]);\n            r &= r - 1;\n        }\n        return op(res, a[l - 1]);\n\
+    \    }\n    long long prod0(int r) const { return prod(0, r); }\n};\nusing MinBIT\
+    \ = ExtremeBIT<false>;\nusing MaxBIT = ExtremeBIT<true>;\n\n#line 2 \"algorithm_library/cpp-from-py/graph/VertexAddSubtreeSum.cpp\"\
+    \n// parents[0]=-1, parents[v]<v\u3002\u6D45\u3044\u6728\u306F\u7956\u5148\u3092\
+    \u76F4\u63A5\u66F4\u65B0\u3057\u3001\u6DF1\u3044\u6728\u306F\u5E30\u308A\u304C\
+    \u3051\u9806\u306E BIT \u3092\u4F7F\u3046\u3002\nstruct VertexAddSubtreeSum {\n\
+    \    vector<int> parents, size, end;\n    vector<long long> sums;\n    BIT bit{0};\n\
+    \    bool shallow;\n    VertexAddSubtreeSum(const vector<int>& parents, const\
+    \ vector<long long>& values)\n        : parents(parents), sums(values) {\n   \
+    \     int n = parents.size();\n        assert(n > 0);\n        vector<int> depth(n);\n\
+    \        for (int v = 1; v < n; v++)\n            depth[v] = depth[parents[v]]\
+    \ + 1;\n        shallow = *max_element(depth.begin(), depth.end()) <= 2 * (32\
+    \ - __builtin_clz(n));\n        size.assign(n, 1);\n        for (int v = n - 1;\
+    \ v; v--) {\n            sums[parents[v]] += sums[v];\n            size[parents[v]]\
+    \ += size[v];\n        }\n        if (!shallow) {\n            end.assign(n, 1);\n\
+    \            for (int v = 1; v < n; v++) {\n                int p = parents[v];\n\
+    \                end[v] = end[p];\n                end[p] += size[v];\n      \
+    \      }\n            bit = BIT(n);\n        }\n    }\n    void add(int v, long\
+    \ long x) {\n        if (shallow) {\n            for (; v >= 0; v = parents[v])\n\
+    \                sums[v] += x;\n        } else\n            bit.add(end[v] - 1,\
+    \ x);\n    }\n    long long subtree_sum(int v) const {\n        return sums[v]\
+    \ + (shallow ? 0 : bit.prod(end[v] - size[v], end[v]));\n    }\n};\n#line 3 \"\
+    library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp\"\n\n\
+    int main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int\
+    \ n, q;\n    cin >> n >> q;\n    vector<long long> values(n);\n    for (int i\
+    \ = 0; i < n; i++) {\n        cin >> values[i];\n    }\n    vector<int> parents(n,\
+    \ -1);\n    for (int i = 1; i < n; i++) {\n        cin >> parents[i];\n    }\n\
+    \    VertexAddSubtreeSum tree(parents, values);\n    for (int i = 0; i < q; i++)\
+    \ {\n        int t, v;\n        cin >> t >> v;\n        if (t == 0) {\n      \
+    \      long long x;\n            cin >> x;\n            tree.add(v, x);\n    \
+    \    } else {\n            cout << tree.subtree_sum(v) << '\\n';\n        }\n\
+    \    }\n    return 0;\n}\n"
+  code: "// problem: https://judge.yosupo.jp/problem/vertex_add_subtree_sum\n#include\
+    \ \"algorithm_library/cpp-from-py/graph/VertexAddSubtreeSum.cpp\"\n\nint main()\
+    \ {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, q;\n\
+    \    cin >> n >> q;\n    vector<long long> values(n);\n    for (int i = 0; i <\
+    \ n; i++) {\n        cin >> values[i];\n    }\n    vector<int> parents(n, -1);\n\
+    \    for (int i = 1; i < n; i++) {\n        cin >> parents[i];\n    }\n    VertexAddSubtreeSum\
+    \ tree(parents, values);\n    for (int i = 0; i < q; i++) {\n        int t, v;\n\
+    \        cin >> t >> v;\n        if (t == 0) {\n            long long x;\n   \
+    \         cin >> x;\n            tree.add(v, x);\n        } else {\n         \
+    \   cout << tree.subtree_sum(v) << '\\n';\n        }\n    }\n    return 0;\n}\n"
+  dependsOn:
+  - algorithm_library/cpp-from-py/graph/VertexAddSubtreeSum.cpp
+  - algorithm_library/cpp-from-py/data_structure/BIT.cpp
+  isVerificationFile: false
+  path: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
+  requiredBy: []
+  timestamp: '2026-12-23 12:45:38+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
+layout: document
+redirect_from:
+- /library/library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
+- /library/library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp.html
+title: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
+---

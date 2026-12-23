@@ -1,7 +1,10 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
+    title: library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: cpp
@@ -24,7 +27,8 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/techniques/Compression.cpp
-  requiredBy: []
+  requiredBy:
+  - library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
   timestamp: '2026-06-17 23:24:12+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

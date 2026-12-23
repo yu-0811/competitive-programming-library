@@ -22,22 +22,28 @@ data:
     \u3059\u308B\u3002\n    if n > 1:\n        d = cmp(a[0], a[1]) > 0\n        r\
     \ = 2\n        while r < n and (cmp(a[r - 1], a[r]) > 0) == d:\n            r\
     \ += 1\n        if r == n:\n            if d:\n                a.reverse()\n \
-    \           return a\n\n    # \u5E45 w \u306E\u6574\u5217\u6E08\u307F\u533A\u9593\
-    \u3092\u96A3\u540C\u58EB\u3067\u30DE\u30FC\u30B8\u3059\u308B\u3002\n    w = 1\n\
-    \    while w < n:\n        for l in range(0, n - w, 2 * w):\n            m, r\
-    \ = l + w, min(l + 2 * w, n)\n            if cmp(a[m - 1], a[m]) <= 0:\n     \
-    \           continue\n            b = a[l:m]  # \u5DE6\u5074\u3060\u3051\u9000\
-    \u907F\u3059\u308B\u3002\u9577\u3055\u306F\u5E38\u306B w\u3002\n            i,\
-    \ j, k = 0, m, l\n            while i < w and j < r:\n                if cmp(b[i],\
-    \ a[j]) <= 0:\n                    a[k] = b[i]\n                    i += 1\n \
-    \               else:\n                    a[k] = a[j]\n                    j\
-    \ += 1\n                k += 1\n            a[k:j] = b[i:]\n        w *= 2\n \
-    \   return a\n"
+    \           return a\n\n    # \u88DC\u52A9\u914D\u5217\u3092 1 \u56DE\u3060\u3051\
+    \u78BA\u4FDD\u3057\u3001\u5E45 w \u306E\u6574\u5217\u6E08\u307F\u533A\u9593\u3092\
+    \u4EA4\u4E92\u306B\u30DE\u30FC\u30B8\u3059\u308B\u3002\n    src = a\n    dst =\
+    \ a[:]\n    w = 1\n    while w < n:\n        for l in range(0, n, 2 * w):\n  \
+    \          m = l + w\n            if m >= n:\n                for k in range(l,\
+    \ n):\n                    dst[k] = src[k]\n                break\n          \
+    \  r = min(l + 2 * w, n)\n            if cmp(src[m - 1], src[m]) <= 0:\n     \
+    \           for k in range(l, r):\n                    dst[k] = src[k]\n     \
+    \           continue\n            i, j, k = l, m, l\n            while i < m and\
+    \ j < r:\n                if cmp(src[i], src[j]) <= 0:\n                    dst[k]\
+    \ = src[i]\n                    i += 1\n                else:\n              \
+    \      dst[k] = src[j]\n                    j += 1\n                k += 1\n \
+    \           while i < m:\n                dst[k] = src[i]\n                i +=\
+    \ 1\n                k += 1\n            while j < r:\n                dst[k]\
+    \ = src[j]\n                j += 1\n                k += 1\n        src, dst =\
+    \ dst, src\n        w *= 2\n    if src is not a:\n        a[:] = src\n    return\
+    \ a\n"
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/codon/techniques/CmpSort.py
   requiredBy: []
-  timestamp: '2026-12-11 19:58:29+09:00'
+  timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/codon/techniques/CmpSort.py

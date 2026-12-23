@@ -27,6 +27,9 @@ data:
       path: algorithm_library/codon/data_structure/CartesianTree.py
       title: algorithm_library/codon/data_structure/CartesianTree.py
     - icon: ':warning:'
+      path: algorithm_library/codon/data_structure/Deque.py
+      title: algorithm_library/codon/data_structure/Deque.py
+    - icon: ':warning:'
       path: algorithm_library/codon/data_structure/DisjointSparseTable.py
       title: algorithm_library/codon/data_structure/DisjointSparseTable.py
     - icon: ':warning:'
@@ -60,9 +63,6 @@ data:
       path: algorithm_library/codon/data_structure/TopK.py
       title: algorithm_library/codon/data_structure/TopK.py
     - icon: ':warning:'
-      path: algorithm_library/codon/data_structure/TupleHeap.py
-      title: algorithm_library/codon/data_structure/TupleHeap.py
-    - icon: ':warning:'
       path: algorithm_library/codon/data_structure/TupleLazySegtree.py
       title: algorithm_library/codon/data_structure/TupleLazySegtree.py
     - icon: ':warning:'
@@ -71,11 +71,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/codon/data_structure/TwoWayList.py
       title: algorithm_library/codon/data_structure/TwoWayList.py
-  - name: algorithm_library/codon/gen
-    pages:
     - icon: ':warning:'
-      path: algorithm_library/codon/gen/graph.py
-      title: algorithm_library/codon/gen/graph.py
+      path: algorithm_library/codon/data_structure/WaveletMatrix.py
+      title: algorithm_library/codon/data_structure/WaveletMatrix.py
   - name: algorithm_library/codon/graph
     pages:
     - icon: ':warning:'
@@ -254,6 +252,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/codon/techniques/RunLengthCompression.py
       title: algorithm_library/codon/techniques/RunLengthCompression.py
+    - icon: ':warning:'
+      path: algorithm_library/codon/techniques/TupleSort.py
+      title: algorithm_library/codon/techniques/TupleSort.py
   - name: algorithm_library/cpp
     pages:
     - icon: ':warning:'
@@ -313,29 +314,76 @@ data:
     - icon: ':warning:'
       path: algorithm_library/cpp/template.cpp
       title: algorithm_library/cpp/template.cpp
-  - name: algorithm_library/cpp-from-py/data-structure
+  - name: algorithm_library/cpp-from-py
     pages:
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/data-structure/2DSparseTable.cpp
-      title: algorithm_library/cpp-from-py/data-structure/2DSparseTable.cpp
+      path: algorithm_library/cpp-from-py/ICPCtemplate.cpp
+      title: algorithm_library/cpp-from-py/ICPCtemplate.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/data-structure/BIT.cpp
-      title: algorithm_library/cpp-from-py/data-structure/BIT.cpp
+      path: algorithm_library/cpp-from-py/template.cpp
+      title: algorithm_library/cpp-from-py/template.cpp
+  - name: algorithm_library/cpp-from-py/data_structure
+    pages:
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/data-structure/CartesianTree.cpp
-      title: algorithm_library/cpp-from-py/data-structure/CartesianTree.cpp
+      path: algorithm_library/cpp-from-py/data_structure/2DSparseTable.cpp
+      title: algorithm_library/cpp-from-py/data_structure/2DSparseTable.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/data-structure/MargeSortTree.cpp
-      title: algorithm_library/cpp-from-py/data-structure/MargeSortTree.cpp
+      path: algorithm_library/cpp-from-py/data_structure/BIT.cpp
+      title: algorithm_library/cpp-from-py/data_structure/BIT.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/data-structure/Mos_algorithm.cpp
-      title: algorithm_library/cpp-from-py/data-structure/Mos_algorithm.cpp
+      path: algorithm_library/cpp-from-py/data_structure/BucketList.cpp
+      title: algorithm_library/cpp-from-py/data_structure/BucketList.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/data-structure/TopK.cpp
-      title: algorithm_library/cpp-from-py/data-structure/TopK.cpp
+      path: algorithm_library/cpp-from-py/data_structure/CartesianTree.cpp
+      title: algorithm_library/cpp-from-py/data_structure/CartesianTree.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/data-structure/TwoWayList.cpp
-      title: algorithm_library/cpp-from-py/data-structure/TwoWayList.cpp
+      path: algorithm_library/cpp-from-py/data_structure/Deque.cpp
+      title: algorithm_library/cpp-from-py/data_structure/Deque.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/DisjointSparseTable.cpp
+      title: algorithm_library/cpp-from-py/data_structure/DisjointSparseTable.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/LazySegtree.cpp
+      title: algorithm_library/cpp-from-py/data_structure/LazySegtree.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/LinearImos.cpp
+      title: algorithm_library/cpp-from-py/data_structure/LinearImos.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/MargeSortTree.cpp
+      title: algorithm_library/cpp-from-py/data_structure/MargeSortTree.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/PackedTupleHeap.cpp
+      title: algorithm_library/cpp-from-py/data_structure/PackedTupleHeap.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/Segtree.cpp
+      title: algorithm_library/cpp-from-py/data_structure/Segtree.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/SegtreeBeats.cpp
+      title: algorithm_library/cpp-from-py/data_structure/SegtreeBeats.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/SortedMultiset.cpp
+      title: algorithm_library/cpp-from-py/data_structure/SortedMultiset.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/SortedSet.cpp
+      title: algorithm_library/cpp-from-py/data_structure/SortedSet.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/SparseTable.cpp
+      title: algorithm_library/cpp-from-py/data_structure/SparseTable.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/TopK.cpp
+      title: algorithm_library/cpp-from-py/data_structure/TopK.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/TupleLazySegtree.cpp
+      title: algorithm_library/cpp-from-py/data_structure/TupleLazySegtree.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/TupleSegtree.cpp
+      title: algorithm_library/cpp-from-py/data_structure/TupleSegtree.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/TwoWayList.cpp
+      title: algorithm_library/cpp-from-py/data_structure/TwoWayList.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/data_structure/WaveletMatrix.cpp
+      title: algorithm_library/cpp-from-py/data_structure/WaveletMatrix.cpp
   - name: algorithm_library/cpp-from-py/graph
     pages:
     - icon: ':warning:'
@@ -350,6 +398,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/graph/EulerTour.cpp
       title: algorithm_library/cpp-from-py/graph/EulerTour.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/graph/EulerTourOrder.cpp
+      title: algorithm_library/cpp-from-py/graph/EulerTourOrder.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/graph/LCA.cpp
       title: algorithm_library/cpp-from-py/graph/LCA.cpp
@@ -369,11 +420,26 @@ data:
       path: algorithm_library/cpp-from-py/graph/UnionFind.cpp
       title: algorithm_library/cpp-from-py/graph/UnionFind.cpp
     - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/graph/VertexAddSubtreeSum.cpp
+      title: algorithm_library/cpp-from-py/graph/VertexAddSubtreeSum.cpp
+    - icon: ':warning:'
       path: algorithm_library/cpp-from-py/graph/WarshallFloyd.cpp
       title: algorithm_library/cpp-from-py/graph/WarshallFloyd.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/graph/cycle_detect.cpp
       title: algorithm_library/cpp-from-py/graph/cycle_detect.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/graph/functional_graph.cpp
+      title: algorithm_library/cpp-from-py/graph/functional_graph.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/graph/hamiltonian.cpp
+      title: algorithm_library/cpp-from-py/graph/hamiltonian.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/graph/hopcroft_karp.cpp
+      title: algorithm_library/cpp-from-py/graph/hopcroft_karp.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/graph/hungarian.cpp
+      title: algorithm_library/cpp-from-py/graph/hungarian.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/graph/maxflow.cpp
       title: algorithm_library/cpp-from-py/graph/maxflow.cpp
@@ -385,6 +451,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/hash/ZobristHash.cpp
       title: algorithm_library/cpp-from-py/hash/ZobristHash.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/hash/tupleToHash.cpp
+      title: algorithm_library/cpp-from-py/hash/tupleToHash.cpp
   - name: algorithm_library/cpp-from-py/math
     pages:
     - icon: ':warning:'
@@ -394,23 +463,29 @@ data:
       path: algorithm_library/cpp-from-py/math/FFT.cpp
       title: algorithm_library/cpp-from-py/math/FFT.cpp
     - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/math/MatrixPower.cpp
+      title: algorithm_library/cpp-from-py/math/MatrixPower.cpp
+    - icon: ':warning:'
       path: algorithm_library/cpp-from-py/math/PIE.cpp
       title: algorithm_library/cpp-from-py/math/PIE.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/math/PascalsTriangle.cpp
-      title: algorithm_library/cpp-from-py/math/PascalsTriangle.cpp
+      path: algorithm_library/cpp-from-py/math/Polygon.cpp
+      title: algorithm_library/cpp-from-py/math/Polygon.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/math/RangeEratosthenes.cpp
-      title: algorithm_library/cpp-from-py/math/RangeEratosthenes.cpp
+      path: algorithm_library/cpp-from-py/math/Polygon_int.cpp
+      title: algorithm_library/cpp-from-py/math/Polygon_int.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/math/arithmetic_series.cpp
-      title: algorithm_library/cpp-from-py/math/arithmetic_series.cpp
+      path: algorithm_library/cpp-from-py/math/Triangle.cpp
+      title: algorithm_library/cpp-from-py/math/Triangle.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/math/calc.cpp
       title: algorithm_library/cpp-from-py/math/calc.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/math/eratosthenes.cpp
-      title: algorithm_library/cpp-from-py/math/eratosthenes.cpp
+      path: algorithm_library/cpp-from-py/math/circle.cpp
+      title: algorithm_library/cpp-from-py/math/circle.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/math/circle_int.cpp
+      title: algorithm_library/cpp-from-py/math/circle_int.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/math/extGCD.cpp
       title: algorithm_library/cpp-from-py/math/extGCD.cpp
@@ -421,27 +496,54 @@ data:
       path: algorithm_library/cpp-from-py/math/geometry.cpp
       title: algorithm_library/cpp-from-py/math/geometry.cpp
     - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/math/geometry3d.cpp
+      title: algorithm_library/cpp-from-py/math/geometry3d.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/math/line.cpp
+      title: algorithm_library/cpp-from-py/math/line.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/math/line_int.cpp
+      title: algorithm_library/cpp-from-py/math/line_int.cpp
+    - icon: ':warning:'
       path: algorithm_library/cpp-from-py/math/mobius.cpp
       title: algorithm_library/cpp-from-py/math/mobius.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/math/modComb.cpp
       title: algorithm_library/cpp-from-py/math/modComb.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/math/modDiv.cpp
+      title: algorithm_library/cpp-from-py/math/modDiv.cpp
   - name: algorithm_library/cpp-from-py/string
     pages:
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/string/RollingHash.cpp
+      title: algorithm_library/cpp-from-py/string/RollingHash.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/string/SuffixArray.cpp
       title: algorithm_library/cpp-from-py/string/SuffixArray.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/string/Z-algo.cpp
-      title: algorithm_library/cpp-from-py/string/Z-algo.cpp
+      path: algorithm_library/cpp-from-py/string/Z_algo.cpp
+      title: algorithm_library/cpp-from-py/string/Z_algo.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/string/changeable_RollingHash.cpp
       title: algorithm_library/cpp-from-py/string/changeable_RollingHash.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/string/sort_by_concat.cpp
+      title: algorithm_library/cpp-from-py/string/sort_by_concat.cpp
   - name: algorithm_library/cpp-from-py/techniques
     pages:
     - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/techniques/2-SAT.cpp
+      title: algorithm_library/cpp-from-py/techniques/2-SAT.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/techniques/2Dimos.cpp
+      title: algorithm_library/cpp-from-py/techniques/2Dimos.cpp
+    - icon: ':warning:'
       path: algorithm_library/cpp-from-py/techniques/3buntansaku.cpp
       title: algorithm_library/cpp-from-py/techniques/3buntansaku.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/techniques/CmpSort.cpp
+      title: algorithm_library/cpp-from-py/techniques/CmpSort.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/techniques/Compression.cpp
       title: algorithm_library/cpp-from-py/techniques/Compression.cpp
@@ -449,14 +551,23 @@ data:
       path: algorithm_library/cpp-from-py/techniques/CrossAccumulate.cpp
       title: algorithm_library/cpp-from-py/techniques/CrossAccumulate.cpp
     - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/techniques/Doubling.cpp
+      title: algorithm_library/cpp-from-py/techniques/Doubling.cpp
+    - icon: ':warning:'
       path: algorithm_library/cpp-from-py/techniques/MegruBisect.cpp
       title: algorithm_library/cpp-from-py/techniques/MegruBisect.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/techniques/Mos_algorithm.cpp
+      title: algorithm_library/cpp-from-py/techniques/Mos_algorithm.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/techniques/Rotate.cpp
+      title: algorithm_library/cpp-from-py/techniques/Rotate.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/techniques/RunLengthCompression.cpp
       title: algorithm_library/cpp-from-py/techniques/RunLengthCompression.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/techniques/imos.cpp
-      title: algorithm_library/cpp-from-py/techniques/imos.cpp
+      path: algorithm_library/cpp-from-py/techniques/TupleSort.cpp
+      title: algorithm_library/cpp-from-py/techniques/TupleSort.cpp
   - name: algorithm_library/python
     pages:
     - icon: ':warning:'
@@ -516,9 +627,6 @@ data:
       path: algorithm_library/python/data_structure/TopK.py
       title: algorithm_library/python/data_structure/TopK.py
     - icon: ':warning:'
-      path: algorithm_library/python/data_structure/TupleHeap.py
-      title: algorithm_library/python/data_structure/TupleHeap.py
-    - icon: ':warning:'
       path: algorithm_library/python/data_structure/TupleLazySegtree.py
       title: algorithm_library/python/data_structure/TupleLazySegtree.py
     - icon: ':warning:'
@@ -527,11 +635,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/python/data_structure/TwoWayList.py
       title: algorithm_library/python/data_structure/TwoWayList.py
-  - name: algorithm_library/python/gen
-    pages:
     - icon: ':warning:'
-      path: algorithm_library/python/gen/graph.py
-      title: algorithm_library/python/gen/graph.py
+      path: algorithm_library/python/data_structure/WaveletMatrix.py
+      title: algorithm_library/python/data_structure/WaveletMatrix.py
   - name: algorithm_library/python/graph
     pages:
     - icon: ':warning:'
@@ -753,198 +859,585 @@ data:
     - icon: ':warning:'
       path: heuristic_library/pacher-optuna/optimize.py
       title: heuristic_library/pacher-optuna/optimize.py
+  - name: library-checker-submitcode/benchmark
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/benchmark/render.py
+      title: library-checker-submitcode/benchmark/render.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/benchmark/run.py
+      title: library-checker-submitcode/benchmark/run.py
+  - name: library-checker-submitcode/codon/data_structure
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/associative_array.py
+      title: library-checker-submitcode/codon/data_structure/associative_array.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/cartesian_tree.py
+      title: library-checker-submitcode/codon/data_structure/cartesian_tree.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/deque.py
+      title: library-checker-submitcode/codon/data_structure/deque.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/deque_bucket_list.py
+      title: library-checker-submitcode/codon/data_structure/deque_bucket_list.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/double_ended_priority_queue_multiset.py
+      title: library-checker-submitcode/codon/data_structure/double_ended_priority_queue_multiset.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/ordered_set.py
+      title: library-checker-submitcode/codon/data_structure/ordered_set.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/ordered_set_multiset.py
+      title: library-checker-submitcode/codon/data_structure/ordered_set_multiset.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/point_add_range_sum_bit.py
+      title: library-checker-submitcode/codon/data_structure/point_add_range_sum_bit.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/point_add_range_sum_segtree.py
+      title: library-checker-submitcode/codon/data_structure/point_add_range_sum_segtree.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/point_set_range_composite.py
+      title: library-checker-submitcode/codon/data_structure/point_set_range_composite.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/point_set_range_composite_tuple.py
+      title: library-checker-submitcode/codon/data_structure/point_set_range_composite_tuple.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/predecessor_problem_bit.py
+      title: library-checker-submitcode/codon/data_structure/predecessor_problem_bit.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/predecessor_problem_segtree.py
+      title: library-checker-submitcode/codon/data_structure/predecessor_problem_segtree.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/range_affine_range_sum.py
+      title: library-checker-submitcode/codon/data_structure/range_affine_range_sum.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/range_affine_range_sum_tuple.py
+      title: library-checker-submitcode/codon/data_structure/range_affine_range_sum_tuple.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/range_chmin_chmax_add_range_sum.py
+      title: library-checker-submitcode/codon/data_structure/range_chmin_chmax_add_range_sum.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/range_kth_smallest.py
+      title: library-checker-submitcode/codon/data_structure/range_kth_smallest.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/rectangle_sum.py
+      title: library-checker-submitcode/codon/data_structure/rectangle_sum.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/static_range_count_distinct.py
+      title: library-checker-submitcode/codon/data_structure/static_range_count_distinct.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/static_range_frequency.py
+      title: library-checker-submitcode/codon/data_structure/static_range_frequency.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/static_range_frequency_positions.py
+      title: library-checker-submitcode/codon/data_structure/static_range_frequency_positions.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/static_range_frequency_tuple_sort.py
+      title: library-checker-submitcode/codon/data_structure/static_range_frequency_tuple_sort.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/static_range_frequency_wavelet_matrix.py
+      title: library-checker-submitcode/codon/data_structure/static_range_frequency_wavelet_matrix.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/static_range_sum.py
+      title: library-checker-submitcode/codon/data_structure/static_range_sum.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/staticrmq.py
+      title: library-checker-submitcode/codon/data_structure/staticrmq.py
+  - name: library-checker-submitcode/codon/graph
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/assignment.py
+      title: library-checker-submitcode/codon/graph/assignment.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/bipartitematching.py
+      title: library-checker-submitcode/codon/graph/bipartitematching.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/bipartitematching_hopcroft_karp.py
+      title: library-checker-submitcode/codon/graph/bipartitematching_hopcroft_karp.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/cycle_detection_undirected.py
+      title: library-checker-submitcode/codon/graph/cycle_detection_undirected.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/jump_on_tree.py
+      title: library-checker-submitcode/codon/graph/jump_on_tree.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/lca.py
+      title: library-checker-submitcode/codon/graph/lca.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/lca_euler_tour.py
+      title: library-checker-submitcode/codon/graph/lca_euler_tour.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/scc.py
+      title: library-checker-submitcode/codon/graph/scc.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/tree_path_composite_sum.py
+      title: library-checker-submitcode/codon/graph/tree_path_composite_sum.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/unionfind.py
+      title: library-checker-submitcode/codon/graph/unionfind.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/unionfind_with_potential.py
+      title: library-checker-submitcode/codon/graph/unionfind_with_potential.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/vertex_add_path_sum_euler_tour.py
+      title: library-checker-submitcode/codon/graph/vertex_add_path_sum_euler_tour.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/vertex_add_subtree_sum.py
+      title: library-checker-submitcode/codon/graph/vertex_add_subtree_sum.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/vertex_add_subtree_sum_euler_tour.py
+      title: library-checker-submitcode/codon/graph/vertex_add_subtree_sum_euler_tour.py
+  - name: library-checker-submitcode/codon/math
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/binomial_coefficient_prime_mod.py
+      title: library-checker-submitcode/codon/math/binomial_coefficient_prime_mod.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/binomial_coefficient_prime_mod_small_k.py
+      title: library-checker-submitcode/codon/math/binomial_coefficient_prime_mod_small_k.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/bitwise_and_convolution.py
+      title: library-checker-submitcode/codon/math/bitwise_and_convolution.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/convolution_mod.py
+      title: library-checker-submitcode/codon/math/convolution_mod.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/enumerate_primes.py
+      title: library-checker-submitcode/codon/math/enumerate_primes.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/enumerate_primes_eratosthenes.py
+      title: library-checker-submitcode/codon/math/enumerate_primes_eratosthenes.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/enumerate_primes_spf.py
+      title: library-checker-submitcode/codon/math/enumerate_primes_spf.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/gcd_convolution.py
+      title: library-checker-submitcode/codon/math/gcd_convolution.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/matrix_product.py
+      title: library-checker-submitcode/codon/math/matrix_product.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/pow_of_matrix.py
+      title: library-checker-submitcode/codon/math/pow_of_matrix.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/pow_of_matrix_vec.py
+      title: library-checker-submitcode/codon/math/pow_of_matrix_vec.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/primality_test.py
+      title: library-checker-submitcode/codon/math/primality_test.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/sort_points_by_argument.py
+      title: library-checker-submitcode/codon/math/sort_points_by_argument.py
+  - name: library-checker-submitcode/codon/string
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/string/longest_common_substring.py
+      title: library-checker-submitcode/codon/string/longest_common_substring.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/string/longest_common_substring_rollinghash.py
+      title: library-checker-submitcode/codon/string/longest_common_substring_rollinghash.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/string/number_of_substrings.py
+      title: library-checker-submitcode/codon/string/number_of_substrings.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/string/suffixarray.py
+      title: library-checker-submitcode/codon/string/suffixarray.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/string/zalgorithm.py
+      title: library-checker-submitcode/codon/string/zalgorithm.py
+  - name: library-checker-submitcode/codon/techniques
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/techniques/static_range_inversions_query.py
+      title: library-checker-submitcode/codon/techniques/static_range_inversions_query.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/techniques/two_sat.py
+      title: library-checker-submitcode/codon/techniques/two_sat.py
+  - name: library-checker-submitcode/cpp-from-py/data_structure
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/associative_array.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/associative_array.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/cartesian_tree.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/cartesian_tree.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/deque.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/deque.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/deque_bucket_list.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/deque_bucket_list.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/double_ended_priority_queue_multiset.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/double_ended_priority_queue_multiset.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/ordered_set.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/ordered_set.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/ordered_set_multiset.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/ordered_set_multiset.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/point_add_range_sum_bit.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/point_add_range_sum_bit.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/point_add_range_sum_segtree.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/point_add_range_sum_segtree.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/point_set_range_composite.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/point_set_range_composite.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/point_set_range_composite_tuple.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/point_set_range_composite_tuple.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_bit.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_bit.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_segtree.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_segtree.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum_tuple.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum_tuple.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/range_chmin_chmax_add_range_sum.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/range_chmin_chmax_add_range_sum.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/range_kth_smallest.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/range_kth_smallest.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/rectangle_sum.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/rectangle_sum.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/static_range_count_distinct.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/static_range_count_distinct.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_positions.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_positions.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_tuple_sort.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_tuple_sort.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_wavelet_matrix.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_wavelet_matrix.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/static_range_sum.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/static_range_sum.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/staticrmq.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/staticrmq.cpp
+  - name: library-checker-submitcode/cpp-from-py/graph
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/assignment.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/assignment.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/bipartitematching.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/bipartitematching.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/bipartitematching_hopcroft_karp.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/bipartitematching_hopcroft_karp.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/cycle_detection_undirected.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/cycle_detection_undirected.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/jump_on_tree.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/jump_on_tree.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/lca.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/lca.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/lca_euler_tour.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/lca_euler_tour.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/scc.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/scc.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/tree_path_composite_sum.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/tree_path_composite_sum.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/unionfind.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/unionfind.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/unionfind_with_potential.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/unionfind_with_potential.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_euler_tour.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_euler_tour.cpp
+  - name: library-checker-submitcode/cpp-from-py/math
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/binomial_coefficient_prime_mod.cpp
+      title: library-checker-submitcode/cpp-from-py/math/binomial_coefficient_prime_mod.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/binomial_coefficient_prime_mod_small_k.cpp
+      title: library-checker-submitcode/cpp-from-py/math/binomial_coefficient_prime_mod_small_k.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/bitwise_and_convolution.cpp
+      title: library-checker-submitcode/cpp-from-py/math/bitwise_and_convolution.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/convolution_mod.cpp
+      title: library-checker-submitcode/cpp-from-py/math/convolution_mod.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/enumerate_primes.cpp
+      title: library-checker-submitcode/cpp-from-py/math/enumerate_primes.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/enumerate_primes_eratosthenes.cpp
+      title: library-checker-submitcode/cpp-from-py/math/enumerate_primes_eratosthenes.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/enumerate_primes_spf.cpp
+      title: library-checker-submitcode/cpp-from-py/math/enumerate_primes_spf.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/gcd_convolution.cpp
+      title: library-checker-submitcode/cpp-from-py/math/gcd_convolution.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/matrix_product.cpp
+      title: library-checker-submitcode/cpp-from-py/math/matrix_product.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/pow_of_matrix.cpp
+      title: library-checker-submitcode/cpp-from-py/math/pow_of_matrix.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/pow_of_matrix_vec.cpp
+      title: library-checker-submitcode/cpp-from-py/math/pow_of_matrix_vec.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/primality_test.cpp
+      title: library-checker-submitcode/cpp-from-py/math/primality_test.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/sort_points_by_argument.cpp
+      title: library-checker-submitcode/cpp-from-py/math/sort_points_by_argument.cpp
+  - name: library-checker-submitcode/cpp-from-py/string
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/string/longest_common_substring.cpp
+      title: library-checker-submitcode/cpp-from-py/string/longest_common_substring.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/string/longest_common_substring_rollinghash.cpp
+      title: library-checker-submitcode/cpp-from-py/string/longest_common_substring_rollinghash.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/string/number_of_substrings.cpp
+      title: library-checker-submitcode/cpp-from-py/string/number_of_substrings.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/string/suffixarray.cpp
+      title: library-checker-submitcode/cpp-from-py/string/suffixarray.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/string/zalgorithm.cpp
+      title: library-checker-submitcode/cpp-from-py/string/zalgorithm.cpp
+  - name: library-checker-submitcode/cpp-from-py/techniques
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
+      title: library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/techniques/two_sat.cpp
+      title: library-checker-submitcode/cpp-from-py/techniques/two_sat.cpp
   - name: library-checker-submitcode
     pages:
     - icon: ':warning:'
       path: library-checker-submitcode/generate.py
       title: library-checker-submitcode/generate.py
-    - icon: ':warning:'
-      path: library-checker-submitcode/template.py
-      title: library-checker-submitcode/template.py
-  - name: library-checker-submitcode/src/data_structure
+  - name: library-checker-submitcode/pypy/src/data_structure
     pages:
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/associative_array.py
-      title: library-checker-submitcode/src/data_structure/associative_array.py
+      path: library-checker-submitcode/pypy/src/data_structure/associative_array.py
+      title: library-checker-submitcode/pypy/src/data_structure/associative_array.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/cartesian_tree.py
-      title: library-checker-submitcode/src/data_structure/cartesian_tree.py
+      path: library-checker-submitcode/pypy/src/data_structure/cartesian_tree.py
+      title: library-checker-submitcode/pypy/src/data_structure/cartesian_tree.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/deque.py
-      title: library-checker-submitcode/src/data_structure/deque.py
+      path: library-checker-submitcode/pypy/src/data_structure/deque.py
+      title: library-checker-submitcode/pypy/src/data_structure/deque.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/deque_bucket_list.py
-      title: library-checker-submitcode/src/data_structure/deque_bucket_list.py
+      path: library-checker-submitcode/pypy/src/data_structure/deque_bucket_list.py
+      title: library-checker-submitcode/pypy/src/data_structure/deque_bucket_list.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/double_ended_priority_queue_multiset.py
-      title: library-checker-submitcode/src/data_structure/double_ended_priority_queue_multiset.py
+      path: library-checker-submitcode/pypy/src/data_structure/double_ended_priority_queue_multiset.py
+      title: library-checker-submitcode/pypy/src/data_structure/double_ended_priority_queue_multiset.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/double_ended_priority_queue_tuple_heap.py
-      title: library-checker-submitcode/src/data_structure/double_ended_priority_queue_tuple_heap.py
+      path: library-checker-submitcode/pypy/src/data_structure/ordered_set.py
+      title: library-checker-submitcode/pypy/src/data_structure/ordered_set.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/ordered_set.py
-      title: library-checker-submitcode/src/data_structure/ordered_set.py
+      path: library-checker-submitcode/pypy/src/data_structure/ordered_set_multiset.py
+      title: library-checker-submitcode/pypy/src/data_structure/ordered_set_multiset.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/ordered_set_multiset.py
-      title: library-checker-submitcode/src/data_structure/ordered_set_multiset.py
+      path: library-checker-submitcode/pypy/src/data_structure/point_add_range_sum_bit.py
+      title: library-checker-submitcode/pypy/src/data_structure/point_add_range_sum_bit.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/point_add_range_sum_bit.py
-      title: library-checker-submitcode/src/data_structure/point_add_range_sum_bit.py
+      path: library-checker-submitcode/pypy/src/data_structure/point_add_range_sum_segtree.py
+      title: library-checker-submitcode/pypy/src/data_structure/point_add_range_sum_segtree.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/point_add_range_sum_segtree.py
-      title: library-checker-submitcode/src/data_structure/point_add_range_sum_segtree.py
+      path: library-checker-submitcode/pypy/src/data_structure/point_set_range_composite.py
+      title: library-checker-submitcode/pypy/src/data_structure/point_set_range_composite.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/point_set_range_composite.py
-      title: library-checker-submitcode/src/data_structure/point_set_range_composite.py
+      path: library-checker-submitcode/pypy/src/data_structure/point_set_range_composite_tuple.py
+      title: library-checker-submitcode/pypy/src/data_structure/point_set_range_composite_tuple.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/point_set_range_composite_tuple.py
-      title: library-checker-submitcode/src/data_structure/point_set_range_composite_tuple.py
+      path: library-checker-submitcode/pypy/src/data_structure/predecessor_problem_bit.py
+      title: library-checker-submitcode/pypy/src/data_structure/predecessor_problem_bit.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/predecessor_problem_bit.py
-      title: library-checker-submitcode/src/data_structure/predecessor_problem_bit.py
+      path: library-checker-submitcode/pypy/src/data_structure/predecessor_problem_segtree.py
+      title: library-checker-submitcode/pypy/src/data_structure/predecessor_problem_segtree.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/predecessor_problem_segtree.py
-      title: library-checker-submitcode/src/data_structure/predecessor_problem_segtree.py
+      path: library-checker-submitcode/pypy/src/data_structure/range_affine_range_sum.py
+      title: library-checker-submitcode/pypy/src/data_structure/range_affine_range_sum.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/range_affine_range_sum.py
-      title: library-checker-submitcode/src/data_structure/range_affine_range_sum.py
+      path: library-checker-submitcode/pypy/src/data_structure/range_affine_range_sum_tuple.py
+      title: library-checker-submitcode/pypy/src/data_structure/range_affine_range_sum_tuple.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/range_affine_range_sum_tuple.py
-      title: library-checker-submitcode/src/data_structure/range_affine_range_sum_tuple.py
+      path: library-checker-submitcode/pypy/src/data_structure/range_chmin_chmax_add_range_sum.py
+      title: library-checker-submitcode/pypy/src/data_structure/range_chmin_chmax_add_range_sum.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/range_chmin_chmax_add_range_sum.py
-      title: library-checker-submitcode/src/data_structure/range_chmin_chmax_add_range_sum.py
+      path: library-checker-submitcode/pypy/src/data_structure/range_kth_smallest.py
+      title: library-checker-submitcode/pypy/src/data_structure/range_kth_smallest.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/rectangle_sum.py
-      title: library-checker-submitcode/src/data_structure/rectangle_sum.py
+      path: library-checker-submitcode/pypy/src/data_structure/rectangle_sum.py
+      title: library-checker-submitcode/pypy/src/data_structure/rectangle_sum.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/static_range_frequency.py
-      title: library-checker-submitcode/src/data_structure/static_range_frequency.py
+      path: library-checker-submitcode/pypy/src/data_structure/static_range_count_distinct.py
+      title: library-checker-submitcode/pypy/src/data_structure/static_range_count_distinct.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/static_range_frequency_positions.py
-      title: library-checker-submitcode/src/data_structure/static_range_frequency_positions.py
+      path: library-checker-submitcode/pypy/src/data_structure/static_range_frequency.py
+      title: library-checker-submitcode/pypy/src/data_structure/static_range_frequency.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/static_range_frequency_tuple_sort.py
-      title: library-checker-submitcode/src/data_structure/static_range_frequency_tuple_sort.py
+      path: library-checker-submitcode/pypy/src/data_structure/static_range_frequency_positions.py
+      title: library-checker-submitcode/pypy/src/data_structure/static_range_frequency_positions.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/static_range_sum.py
-      title: library-checker-submitcode/src/data_structure/static_range_sum.py
+      path: library-checker-submitcode/pypy/src/data_structure/static_range_frequency_tuple_sort.py
+      title: library-checker-submitcode/pypy/src/data_structure/static_range_frequency_tuple_sort.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/data_structure/staticrmq.py
-      title: library-checker-submitcode/src/data_structure/staticrmq.py
-  - name: library-checker-submitcode/src/graph
+      path: library-checker-submitcode/pypy/src/data_structure/static_range_frequency_wavelet_matrix.py
+      title: library-checker-submitcode/pypy/src/data_structure/static_range_frequency_wavelet_matrix.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/data_structure/static_range_sum.py
+      title: library-checker-submitcode/pypy/src/data_structure/static_range_sum.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/data_structure/staticrmq.py
+      title: library-checker-submitcode/pypy/src/data_structure/staticrmq.py
+  - name: library-checker-submitcode/pypy/src/graph
     pages:
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/assignment.py
-      title: library-checker-submitcode/src/graph/assignment.py
+      path: library-checker-submitcode/pypy/src/graph/assignment.py
+      title: library-checker-submitcode/pypy/src/graph/assignment.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/bipartitematching.py
-      title: library-checker-submitcode/src/graph/bipartitematching.py
+      path: library-checker-submitcode/pypy/src/graph/bipartitematching.py
+      title: library-checker-submitcode/pypy/src/graph/bipartitematching.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/bipartitematching_hopcroft_karp.py
-      title: library-checker-submitcode/src/graph/bipartitematching_hopcroft_karp.py
+      path: library-checker-submitcode/pypy/src/graph/bipartitematching_hopcroft_karp.py
+      title: library-checker-submitcode/pypy/src/graph/bipartitematching_hopcroft_karp.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/cycle_detection_undirected.py
-      title: library-checker-submitcode/src/graph/cycle_detection_undirected.py
+      path: library-checker-submitcode/pypy/src/graph/cycle_detection_undirected.py
+      title: library-checker-submitcode/pypy/src/graph/cycle_detection_undirected.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/jump_on_tree.py
-      title: library-checker-submitcode/src/graph/jump_on_tree.py
+      path: library-checker-submitcode/pypy/src/graph/jump_on_tree.py
+      title: library-checker-submitcode/pypy/src/graph/jump_on_tree.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/lca.py
-      title: library-checker-submitcode/src/graph/lca.py
+      path: library-checker-submitcode/pypy/src/graph/lca.py
+      title: library-checker-submitcode/pypy/src/graph/lca.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/lca_euler_tour.py
-      title: library-checker-submitcode/src/graph/lca_euler_tour.py
+      path: library-checker-submitcode/pypy/src/graph/lca_euler_tour.py
+      title: library-checker-submitcode/pypy/src/graph/lca_euler_tour.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/scc.py
-      title: library-checker-submitcode/src/graph/scc.py
+      path: library-checker-submitcode/pypy/src/graph/scc.py
+      title: library-checker-submitcode/pypy/src/graph/scc.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/shortest_path_tuple_heap.py
-      title: library-checker-submitcode/src/graph/shortest_path_tuple_heap.py
+      path: library-checker-submitcode/pypy/src/graph/tree_path_composite_sum.py
+      title: library-checker-submitcode/pypy/src/graph/tree_path_composite_sum.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/tree_path_composite_sum.py
-      title: library-checker-submitcode/src/graph/tree_path_composite_sum.py
+      path: library-checker-submitcode/pypy/src/graph/unionfind.py
+      title: library-checker-submitcode/pypy/src/graph/unionfind.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/unionfind.py
-      title: library-checker-submitcode/src/graph/unionfind.py
+      path: library-checker-submitcode/pypy/src/graph/unionfind_with_potential.py
+      title: library-checker-submitcode/pypy/src/graph/unionfind_with_potential.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/unionfind_with_potential.py
-      title: library-checker-submitcode/src/graph/unionfind_with_potential.py
+      path: library-checker-submitcode/pypy/src/graph/vertex_add_path_sum_euler_tour.py
+      title: library-checker-submitcode/pypy/src/graph/vertex_add_path_sum_euler_tour.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/vertex_add_path_sum_euler_tour.py
-      title: library-checker-submitcode/src/graph/vertex_add_path_sum_euler_tour.py
+      path: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum.py
+      title: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/vertex_add_subtree_sum.py
-      title: library-checker-submitcode/src/graph/vertex_add_subtree_sum.py
-    - icon: ':warning:'
-      path: library-checker-submitcode/src/graph/vertex_add_subtree_sum_euler_tour.py
-      title: library-checker-submitcode/src/graph/vertex_add_subtree_sum_euler_tour.py
-  - name: library-checker-submitcode/src/math
+      path: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum_euler_tour.py
+      title: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum_euler_tour.py
+  - name: library-checker-submitcode/pypy/src/math
     pages:
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/binomial_coefficient_prime_mod.py
-      title: library-checker-submitcode/src/math/binomial_coefficient_prime_mod.py
+      path: library-checker-submitcode/pypy/src/math/binomial_coefficient_prime_mod.py
+      title: library-checker-submitcode/pypy/src/math/binomial_coefficient_prime_mod.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/binomial_coefficient_prime_mod_small_k.py
-      title: library-checker-submitcode/src/math/binomial_coefficient_prime_mod_small_k.py
+      path: library-checker-submitcode/pypy/src/math/binomial_coefficient_prime_mod_small_k.py
+      title: library-checker-submitcode/pypy/src/math/binomial_coefficient_prime_mod_small_k.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/bitwise_and_convolution.py
-      title: library-checker-submitcode/src/math/bitwise_and_convolution.py
+      path: library-checker-submitcode/pypy/src/math/bitwise_and_convolution.py
+      title: library-checker-submitcode/pypy/src/math/bitwise_and_convolution.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/convolution_mod.py
-      title: library-checker-submitcode/src/math/convolution_mod.py
+      path: library-checker-submitcode/pypy/src/math/convolution_mod.py
+      title: library-checker-submitcode/pypy/src/math/convolution_mod.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/enumerate_primes.py
-      title: library-checker-submitcode/src/math/enumerate_primes.py
+      path: library-checker-submitcode/pypy/src/math/enumerate_primes.py
+      title: library-checker-submitcode/pypy/src/math/enumerate_primes.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/enumerate_primes_eratosthenes.py
-      title: library-checker-submitcode/src/math/enumerate_primes_eratosthenes.py
+      path: library-checker-submitcode/pypy/src/math/enumerate_primes_eratosthenes.py
+      title: library-checker-submitcode/pypy/src/math/enumerate_primes_eratosthenes.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/enumerate_primes_spf.py
-      title: library-checker-submitcode/src/math/enumerate_primes_spf.py
+      path: library-checker-submitcode/pypy/src/math/enumerate_primes_spf.py
+      title: library-checker-submitcode/pypy/src/math/enumerate_primes_spf.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/gcd_convolution.py
-      title: library-checker-submitcode/src/math/gcd_convolution.py
+      path: library-checker-submitcode/pypy/src/math/gcd_convolution.py
+      title: library-checker-submitcode/pypy/src/math/gcd_convolution.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/matrix_product.py
-      title: library-checker-submitcode/src/math/matrix_product.py
+      path: library-checker-submitcode/pypy/src/math/matrix_product.py
+      title: library-checker-submitcode/pypy/src/math/matrix_product.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/pow_of_matrix.py
-      title: library-checker-submitcode/src/math/pow_of_matrix.py
+      path: library-checker-submitcode/pypy/src/math/pow_of_matrix.py
+      title: library-checker-submitcode/pypy/src/math/pow_of_matrix.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/pow_of_matrix_vec.py
-      title: library-checker-submitcode/src/math/pow_of_matrix_vec.py
+      path: library-checker-submitcode/pypy/src/math/pow_of_matrix_vec.py
+      title: library-checker-submitcode/pypy/src/math/pow_of_matrix_vec.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/primality_test.py
-      title: library-checker-submitcode/src/math/primality_test.py
+      path: library-checker-submitcode/pypy/src/math/primality_test.py
+      title: library-checker-submitcode/pypy/src/math/primality_test.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/math/sort_points_by_argument.py
-      title: library-checker-submitcode/src/math/sort_points_by_argument.py
-  - name: library-checker-submitcode/src/string
+      path: library-checker-submitcode/pypy/src/math/sort_points_by_argument.py
+      title: library-checker-submitcode/pypy/src/math/sort_points_by_argument.py
+  - name: library-checker-submitcode/pypy/src/string
     pages:
     - icon: ':warning:'
-      path: library-checker-submitcode/src/string/longest_common_substring.py
-      title: library-checker-submitcode/src/string/longest_common_substring.py
+      path: library-checker-submitcode/pypy/src/string/longest_common_substring.py
+      title: library-checker-submitcode/pypy/src/string/longest_common_substring.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/string/longest_common_substring_rollinghash.py
-      title: library-checker-submitcode/src/string/longest_common_substring_rollinghash.py
+      path: library-checker-submitcode/pypy/src/string/longest_common_substring_rollinghash.py
+      title: library-checker-submitcode/pypy/src/string/longest_common_substring_rollinghash.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/string/number_of_substrings.py
-      title: library-checker-submitcode/src/string/number_of_substrings.py
+      path: library-checker-submitcode/pypy/src/string/number_of_substrings.py
+      title: library-checker-submitcode/pypy/src/string/number_of_substrings.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/string/suffixarray.py
-      title: library-checker-submitcode/src/string/suffixarray.py
+      path: library-checker-submitcode/pypy/src/string/suffixarray.py
+      title: library-checker-submitcode/pypy/src/string/suffixarray.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/string/zalgorithm.py
-      title: library-checker-submitcode/src/string/zalgorithm.py
-  - name: library-checker-submitcode/src/techniques
+      path: library-checker-submitcode/pypy/src/string/zalgorithm.py
+      title: library-checker-submitcode/pypy/src/string/zalgorithm.py
+  - name: library-checker-submitcode/pypy/src/techniques
     pages:
     - icon: ':warning:'
-      path: library-checker-submitcode/src/techniques/static_range_inversions_query.py
-      title: library-checker-submitcode/src/techniques/static_range_inversions_query.py
+      path: library-checker-submitcode/pypy/src/techniques/static_range_inversions_query.py
+      title: library-checker-submitcode/pypy/src/techniques/static_range_inversions_query.py
     - icon: ':warning:'
-      path: library-checker-submitcode/src/techniques/two_sat.py
-      title: library-checker-submitcode/src/techniques/two_sat.py
+      path: library-checker-submitcode/pypy/src/techniques/two_sat.py
+      title: library-checker-submitcode/pypy/src/techniques/two_sat.py
+  - name: library-checker-submitcode/pypy
+    pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/template.py
+      title: library-checker-submitcode/pypy/template.py
   - name: problem
     pages:
     - icon: ':warning:'
@@ -955,273 +1448,193 @@ data:
     - icon: ':warning:'
       path: problem/path-xor-root-to-vertex/generate.py
       title: problem/path-xor-root-to-vertex/generate.py
-  - name: tatyam_set
-    pages:
-    - icon: ':warning:'
-      path: tatyam_set/BucketList.py
-      title: tatyam_set/BucketList.py
-    - icon: ':warning:'
-      path: tatyam_set/SortedMultiset.py
-      title: tatyam_set/SortedMultiset.py
-    - icon: ':warning:'
-      path: tatyam_set/SortedSet.py
-      title: tatyam_set/SortedSet.py
-  - name: tatyam_set/codon
-    pages:
-    - icon: ':warning:'
-      path: tatyam_set/codon/BucketList.py
-      title: tatyam_set/codon/BucketList.py
-    - icon: ':warning:'
-      path: tatyam_set/codon/SortedMultiset.py
-      title: tatyam_set/codon/SortedMultiset.py
-    - icon: ':warning:'
-      path: tatyam_set/codon/SortedSet.py
-      title: tatyam_set/codon/SortedSet.py
-  - name: tatyam_set/example
-    pages:
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC119-D.py
-      title: tatyam_set/example/ABC119-D.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC140-E.py
-      title: tatyam_set/example/ABC140-E.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC217-D.py
-      title: tatyam_set/example/ABC217-D.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC228-D.py
-      title: tatyam_set/example/ABC228-D.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC234-D.py
-      title: tatyam_set/example/ABC234-D.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC241-D.py
-      title: tatyam_set/example/ABC241-D.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC245-E.py
-      title: tatyam_set/example/ABC245-E.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC253-C.py
-      title: tatyam_set/example/ABC253-C.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC281-E.py
-      title: tatyam_set/example/ABC281-E.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC308-G.py
-      title: tatyam_set/example/ABC308-G.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC370-D.py
-      title: tatyam_set/example/ABC370-D.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ABC392-F.py
-      title: tatyam_set/example/ABC392-F.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ARC033-C.py
-      title: tatyam_set/example/ARC033-C.py
-    - icon: ':warning:'
-      path: tatyam_set/example/ARC155-B.py
-      title: tatyam_set/example/ARC155-B.py
-    - icon: ':warning:'
-      path: tatyam_set/example/PAST10-M.py
-      title: tatyam_set/example/PAST10-M.py
-    - icon: ':warning:'
-      path: tatyam_set/example/PAST9-M.py
-      title: tatyam_set/example/PAST9-M.py
-  - name: tatyam_set/test
-    pages:
-    - icon: ':warning:'
-      path: tatyam_set/test/test_BucketList.py
-      title: tatyam_set/test/test_BucketList.py
-    - icon: ':warning:'
-      path: tatyam_set/test/test_SortedMultiset.py
-      title: tatyam_set/test/test_SortedMultiset.py
-    - icon: ':warning:'
-      path: tatyam_set/test/test_SortedSet.py
-      title: tatyam_set/test/test_SortedSet.py
   verificationCategories:
-  - name: library-checker-submitcode/data_structure
+  - name: library-checker-submitcode/pypy/data_structure
     pages:
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/associative_array.test.py
-      title: library-checker-submitcode/data_structure/associative_array.test.py
+      path: library-checker-submitcode/pypy/data_structure/associative_array.test.py
+      title: library-checker-submitcode/pypy/data_structure/associative_array.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/cartesian_tree.test.py
-      title: library-checker-submitcode/data_structure/cartesian_tree.test.py
+      path: library-checker-submitcode/pypy/data_structure/cartesian_tree.test.py
+      title: library-checker-submitcode/pypy/data_structure/cartesian_tree.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/deque.test.py
-      title: library-checker-submitcode/data_structure/deque.test.py
+      path: library-checker-submitcode/pypy/data_structure/deque.test.py
+      title: library-checker-submitcode/pypy/data_structure/deque.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/deque_bucket_list.test.py
-      title: library-checker-submitcode/data_structure/deque_bucket_list.test.py
+      path: library-checker-submitcode/pypy/data_structure/deque_bucket_list.test.py
+      title: library-checker-submitcode/pypy/data_structure/deque_bucket_list.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/double_ended_priority_queue_multiset.test.py
-      title: library-checker-submitcode/data_structure/double_ended_priority_queue_multiset.test.py
+      path: library-checker-submitcode/pypy/data_structure/double_ended_priority_queue_multiset.test.py
+      title: library-checker-submitcode/pypy/data_structure/double_ended_priority_queue_multiset.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/double_ended_priority_queue_tuple_heap.test.py
-      title: library-checker-submitcode/data_structure/double_ended_priority_queue_tuple_heap.test.py
+      path: library-checker-submitcode/pypy/data_structure/ordered_set.test.py
+      title: library-checker-submitcode/pypy/data_structure/ordered_set.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/ordered_set.test.py
-      title: library-checker-submitcode/data_structure/ordered_set.test.py
+      path: library-checker-submitcode/pypy/data_structure/ordered_set_multiset.test.py
+      title: library-checker-submitcode/pypy/data_structure/ordered_set_multiset.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/ordered_set_multiset.test.py
-      title: library-checker-submitcode/data_structure/ordered_set_multiset.test.py
+      path: library-checker-submitcode/pypy/data_structure/point_add_range_sum_bit.test.py
+      title: library-checker-submitcode/pypy/data_structure/point_add_range_sum_bit.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/point_add_range_sum_bit.test.py
-      title: library-checker-submitcode/data_structure/point_add_range_sum_bit.test.py
+      path: library-checker-submitcode/pypy/data_structure/point_add_range_sum_segtree.test.py
+      title: library-checker-submitcode/pypy/data_structure/point_add_range_sum_segtree.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/point_add_range_sum_segtree.test.py
-      title: library-checker-submitcode/data_structure/point_add_range_sum_segtree.test.py
+      path: library-checker-submitcode/pypy/data_structure/point_set_range_composite.test.py
+      title: library-checker-submitcode/pypy/data_structure/point_set_range_composite.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/point_set_range_composite.test.py
-      title: library-checker-submitcode/data_structure/point_set_range_composite.test.py
+      path: library-checker-submitcode/pypy/data_structure/point_set_range_composite_tuple.test.py
+      title: library-checker-submitcode/pypy/data_structure/point_set_range_composite_tuple.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/point_set_range_composite_tuple.test.py
-      title: library-checker-submitcode/data_structure/point_set_range_composite_tuple.test.py
+      path: library-checker-submitcode/pypy/data_structure/predecessor_problem_bit.test.py
+      title: library-checker-submitcode/pypy/data_structure/predecessor_problem_bit.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/predecessor_problem_bit.test.py
-      title: library-checker-submitcode/data_structure/predecessor_problem_bit.test.py
+      path: library-checker-submitcode/pypy/data_structure/predecessor_problem_segtree.test.py
+      title: library-checker-submitcode/pypy/data_structure/predecessor_problem_segtree.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/predecessor_problem_segtree.test.py
-      title: library-checker-submitcode/data_structure/predecessor_problem_segtree.test.py
+      path: library-checker-submitcode/pypy/data_structure/range_affine_range_sum.test.py
+      title: library-checker-submitcode/pypy/data_structure/range_affine_range_sum.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/range_affine_range_sum.test.py
-      title: library-checker-submitcode/data_structure/range_affine_range_sum.test.py
+      path: library-checker-submitcode/pypy/data_structure/range_affine_range_sum_tuple.test.py
+      title: library-checker-submitcode/pypy/data_structure/range_affine_range_sum_tuple.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/range_affine_range_sum_tuple.test.py
-      title: library-checker-submitcode/data_structure/range_affine_range_sum_tuple.test.py
+      path: library-checker-submitcode/pypy/data_structure/range_chmin_chmax_add_range_sum.test.py
+      title: library-checker-submitcode/pypy/data_structure/range_chmin_chmax_add_range_sum.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/range_chmin_chmax_add_range_sum.test.py
-      title: library-checker-submitcode/data_structure/range_chmin_chmax_add_range_sum.test.py
+      path: library-checker-submitcode/pypy/data_structure/range_kth_smallest.test.py
+      title: library-checker-submitcode/pypy/data_structure/range_kth_smallest.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/rectangle_sum.test.py
-      title: library-checker-submitcode/data_structure/rectangle_sum.test.py
+      path: library-checker-submitcode/pypy/data_structure/rectangle_sum.test.py
+      title: library-checker-submitcode/pypy/data_structure/rectangle_sum.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/static_range_frequency.test.py
-      title: library-checker-submitcode/data_structure/static_range_frequency.test.py
+      path: library-checker-submitcode/pypy/data_structure/static_range_count_distinct.test.py
+      title: library-checker-submitcode/pypy/data_structure/static_range_count_distinct.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/static_range_frequency_positions.test.py
-      title: library-checker-submitcode/data_structure/static_range_frequency_positions.test.py
+      path: library-checker-submitcode/pypy/data_structure/static_range_frequency.test.py
+      title: library-checker-submitcode/pypy/data_structure/static_range_frequency.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/static_range_frequency_tuple_sort.test.py
-      title: library-checker-submitcode/data_structure/static_range_frequency_tuple_sort.test.py
+      path: library-checker-submitcode/pypy/data_structure/static_range_frequency_positions.test.py
+      title: library-checker-submitcode/pypy/data_structure/static_range_frequency_positions.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/static_range_sum.test.py
-      title: library-checker-submitcode/data_structure/static_range_sum.test.py
+      path: library-checker-submitcode/pypy/data_structure/static_range_frequency_tuple_sort.test.py
+      title: library-checker-submitcode/pypy/data_structure/static_range_frequency_tuple_sort.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/data_structure/staticrmq.test.py
-      title: library-checker-submitcode/data_structure/staticrmq.test.py
-  - name: library-checker-submitcode/graph
+      path: library-checker-submitcode/pypy/data_structure/static_range_frequency_wavelet_matrix.test.py
+      title: library-checker-submitcode/pypy/data_structure/static_range_frequency_wavelet_matrix.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/data_structure/static_range_sum.test.py
+      title: library-checker-submitcode/pypy/data_structure/static_range_sum.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/data_structure/staticrmq.test.py
+      title: library-checker-submitcode/pypy/data_structure/staticrmq.test.py
+  - name: library-checker-submitcode/pypy/graph
     pages:
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/assignment.test.py
-      title: library-checker-submitcode/graph/assignment.test.py
+      path: library-checker-submitcode/pypy/graph/assignment.test.py
+      title: library-checker-submitcode/pypy/graph/assignment.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/bipartitematching.test.py
-      title: library-checker-submitcode/graph/bipartitematching.test.py
+      path: library-checker-submitcode/pypy/graph/bipartitematching.test.py
+      title: library-checker-submitcode/pypy/graph/bipartitematching.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/bipartitematching_hopcroft_karp.test.py
-      title: library-checker-submitcode/graph/bipartitematching_hopcroft_karp.test.py
+      path: library-checker-submitcode/pypy/graph/bipartitematching_hopcroft_karp.test.py
+      title: library-checker-submitcode/pypy/graph/bipartitematching_hopcroft_karp.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/cycle_detection_undirected.test.py
-      title: library-checker-submitcode/graph/cycle_detection_undirected.test.py
+      path: library-checker-submitcode/pypy/graph/cycle_detection_undirected.test.py
+      title: library-checker-submitcode/pypy/graph/cycle_detection_undirected.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/jump_on_tree.test.py
-      title: library-checker-submitcode/graph/jump_on_tree.test.py
+      path: library-checker-submitcode/pypy/graph/jump_on_tree.test.py
+      title: library-checker-submitcode/pypy/graph/jump_on_tree.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/lca.test.py
-      title: library-checker-submitcode/graph/lca.test.py
+      path: library-checker-submitcode/pypy/graph/lca.test.py
+      title: library-checker-submitcode/pypy/graph/lca.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/lca_euler_tour.test.py
-      title: library-checker-submitcode/graph/lca_euler_tour.test.py
+      path: library-checker-submitcode/pypy/graph/lca_euler_tour.test.py
+      title: library-checker-submitcode/pypy/graph/lca_euler_tour.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/scc.test.py
-      title: library-checker-submitcode/graph/scc.test.py
+      path: library-checker-submitcode/pypy/graph/scc.test.py
+      title: library-checker-submitcode/pypy/graph/scc.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/shortest_path_tuple_heap.test.py
-      title: library-checker-submitcode/graph/shortest_path_tuple_heap.test.py
+      path: library-checker-submitcode/pypy/graph/tree_path_composite_sum.test.py
+      title: library-checker-submitcode/pypy/graph/tree_path_composite_sum.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/tree_path_composite_sum.test.py
-      title: library-checker-submitcode/graph/tree_path_composite_sum.test.py
+      path: library-checker-submitcode/pypy/graph/unionfind.test.py
+      title: library-checker-submitcode/pypy/graph/unionfind.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/unionfind.test.py
-      title: library-checker-submitcode/graph/unionfind.test.py
+      path: library-checker-submitcode/pypy/graph/unionfind_with_potential.test.py
+      title: library-checker-submitcode/pypy/graph/unionfind_with_potential.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/unionfind_with_potential.test.py
-      title: library-checker-submitcode/graph/unionfind_with_potential.test.py
+      path: library-checker-submitcode/pypy/graph/vertex_add_path_sum_euler_tour.test.py
+      title: library-checker-submitcode/pypy/graph/vertex_add_path_sum_euler_tour.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/vertex_add_path_sum_euler_tour.test.py
-      title: library-checker-submitcode/graph/vertex_add_path_sum_euler_tour.test.py
+      path: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum.test.py
+      title: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/vertex_add_subtree_sum.test.py
-      title: library-checker-submitcode/graph/vertex_add_subtree_sum.test.py
-    - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/graph/vertex_add_subtree_sum_euler_tour.test.py
-      title: library-checker-submitcode/graph/vertex_add_subtree_sum_euler_tour.test.py
-  - name: library-checker-submitcode/math
+      path: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum_euler_tour.test.py
+      title: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum_euler_tour.test.py
+  - name: library-checker-submitcode/pypy/math
     pages:
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/binomial_coefficient_prime_mod.test.py
-      title: library-checker-submitcode/math/binomial_coefficient_prime_mod.test.py
+      path: library-checker-submitcode/pypy/math/binomial_coefficient_prime_mod.test.py
+      title: library-checker-submitcode/pypy/math/binomial_coefficient_prime_mod.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/binomial_coefficient_prime_mod_small_k.test.py
-      title: library-checker-submitcode/math/binomial_coefficient_prime_mod_small_k.test.py
+      path: library-checker-submitcode/pypy/math/binomial_coefficient_prime_mod_small_k.test.py
+      title: library-checker-submitcode/pypy/math/binomial_coefficient_prime_mod_small_k.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/bitwise_and_convolution.test.py
-      title: library-checker-submitcode/math/bitwise_and_convolution.test.py
+      path: library-checker-submitcode/pypy/math/bitwise_and_convolution.test.py
+      title: library-checker-submitcode/pypy/math/bitwise_and_convolution.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/convolution_mod.test.py
-      title: library-checker-submitcode/math/convolution_mod.test.py
+      path: library-checker-submitcode/pypy/math/convolution_mod.test.py
+      title: library-checker-submitcode/pypy/math/convolution_mod.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/enumerate_primes.test.py
-      title: library-checker-submitcode/math/enumerate_primes.test.py
+      path: library-checker-submitcode/pypy/math/enumerate_primes.test.py
+      title: library-checker-submitcode/pypy/math/enumerate_primes.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/enumerate_primes_eratosthenes.test.py
-      title: library-checker-submitcode/math/enumerate_primes_eratosthenes.test.py
+      path: library-checker-submitcode/pypy/math/enumerate_primes_eratosthenes.test.py
+      title: library-checker-submitcode/pypy/math/enumerate_primes_eratosthenes.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/enumerate_primes_spf.test.py
-      title: library-checker-submitcode/math/enumerate_primes_spf.test.py
+      path: library-checker-submitcode/pypy/math/enumerate_primes_spf.test.py
+      title: library-checker-submitcode/pypy/math/enumerate_primes_spf.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/gcd_convolution.test.py
-      title: library-checker-submitcode/math/gcd_convolution.test.py
+      path: library-checker-submitcode/pypy/math/gcd_convolution.test.py
+      title: library-checker-submitcode/pypy/math/gcd_convolution.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/matrix_product.test.py
-      title: library-checker-submitcode/math/matrix_product.test.py
+      path: library-checker-submitcode/pypy/math/matrix_product.test.py
+      title: library-checker-submitcode/pypy/math/matrix_product.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/pow_of_matrix.test.py
-      title: library-checker-submitcode/math/pow_of_matrix.test.py
+      path: library-checker-submitcode/pypy/math/pow_of_matrix.test.py
+      title: library-checker-submitcode/pypy/math/pow_of_matrix.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/pow_of_matrix_vec.test.py
-      title: library-checker-submitcode/math/pow_of_matrix_vec.test.py
+      path: library-checker-submitcode/pypy/math/pow_of_matrix_vec.test.py
+      title: library-checker-submitcode/pypy/math/pow_of_matrix_vec.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/primality_test.test.py
-      title: library-checker-submitcode/math/primality_test.test.py
+      path: library-checker-submitcode/pypy/math/primality_test.test.py
+      title: library-checker-submitcode/pypy/math/primality_test.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/math/sort_points_by_argument.test.py
-      title: library-checker-submitcode/math/sort_points_by_argument.test.py
-  - name: library-checker-submitcode/string
+      path: library-checker-submitcode/pypy/math/sort_points_by_argument.test.py
+      title: library-checker-submitcode/pypy/math/sort_points_by_argument.test.py
+  - name: library-checker-submitcode/pypy/string
     pages:
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/string/longest_common_substring.test.py
-      title: library-checker-submitcode/string/longest_common_substring.test.py
+      path: library-checker-submitcode/pypy/string/longest_common_substring.test.py
+      title: library-checker-submitcode/pypy/string/longest_common_substring.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/string/longest_common_substring_rollinghash.test.py
-      title: library-checker-submitcode/string/longest_common_substring_rollinghash.test.py
+      path: library-checker-submitcode/pypy/string/longest_common_substring_rollinghash.test.py
+      title: library-checker-submitcode/pypy/string/longest_common_substring_rollinghash.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/string/number_of_substrings.test.py
-      title: library-checker-submitcode/string/number_of_substrings.test.py
+      path: library-checker-submitcode/pypy/string/number_of_substrings.test.py
+      title: library-checker-submitcode/pypy/string/number_of_substrings.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/string/suffixarray.test.py
-      title: library-checker-submitcode/string/suffixarray.test.py
+      path: library-checker-submitcode/pypy/string/suffixarray.test.py
+      title: library-checker-submitcode/pypy/string/suffixarray.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/string/zalgorithm.test.py
-      title: library-checker-submitcode/string/zalgorithm.test.py
-  - name: library-checker-submitcode/techniques
+      path: library-checker-submitcode/pypy/string/zalgorithm.test.py
+      title: library-checker-submitcode/pypy/string/zalgorithm.test.py
+  - name: library-checker-submitcode/pypy/techniques
     pages:
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/techniques/static_range_inversions_query.test.py
-      title: library-checker-submitcode/techniques/static_range_inversions_query.test.py
+      path: library-checker-submitcode/pypy/techniques/static_range_inversions_query.test.py
+      title: library-checker-submitcode/pypy/techniques/static_range_inversions_query.test.py
     - icon: ':heavy_check_mark:'
-      path: library-checker-submitcode/techniques/two_sat.test.py
-      title: library-checker-submitcode/techniques/two_sat.test.py
+      path: library-checker-submitcode/pypy/techniques/two_sat.test.py
+      title: library-checker-submitcode/pypy/techniques/two_sat.test.py
 layout: toppage
 ---

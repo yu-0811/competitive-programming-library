@@ -1,7 +1,10 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: library-checker-submitcode/cpp-from-py/math/bitwise_and_convolution.cpp
+    title: library-checker-submitcode/cpp-from-py/math/bitwise_and_convolution.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: cpp
@@ -9,22 +12,25 @@ data:
   attributes:
     links: []
   bundledCode: "#line 1 \"algorithm_library/cpp-from-py/math/mobius.cpp\"\n#include\
-    \ <bits/stdc++.h>\nusing namespace std;\n\ntemplate <class T>\nvector<T>& mobius(vector<T>&\
-    \ A) {\n    int n = 0;\n    while ((1 << n) < (int)A.size()) n++;\n    assert((int)A.size()\
-    \ == (1 << n));\n    for (int i = 0; i < n; i++) {\n        int bit = 1 << i;\n\
-    \        for (int mask = 0; mask < (1 << n); mask++) {\n            if (!(mask\
-    \ & bit)) A[mask] -= A[mask | bit];\n        }\n    }\n    return A;\n}\n"
-  code: "#include <bits/stdc++.h>\nusing namespace std;\n\ntemplate <class T>\nvector<T>&\
-    \ mobius(vector<T>& A) {\n    int n = 0;\n    while ((1 << n) < (int)A.size())\
-    \ n++;\n    assert((int)A.size() == (1 << n));\n    for (int i = 0; i < n; i++)\
-    \ {\n        int bit = 1 << i;\n        for (int mask = 0; mask < (1 << n); mask++)\
-    \ {\n            if (!(mask & bit)) A[mask] -= A[mask | bit];\n        }\n   \
-    \ }\n    return A;\n}\n"
+    \ <bits/stdc++.h>\nusing namespace std;\n\ntemplate <class T> vector<T>& mobius(vector<T>&\
+    \ A) {\n    int n = 0;\n    while ((1 << n) < (int)A.size())\n        n++;\n \
+    \   assert((int)A.size() == (1 << n));\n    for (int i = 0; i < n; i++) {\n  \
+    \      int bit = 1 << i;\n        for (int start = 0; start < (1 << n); start\
+    \ += 2 * bit) {\n            for (int i = start; i < start + bit; i++)\n     \
+    \           A[i] -= A[i + bit];\n        }\n    }\n    return A;\n}\n"
+  code: "#include <bits/stdc++.h>\nusing namespace std;\n\ntemplate <class T> vector<T>&\
+    \ mobius(vector<T>& A) {\n    int n = 0;\n    while ((1 << n) < (int)A.size())\n\
+    \        n++;\n    assert((int)A.size() == (1 << n));\n    for (int i = 0; i <\
+    \ n; i++) {\n        int bit = 1 << i;\n        for (int start = 0; start < (1\
+    \ << n); start += 2 * bit) {\n            for (int i = start; i < start + bit;\
+    \ i++)\n                A[i] -= A[i + bit];\n        }\n    }\n    return A;\n\
+    }\n"
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/math/mobius.cpp
-  requiredBy: []
-  timestamp: '2026-06-17 23:24:12+09:00'
+  requiredBy:
+  - library-checker-submitcode/cpp-from-py/math/bitwise_and_convolution.cpp
+  timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/cpp-from-py/math/mobius.cpp

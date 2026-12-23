@@ -1,7 +1,10 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: algorithm_library/cpp-from-py/math/geometry3d.cpp
+    title: algorithm_library/cpp-from-py/math/geometry3d.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: cpp
@@ -440,7 +443,8 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/cpp/geometry3d.cpp
-  requiredBy: []
+  requiredBy:
+  - algorithm_library/cpp-from-py/math/geometry3d.cpp
   timestamp: '2026-07-02 14:44:49+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

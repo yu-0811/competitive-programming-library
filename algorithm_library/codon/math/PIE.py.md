@@ -33,14 +33,16 @@ data:
     \    return res\n\n    def divisors(self, n):\n        \"\"\"\n        \u7D04\u6570\
     \u5217\u6319: n \u306E\u7D04\u6570\u3092\u3059\u3079\u3066\u30EA\u30B9\u30C8\u3067\
     \u8FD4\u3059\n        O(d(n)) (d(n): n \u306E\u7D04\u6570\u306E\u500B\u6570, d(n)\
-    \ < O(n^(1/3)))\n        \"\"\"\n        res = [1]\n        for p, e in self.prime_factors(n):\n\
-    \            for i in range(len(res) * e):\n                res.append(res[i]\
-    \ * p)\n        return res\n"
+    \ < O(n^(1/3)))\n        \"\"\"\n        f = self.min_factor\n        res = [1]\n\
+    \        while n > 1:\n            p = f[n]\n            e = 0\n            while\
+    \ f[n] == p:\n                e += 1\n                n //= p\n            for\
+    \ i in range(len(res) * e):\n                res.append(res[i] * p)\n        return\
+    \ res\n"
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/codon/math/PIE.py
   requiredBy: []
-  timestamp: '2026-12-11 16:29:36+09:00'
+  timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/codon/math/PIE.py

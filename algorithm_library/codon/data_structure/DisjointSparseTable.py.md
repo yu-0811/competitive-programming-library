@@ -18,7 +18,7 @@ data:
     \        op: \u6F14\u7B97 (\u7D50\u5408\u5F8B\u3092\u6E80\u305F\u3059\u3053\u3068\
     )\n        \"\"\"\n        self.n = n = len(arr)\n        self.arr = arr[:]\n\
     \        self.op = op\n\n        self.max_k = bit_length(n)\n        self.table\
-    \ = [list(arr) for _ in range(self.max_k)]\n\n        # \u30EC\u30D9\u30EB 0 \u306F\
+    \ = [arr[:] for _ in range(self.max_k)]\n\n        # \u30EC\u30D9\u30EB 0 \u306F\
     \u5DE6\u53F3\u3068\u3082\u5E45 1 \u306A\u306E\u3067\u3001\u5143\u306E\u5024\u3092\
     \u305D\u306E\u307E\u307E\u4F7F\u3046\u3002\n        for k, row in enumerate(self.table[1:],\
     \ 1):\n            half = 1 << k\n            for start in range(0, n, 2 * half):\n\
@@ -37,7 +37,7 @@ data:
   isVerificationFile: false
   path: algorithm_library/codon/data_structure/DisjointSparseTable.py
   requiredBy: []
-  timestamp: '2026-12-11 16:29:36+09:00'
+  timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/codon/data_structure/DisjointSparseTable.py

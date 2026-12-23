@@ -1,7 +1,10 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: library-checker-submitcode/cpp-from-py/graph/tree_path_composite_sum.cpp
+    title: library-checker-submitcode/cpp-from-py/graph/tree_path_composite_sum.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: cpp
@@ -9,87 +12,72 @@ data:
   attributes:
     links: []
   bundledCode: "#line 1 \"algorithm_library/cpp-from-py/graph/Rerooting.cpp\"\n#include\
-    \ <bits/stdc++.h>\nusing namespace std;\n\ntemplate <class T, class Merge, class\
-    \ CalcNodeValue, class CalcAns>\nstruct rerooting {\n    int n;\n    T identity;\n\
-    \    Merge merge;\n    CalcNodeValue calc_node_value;\n    CalcAns calc_ans;\n\
-    \    vector<vector<int>> adjacents, indexForAdjacents;\n    vector<vector<T>>\
-    \ childSubTreeValue;\n    vector<T> ans;\n    vector<int> parent, order;\n\n \
-    \   rerooting(int n_, const vector<pair<int, int>>& edges, T identity_, Merge\
-    \ merge_, CalcNodeValue calc_node_value_, CalcAns calc_ans_)\n        : n(n_),\
-    \ identity(identity_), merge(merge_), calc_node_value(calc_node_value_), calc_ans(calc_ans_),\n\
-    \          adjacents(n + 1), indexForAdjacents(n + 1), ans(n + 1, identity) {\n\
-    \        for (auto [a, b] : edges) {\n            indexForAdjacents[a].push_back(adjacents[b].size());\n\
-    \            indexForAdjacents[b].push_back(adjacents[a].size());\n          \
-    \  adjacents[a].push_back(b);\n            adjacents[b].push_back(a);\n      \
-    \  }\n        childSubTreeValue.resize(n + 1);\n        for (int i = 0; i <= n;\
-    \ i++) childSubTreeValue[i].assign(adjacents[i].size(), identity);\n    }\n\n\
-    \    void dfs1(int root) {\n        parent.assign(n + 1, -1);\n        order.clear();\n\
-    \        vector<int> st{root};\n        while (!st.empty()) {\n            int\
-    \ v = st.back();\n            st.pop_back();\n            order.push_back(v);\n\
-    \            for (int u : adjacents[v]) {\n                if (u == parent[v])\
-    \ continue;\n                parent[u] = v;\n                st.push_back(u);\n\
-    \            }\n        }\n        for (int oi = (int)order.size() - 1; oi >=\
-    \ 1; oi--) {\n            int v = order[oi], pv = parent[v];\n            T result\
-    \ = identity;\n            int parentIndex = -1;\n            for (int i = 0;\
-    \ i < (int)adjacents[v].size(); i++) {\n                int u = adjacents[v][i];\n\
-    \                if (u == pv) {\n                    parentIndex = i;\n      \
-    \              continue;\n                }\n                result = merge(result,\
-    \ childSubTreeValue[v][i]);\n            }\n            childSubTreeValue[pv][indexForAdjacents[v][parentIndex]]\
-    \ = calc_node_value(result, v);\n        }\n    }\n\n    void dfs2() {\n     \
-    \   for (int v : order) {\n            T accFromLeft = identity;\n           \
-    \ vector<T> accFromRight(adjacents[v].size(), identity);\n            for (int\
-    \ i = (int)adjacents[v].size() - 2; i >= 0; i--) {\n                accFromRight[i]\
-    \ = merge(childSubTreeValue[v][i + 1], accFromRight[i + 1]);\n            }\n\
-    \            for (int j = 0; j < (int)adjacents[v].size(); j++) {\n          \
-    \      int u = adjacents[v][j];\n                T result = calc_node_value(merge(accFromLeft,\
-    \ accFromRight[j]), v);\n                childSubTreeValue[u][indexForAdjacents[v][j]]\
-    \ = result;\n                accFromLeft = merge(accFromLeft, childSubTreeValue[v][j]);\n\
-    \            }\n            ans[v] = calc_ans(accFromLeft, v);\n        }\n  \
-    \  }\n\n    vector<T> run(int root = 1) {\n        dfs1(root);\n        dfs2();\n\
-    \        return ans;\n    }\n};\n"
-  code: "#include <bits/stdc++.h>\nusing namespace std;\n\ntemplate <class T, class\
-    \ Merge, class CalcNodeValue, class CalcAns>\nstruct rerooting {\n    int n;\n\
-    \    T identity;\n    Merge merge;\n    CalcNodeValue calc_node_value;\n    CalcAns\
-    \ calc_ans;\n    vector<vector<int>> adjacents, indexForAdjacents;\n    vector<vector<T>>\
-    \ childSubTreeValue;\n    vector<T> ans;\n    vector<int> parent, order;\n\n \
-    \   rerooting(int n_, const vector<pair<int, int>>& edges, T identity_, Merge\
-    \ merge_, CalcNodeValue calc_node_value_, CalcAns calc_ans_)\n        : n(n_),\
-    \ identity(identity_), merge(merge_), calc_node_value(calc_node_value_), calc_ans(calc_ans_),\n\
-    \          adjacents(n + 1), indexForAdjacents(n + 1), ans(n + 1, identity) {\n\
-    \        for (auto [a, b] : edges) {\n            indexForAdjacents[a].push_back(adjacents[b].size());\n\
-    \            indexForAdjacents[b].push_back(adjacents[a].size());\n          \
-    \  adjacents[a].push_back(b);\n            adjacents[b].push_back(a);\n      \
-    \  }\n        childSubTreeValue.resize(n + 1);\n        for (int i = 0; i <= n;\
-    \ i++) childSubTreeValue[i].assign(adjacents[i].size(), identity);\n    }\n\n\
-    \    void dfs1(int root) {\n        parent.assign(n + 1, -1);\n        order.clear();\n\
-    \        vector<int> st{root};\n        while (!st.empty()) {\n            int\
-    \ v = st.back();\n            st.pop_back();\n            order.push_back(v);\n\
-    \            for (int u : adjacents[v]) {\n                if (u == parent[v])\
-    \ continue;\n                parent[u] = v;\n                st.push_back(u);\n\
-    \            }\n        }\n        for (int oi = (int)order.size() - 1; oi >=\
-    \ 1; oi--) {\n            int v = order[oi], pv = parent[v];\n            T result\
-    \ = identity;\n            int parentIndex = -1;\n            for (int i = 0;\
-    \ i < (int)adjacents[v].size(); i++) {\n                int u = adjacents[v][i];\n\
-    \                if (u == pv) {\n                    parentIndex = i;\n      \
-    \              continue;\n                }\n                result = merge(result,\
-    \ childSubTreeValue[v][i]);\n            }\n            childSubTreeValue[pv][indexForAdjacents[v][parentIndex]]\
-    \ = calc_node_value(result, v);\n        }\n    }\n\n    void dfs2() {\n     \
-    \   for (int v : order) {\n            T accFromLeft = identity;\n           \
-    \ vector<T> accFromRight(adjacents[v].size(), identity);\n            for (int\
-    \ i = (int)adjacents[v].size() - 2; i >= 0; i--) {\n                accFromRight[i]\
-    \ = merge(childSubTreeValue[v][i + 1], accFromRight[i + 1]);\n            }\n\
-    \            for (int j = 0; j < (int)adjacents[v].size(); j++) {\n          \
-    \      int u = adjacents[v][j];\n                T result = calc_node_value(merge(accFromLeft,\
-    \ accFromRight[j]), v);\n                childSubTreeValue[u][indexForAdjacents[v][j]]\
-    \ = result;\n                accFromLeft = merge(accFromLeft, childSubTreeValue[v][j]);\n\
-    \            }\n            ans[v] = calc_ans(accFromLeft, v);\n        }\n  \
-    \  }\n\n    vector<T> run(int root = 1) {\n        dfs1(root);\n        dfs2();\n\
-    \        return ans;\n    }\n};\n"
+    \ <bits/stdc++.h>\nusing namespace std;\n\n// \u9802\u70B9\u3054\u3068\u306B\u96A3\
+    \u63A5\u30EA\u30B9\u30C8\u306E\u9806\u3067\u4F75\u5408\u3002rerooting<false> \u306F\
+    \u6839\u3054\u3068\u306E\u7B54\u3048\u3060\u3051\u3092\u8FD4\u3059\u3002\n// \u901A\
+    \u5E38\u306F (\u7B54\u3048, \u5B50\u5074\u306E\u90E8\u5206\u6728, \u89AA\u5074\
+    \u306E\u90E8\u5206\u6728)\u3002\u90E8\u5206\u6728\u306E\u72B6\u614B\u306F\u8FBA\
+    \u3092\u6E21\u308B\u76F4\u524D\u306E\u5024\u3002\ntemplate <bool ReturnSubtrees\
+    \ = true, class W, class T, class Merge, class Vertex, class Edge>\nauto rerooting(const\
+    \ vector<vector<pair<int, W>>>& g, T e, Merge merge, Vertex add_vertex,\n    \
+    \           Edge add_edge) {\n    int n = g.size();\n    vector<int> parent(n,\
+    \ -1), order;\n    vector<T> ans(n, e), down(ReturnSubtrees ? n : 0, e), up(ReturnSubtrees\
+    \ ? n : 0, e);\n    if (n) order.push_back(0);\n    for (int i = 0; i < n; i++)\
+    \ {\n        int v = order[i];\n        for (auto& [u, w] : g[v])\n          \
+    \  if (u != parent[v]) {\n                parent[u] = v;\n                order.push_back(u);\n\
+    \            }\n    }\n    for (int i = n - 1; i > 0; --i) {\n        int v =\
+    \ order[i];\n        T x = e;\n        const W* weight = nullptr;\n        for\
+    \ (auto& [u, w] : g[v]) {\n            if (u == parent[v])\n                weight\
+    \ = &w;\n            else\n                x = merge(x, ans[u]);\n        }\n\
+    \        x = add_vertex(x, v);\n        if constexpr (ReturnSubtrees) down[v]\
+    \ = x;\n        ans[v] = add_edge(x, *weight);\n    }\n    vector<T> right;\n\
+    \    for (int v : order) {\n        int m = g[v].size();\n        right.assign(m\
+    \ + 1, e);\n        for (int i = m - 1; i >= 0; --i) {\n            int u = g[v][i].first;\n\
+    \            right[i] = merge(u == parent[v] ? ans[v] : ans[u], right[i + 1]);\n\
+    \        }\n        T left = e;\n        for (int i = 0; i < m; ++i) {\n     \
+    \       auto& [u, w] = g[v][i];\n            T incoming = u == parent[v] ? ans[v]\
+    \ : ans[u];\n            if (u != parent[v]) {\n                T x = add_vertex(merge(left,\
+    \ right[i + 1]), v);\n                if constexpr (ReturnSubtrees) up[u] = x;\n\
+    \                ans[u] = add_edge(x, w);\n            }\n            left = merge(left,\
+    \ incoming);\n        }\n        ans[v] = add_vertex(left, v);\n    }\n    if\
+    \ constexpr (ReturnSubtrees)\n        return make_tuple(move(ans), move(down),\
+    \ move(up));\n    else\n        return ans;\n}\n"
+  code: "#include <bits/stdc++.h>\nusing namespace std;\n\n// \u9802\u70B9\u3054\u3068\
+    \u306B\u96A3\u63A5\u30EA\u30B9\u30C8\u306E\u9806\u3067\u4F75\u5408\u3002rerooting<false>\
+    \ \u306F\u6839\u3054\u3068\u306E\u7B54\u3048\u3060\u3051\u3092\u8FD4\u3059\u3002\
+    \n// \u901A\u5E38\u306F (\u7B54\u3048, \u5B50\u5074\u306E\u90E8\u5206\u6728, \u89AA\
+    \u5074\u306E\u90E8\u5206\u6728)\u3002\u90E8\u5206\u6728\u306E\u72B6\u614B\u306F\
+    \u8FBA\u3092\u6E21\u308B\u76F4\u524D\u306E\u5024\u3002\ntemplate <bool ReturnSubtrees\
+    \ = true, class W, class T, class Merge, class Vertex, class Edge>\nauto rerooting(const\
+    \ vector<vector<pair<int, W>>>& g, T e, Merge merge, Vertex add_vertex,\n    \
+    \           Edge add_edge) {\n    int n = g.size();\n    vector<int> parent(n,\
+    \ -1), order;\n    vector<T> ans(n, e), down(ReturnSubtrees ? n : 0, e), up(ReturnSubtrees\
+    \ ? n : 0, e);\n    if (n) order.push_back(0);\n    for (int i = 0; i < n; i++)\
+    \ {\n        int v = order[i];\n        for (auto& [u, w] : g[v])\n          \
+    \  if (u != parent[v]) {\n                parent[u] = v;\n                order.push_back(u);\n\
+    \            }\n    }\n    for (int i = n - 1; i > 0; --i) {\n        int v =\
+    \ order[i];\n        T x = e;\n        const W* weight = nullptr;\n        for\
+    \ (auto& [u, w] : g[v]) {\n            if (u == parent[v])\n                weight\
+    \ = &w;\n            else\n                x = merge(x, ans[u]);\n        }\n\
+    \        x = add_vertex(x, v);\n        if constexpr (ReturnSubtrees) down[v]\
+    \ = x;\n        ans[v] = add_edge(x, *weight);\n    }\n    vector<T> right;\n\
+    \    for (int v : order) {\n        int m = g[v].size();\n        right.assign(m\
+    \ + 1, e);\n        for (int i = m - 1; i >= 0; --i) {\n            int u = g[v][i].first;\n\
+    \            right[i] = merge(u == parent[v] ? ans[v] : ans[u], right[i + 1]);\n\
+    \        }\n        T left = e;\n        for (int i = 0; i < m; ++i) {\n     \
+    \       auto& [u, w] = g[v][i];\n            T incoming = u == parent[v] ? ans[v]\
+    \ : ans[u];\n            if (u != parent[v]) {\n                T x = add_vertex(merge(left,\
+    \ right[i + 1]), v);\n                if constexpr (ReturnSubtrees) up[u] = x;\n\
+    \                ans[u] = add_edge(x, w);\n            }\n            left = merge(left,\
+    \ incoming);\n        }\n        ans[v] = add_vertex(left, v);\n    }\n    if\
+    \ constexpr (ReturnSubtrees)\n        return make_tuple(move(ans), move(down),\
+    \ move(up));\n    else\n        return ans;\n}\n"
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/graph/Rerooting.cpp
-  requiredBy: []
-  timestamp: '2026-06-17 23:24:12+09:00'
+  requiredBy:
+  - library-checker-submitcode/cpp-from-py/graph/tree_path_composite_sum.cpp
+  timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/cpp-from-py/graph/Rerooting.cpp

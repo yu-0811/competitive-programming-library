@@ -21,15 +21,18 @@ data:
     \ k\n        d[c] = mp(f, d[c])\n        d[c + 1] = mp(f, d[c + 1])\n        if\
     \ c < s.z:\n            lz[c] = comp(f, lz[c])\n            lz[c + 1] = comp(f,\
     \ lz[c + 1])\n        lz[k] = s.ide\n\n    def __init__(self, v, op, e, mp, comp,\
-    \ ide):\n        self.n = len(v)\n        self.log = bit_length(self.n - 1)\n\
-    \        z = self.z = 1 << self.log\n        d = self.d = [e] * (2 * z)\n    \
-    \    self.lz = [ide] * z\n        self.e = e\n        self.op = op\n        self.mp\
-    \ = mp\n        self.comp = comp\n        self.ide = ide\n        d[z : z + self.n]\
-    \ = v\n        for i in range(z - 1, 0, -1):\n            d[i] = op(d[2 * i],\
-    \ d[2 * i + 1])\n\n    # \u533A\u9593 [l,r) \u306E\u6F14\u7B97\u7D50\u679C\u3092\
-    \u8FD4\u3059\n    def prod(s, l, r):\n        assert 0 <= l <= r <= s.n\n    \
-    \    d, op, push = s.d, s.op, s._push\n        l += s.z\n        r += s.z\n  \
-    \      # \u5883\u754C\u304C\u63C3\u308F\u305A\u3001\u4F1D\u64AD\u30FB\u518D\u8A08\
+    \ ide):\n        self.n = len(v)\n        self.log = bit_length(max(1, self.n)\
+    \ - 1)\n        z = self.z = 1 << self.log\n        d = self.d = List(Array(2\
+    \ * z), 2 * z)\n        lz = self.lz = List(Array(z), z)\n        for i in range(z):\n\
+    \            lz[i] = ide\n        self.e = e\n        self.op = op\n        self.mp\
+    \ = mp\n        self.comp = comp\n        self.ide = ide\n        d[0] = e\n \
+    \       for i in range(self.n):\n            d[z + i] = v[i]\n        for i in\
+    \ range(self.n, z):\n            d[z + i] = e\n        for i in range(z - 1, 0,\
+    \ -1):\n            d[i] = op(d[2 * i], d[2 * i + 1])\n\n    # \u533A\u9593 [l,r)\
+    \ \u306E\u6F14\u7B97\u7D50\u679C\u3092\u8FD4\u3059\n    def prod(s, l, r):\n \
+    \       assert 0 <= l <= r <= s.n\n        if l == r:\n            return s.e\n\
+    \        d, op, push = s.d, s.op, s._push\n        l += s.z\n        r += s.z\n\
+    \        # \u5883\u754C\u304C\u63C3\u308F\u305A\u3001\u4F1D\u64AD\u30FB\u518D\u8A08\
     \u7B97\u304C\u5FC5\u8981\u306B\u306A\u308B\u6700\u521D\u306E\u6BB5\n        left\
     \ = (l.__cttz__() + 1)\n        right = (r.__cttz__() + 1)\n        for i in range(s.log,\
     \ 0, -1):\n            if i >= left:\n                push(l >> i)\n         \
@@ -112,7 +115,7 @@ data:
   isVerificationFile: false
   path: algorithm_library/codon/data_structure/LazySegtree.py
   requiredBy: []
-  timestamp: '2026-12-11 19:58:29+09:00'
+  timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/codon/data_structure/LazySegtree.py

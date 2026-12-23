@@ -1,7 +1,16 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: algorithm_library/cpp-from-py/math/Polygon.cpp
+    title: algorithm_library/cpp-from-py/math/Polygon.cpp
+  - icon: ':warning:'
+    path: algorithm_library/cpp-from-py/math/circle.cpp
+    title: algorithm_library/cpp-from-py/math/circle.cpp
+  - icon: ':warning:'
+    path: algorithm_library/cpp-from-py/math/line.cpp
+    title: algorithm_library/cpp-from-py/math/line.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: cpp
@@ -170,7 +179,10 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: algorithm_library/cpp/line.cpp
-  requiredBy: []
+  requiredBy:
+  - algorithm_library/cpp-from-py/math/circle.cpp
+  - algorithm_library/cpp-from-py/math/Polygon.cpp
+  - algorithm_library/cpp-from-py/math/line.cpp
   timestamp: '2026-07-02 13:45:57+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
