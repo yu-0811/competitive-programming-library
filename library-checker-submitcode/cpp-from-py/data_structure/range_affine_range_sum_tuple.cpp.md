@@ -190,13 +190,19 @@ data:
     \        return {(std::get<I>(a) + std::get<I>(b))...};\n    }\n    void add(int\
     \ p, const T& x) {\n        this->set(p, sum(this->get(p), x, make_index_sequence<tuple_size_v<T>>{}));\n\
     \    }\n};\n#endif\n#line 3 \"algorithm_library/cpp-from-py/data_structure/TupleLazySegtree.cpp\"\
-    \n\ntemplate <class T, class Op, class Map, class Compose, class F>\nstruct TupleLazySegtree\
-    \ : lazy_segtree<T, Op, Map, Compose, F> {\n    template <size_t K = tuple_size_v<T>,\
-    \ size_t L = tuple_size_v<F>>\n    TupleLazySegtree(const vector<T>& v, Op op,\
-    \ T e, Map mp, Compose comp, F ide,\n                     integral_constant<size_t,\
+    \n\n// \u5024 T \u3068\u4F5C\u7528 F \u306F\u305D\u308C\u305E\u308C\u6574\u6570\
+    \u3067\u3082\u30BF\u30D7\u30EB\u3067\u3082\u3088\u3044\u3002Columns \u306F\u4E21\
+    \u65B9\u3068\u3082\u7701\u7565\u3067\u304D\u308B\u3002\n// \u6210\u5206\u6570\u3092\
+    \u660E\u793A\u3059\u308B\u5834\u5408\u3001\u5024\u3060\u3051\u306A\u3089\u672B\
+    \u5C3E\u306B Columns2{}\u3001\u4F5C\u7528\u3060\u3051\u306A\u3089 {}, Columns2{}\
+    \ \u3092\u6E21\u3059\u3002\ntemplate <class T, class Op, class Map, class Compose,\
+    \ class F>\nstruct TupleLazySegtree : lazy_segtree<T, Op, Map, Compose, F> {\n\
+    \    template <size_t K = 0, size_t L = 0>\n    TupleLazySegtree(const vector<T>&\
+    \ v, Op op, T e, Map mp, Compose comp, F ide,\n                     integral_constant<size_t,\
     \ K> = {}, integral_constant<size_t, L> = {})\n        : lazy_segtree<T, Op, Map,\
-    \ Compose, F>(v, op, e, mp, comp, ide) {\n        static_assert(K == tuple_size_v<T>\
-    \ && L == tuple_size_v<F>);\n    }\n};\n#line 3 \"library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum_tuple.cpp\"\
+    \ Compose, F>(v, op, e, mp, comp, ide) {\n        if constexpr (K != 0) static_assert(K\
+    \ == tuple_size_v<T>);\n        if constexpr (L != 0) static_assert(L == tuple_size_v<F>);\n\
+    \    }\n};\n#line 3 \"library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum_tuple.cpp\"\
     \n\nconstexpr long long MOD = 998244353;\n\nint main() {\n    ios::sync_with_stdio(false);\n\
     \    cin.tie(nullptr);\n\n    int N, Q;\n    cin >> N >> Q;\n    using S = tuple<long\
     \ long, int>;\n    using F = tuple<long long, long long>;\n    vector<S> values(N);\n\
@@ -241,7 +247,7 @@ data:
   isVerificationFile: false
   path: library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum_tuple.cpp
   requiredBy: []
-  timestamp: '2026-12-23 15:38:29+09:00'
+  timestamp: '2026-12-23 20:55:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum_tuple.cpp

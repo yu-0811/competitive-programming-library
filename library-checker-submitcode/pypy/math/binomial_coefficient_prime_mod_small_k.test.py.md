@@ -36,30 +36,30 @@ data:
     \          return 0\n        mod = self.mod\n        return self.fact[n] * self.inv[k]\
     \ % mod * self.inv[n - k] % mod\n\n    # \u91CD\u8907\u7D44\u5408\u305B nHr %\
     \ mod\u3092\u8FD4\u3059\n    def H(self, n, r):\n        return self.C(n + r -\
-    \ 1, r) if n else int(r == 0)\n# END LIBRARY\n\nCombTable = Comb\n\n# BEGIN LIBRARY:\
-    \ algorithm_library/python/math/modComb.py\nclass Comb:\n    def __init__(self,\
-    \ k, mod):\n        self.mod = mod\n        f = self.inv = [1] * (k + 1)\n   \
-    \     for i in range(2, k + 1):\n            f[i] = f[i - 1] * i % mod\n     \
-    \   f[k] = pow(f[k], -1, mod)\n        for i in range(k, 0, -1):\n           \
-    \ f[i - 1] = f[i] * i % mod\n\n    def nCk(self, n, k):  # min(k, n-k) <= \u524D\
-    \u8A08\u7B97\u306E\u4E0A\u9650\n        if not 0 <= k <= n:\n            return\
-    \ 0\n        k = min(k, n - k)\n        mod = self.mod\n        ans = self.inv[k]\n\
-    \        n %= mod\n        if n < k:\n            return 0\n        for i in range(k):\n\
-    \            ans = ans * (n - i) % mod\n        return ans\n# END LIBRARY\n\n\n\
-    def main():\n    T, mod = map(int, readline().split())\n    queries = [tuple(map(int,\
-    \ readline().split())) for _ in range(T)]\n    N = max(n for n, _ in queries)\n\
-    \    limit = min(N, 64)\n    small = Comb(limit, mod)\n    table = CombTable(N,\
-    \ mod)\n    answers = []\n    for n, k in queries:\n        # \u5C0F\u3055\u3044\
-    \ k \u306E\u7248\u306F O(k)\u3002\u5927\u304D\u3044 k \u306E\u516C\u5F0F\u30B1\
-    \u30FC\u30B9\u306B\u306F\u968E\u4E57\u8868\u3092\u4F7F\u3046\u3002\n        if\
-    \ not 0 <= k <= n or min(k, n - k) <= limit:\n            answer = small.nCk(n,\
-    \ k)\n        else:\n            answer = table.H(n - k + 1, k)\n        answers.append(str(answer))\n\
-    \    print(\"\\n\".join(answers))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    \ 1, r) if n else int(r == 0)\n# END LIBRARY\n# BEGIN LIBRARY: algorithm_library/python/math/modComb.py\n\
+    class SmallComb:\n    def __init__(self, k, mod):\n        self.mod = mod\n  \
+    \      f = self.inv = [1] * (k + 1)\n        for i in range(2, k + 1):\n     \
+    \       f[i] = f[i - 1] * i % mod\n        f[k] = pow(f[k], -1, mod)\n       \
+    \ for i in range(k, 0, -1):\n            f[i - 1] = f[i] * i % mod\n\n    def\
+    \ nCk(self, n, k):  # min(k, n-k) <= \u524D\u8A08\u7B97\u306E\u4E0A\u9650\n  \
+    \      if not 0 <= k <= n:\n            return 0\n        k = min(k, n - k)\n\
+    \        mod = self.mod\n        ans = self.inv[k]\n        n %= mod\n       \
+    \ if n < k:\n            return 0\n        for i in range(k):\n            ans\
+    \ = ans * (n - i) % mod\n        return ans\n# END LIBRARY\n\n\ndef main():\n\
+    \    T, mod = map(int, readline().split())\n    queries = [tuple(map(int, readline().split()))\
+    \ for _ in range(T)]\n    N = max(n for n, _ in queries)\n    limit = min(N, 64)\n\
+    \    small = SmallComb(limit, mod)\n    table = Comb(N, mod)\n    answers = []\n\
+    \    for n, k in queries:\n        # \u5C0F\u3055\u3044 k \u306E\u7248\u306F O(k)\u3002\
+    \u5927\u304D\u3044 k \u306E\u516C\u5F0F\u30B1\u30FC\u30B9\u306B\u306F\u968E\u4E57\
+    \u8868\u3092\u4F7F\u3046\u3002\n        if not 0 <= k <= n or min(k, n - k) <=\
+    \ limit:\n            answer = small.nCk(n, k)\n        else:\n            answer\
+    \ = table.H(n - k + 1, k)\n        answers.append(str(answer))\n    print(\"\\\
+    n\".join(answers))\n\n\nif __name__ == \"__main__\":\n    main()\n"
   dependsOn: []
   isVerificationFile: true
   path: library-checker-submitcode/pypy/math/binomial_coefficient_prime_mod_small_k.test.py
   requiredBy: []
-  timestamp: '2026-12-23 12:45:38+09:00'
+  timestamp: '2026-12-23 20:55:42+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: library-checker-submitcode/pypy/math/binomial_coefficient_prime_mod_small_k.test.py
