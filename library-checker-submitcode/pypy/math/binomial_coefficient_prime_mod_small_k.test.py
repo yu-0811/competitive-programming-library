@@ -40,11 +40,8 @@ class Comb:
     def H(self, n, r):
         return self.C(n + r - 1, r) if n else int(r == 0)
 # END LIBRARY
-
-CombTable = Comb
-
 # BEGIN LIBRARY: algorithm_library/python/math/modComb.py
-class Comb:
+class SmallComb:
     def __init__(self, k, mod):
         self.mod = mod
         f = self.inv = [1] * (k + 1)
@@ -74,8 +71,8 @@ def main():
     queries = [tuple(map(int, readline().split())) for _ in range(T)]
     N = max(n for n, _ in queries)
     limit = min(N, 64)
-    small = Comb(limit, mod)
-    table = CombTable(N, mod)
+    small = SmallComb(limit, mod)
+    table = Comb(N, mod)
     answers = []
     for n, k in queries:
         # 小さい k の版は O(k)。大きい k の公式ケースには階乗表を使う。

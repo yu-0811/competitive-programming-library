@@ -1,9 +1,6 @@
 # problem: https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod
-# include: algorithm_library/python/math/modComb.py:Comb:1
-
-CombTable = Comb
-
-# include: algorithm_library/python/math/modComb.py:Comb:2
+# include: algorithm_library/python/math/modComb.py:Comb
+# include: algorithm_library/python/math/modComb.py:SmallComb
 
 
 def main():
@@ -11,8 +8,8 @@ def main():
     queries = [tuple(map(int, readline().split())) for _ in range(T)]
     N = max(n for n, _ in queries)
     limit = min(N, 64)
-    small = Comb(limit, mod)
-    table = CombTable(N, mod)
+    small = SmallComb(limit, mod)
+    table = Comb(N, mod)
     answers = []
     for n, k in queries:
         # 小さい k の版は O(k)。大きい k の公式ケースには階乗表を使う。

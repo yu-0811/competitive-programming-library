@@ -26,7 +26,7 @@ class Comb:
 
 # O(k + log mod) 前計算
 # O(min(k, n-k)) で nCk を計算（n が大きいときでも使える）
-class Comb:
+class SmallComb:
     def __init__(self, k, mod):
         self.mod = mod
         f = self.inv = [1] * (k + 1)

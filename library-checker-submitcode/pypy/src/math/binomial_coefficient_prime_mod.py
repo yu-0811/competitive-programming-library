@@ -1,5 +1,5 @@
 # problem: https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod
-# include: algorithm_library/python/math/modComb.py:Comb:1
+# include: algorithm_library/python/math/modComb.py:Comb
 
 
 def main():

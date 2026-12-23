@@ -1,6 +1,8 @@
 # template.py の bit_length を使う。
-# Codon ではタプルが値型として連続配置されるため、data・lazy ともにタプルを直接 list に保持する。
-# Columns2 / Columns3 / Columns4 引数は呼び出し互換のために受け取る。
+# 値と作用はそれぞれ整数でもタプルでもよい。Codon ではどちらも直接 list に保持する。
+# TupleLazySegtree(v, op, (0, 0), mp, comp, 0)       # 値だけタプル
+# TupleLazySegtree(v, op, 0, mp, comp, (1, 0))       # 作用だけタプル
+# Python 版と同じ columns / lazy_columns も指定できる。Columns2 などは TupleSegtree.py で定義。
 
 
 class TupleLazySegtree:
@@ -40,7 +42,7 @@ class TupleLazySegtree:
         lz[k] = s.ide
 
     def set(s, p, x):
-        """p 番目の値をタプル x に更新する。"""
+        """p 番目の値を x に更新する。"""
         assert 0 <= p < s.n
         d, op, push = s.d, s.op, s._push
         p += s.z
