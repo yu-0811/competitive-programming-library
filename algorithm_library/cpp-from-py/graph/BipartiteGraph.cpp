@@ -3,11 +3,11 @@ using namespace std;
 
 pair<bool, vector<int>> is_bipartite_graph(const vector<vector<int>>& G, int N) {
     vector<int> col(N + 1, -1);
-    auto bfs = [&](int s) {
-        queue<int> que;
+    auto dfs = [&](int s) {
+        stack<int> que;
         que.push(s);
         while (!que.empty()) {
-            int v = que.front();
+            int v = que.top();
             que.pop();
             for (int v2 : G[v]) {
                 if (col[v2] != -1) {
@@ -23,7 +23,7 @@ pair<bool, vector<int>> is_bipartite_graph(const vector<vector<int>>& G, int N) 
     for (int v = 1; v <= N; v++) {
         if (col[v] != -1) continue;
         col[v] = 1;
-        if (!bfs(v)) return {false, {}};
+        if (!dfs(v)) return {false, {}};
     }
     return {true, col};
 }

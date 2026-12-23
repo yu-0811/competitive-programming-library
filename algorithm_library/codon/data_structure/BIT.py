@@ -1,45 +1,58 @@
 # template.py の bit_length を使う。
+from C import memset(Ptr[byte], int, int) -> Ptr[byte] as _bit_memset
+
+
 class RangeAddBIT:  # 区間加算区間和
     def __init__(self, n: int):
         self.n = n
-        self.bit = [[0] * n for _ in range(2)]
+        # b0[i], b1[i] を交互に配置し、同じ添字の参照を 1 キャッシュラインにまとめる。
+        b = self.b = List(Array[int](2 * n), 2 * n)
+        if n > 0:
+            _bit_memset(b.arr.ptr.as_byte(), 0, 2 * n * 8)
 
     # 初期配列 a から O(n) で構築する場合は __init__ をこちらに差し替える。
     # def __init__(self, a):
     #     n = self.n = len(a)
-    #     b0, b1 = self.bit = [[0] * n, [0] * n]
+    #     b = self.b = List(Array[int](2 * n), 2 * n)
+    #     if n > 0:
+    #         _bit_memset(b.arr.ptr.as_byte(), 0, 2 * n * 8)
     #     p = 0
     #     for i, x in enumerate(a):
     #         d = x - p
     #         p = x
-    #         b0[i] -= i * d
-    #         b1[i] += d
+    #         k = i << 1
+    #         b[k] -= i * d
+    #         b[k | 1] += d
     #         j = i | (i + 1)
     #         if j < n:
-    #             b0[j] += b0[i]
-    #             b1[j] += b1[i]
+    #             jk = j << 1
+    #             b[jk] += b[k]
+    #             b[jk | 1] += b[k | 1]
 
     def rangeadd(s, l, r, x):  # [l,r)にxを加算
-        b0, b1 = s.bit
+        b = s.b
         n = s.n
         c = -x * l
         while l < n:
-            b0[l] += c
-            b1[l] += x
+            k = l << 1
+            b[k] += c
+            b[k | 1] += x
             l |= l + 1
         c = x * r
         while r < n:
-            b0[r] += c
-            b1[r] -= x
+            k = r << 1
+            b[k] += c
+            b[k | 1] -= x
             r |= r + 1
 
     def _sum(s, i): # 区間 [0, i) の和
-        b0, b1 = s.bit
+        b = s.b
         s0 = s1 = 0
         idx = i - 1
         while idx >= 0:
-            s0 += b0[idx]
-            s1 += b1[idx]
+            k = idx << 1
+            s0 += b[k]
+            s1 += b[k | 1]
             idx = (idx & (idx + 1)) - 1
         return s0 + s1 * i
 
@@ -52,7 +65,7 @@ class RangeAddBIT:  # 区間加算区間和
         if w <= 0:
             return 0
 
-        b0, b1 = s.bit
+        b = s.b
         n = s.n
         x = -1
         s0 = s1 = 0
@@ -60,8 +73,9 @@ class RangeAddBIT:  # 区間加算区間和
         while step:
             nxt = x + step
             if nxt < n:
-                t0 = s0 + b0[nxt]
-                t1 = s1 + b1[nxt]
+                k = nxt << 1
+                t0 = s0 + b[k]
+                t1 = s1 + b[k | 1]
                 if t0 + t1 * (nxt + 1) < w:
                     x, s0, s1 = nxt, t0, t1
             step >>= 1

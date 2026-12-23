@@ -5,43 +5,67 @@ struct maxflow_edge {
     int to, rev_idx;
     long long cap;
 };
-
+// Dinic 法。深いパスでも再帰を使わない。
 struct maximum_flow {
     int N;
     vector<vector<maxflow_edge>> G;
-    vector<bool> vis;
-
-    maximum_flow(int N_) : N(N_), G(N + 1) {}
-
+    vector<int> level, it;
+    explicit maximum_flow(int n) : N(n), G(n + 1), level(n + 1), it(n + 1) {}
     void add_edge(int a, int b, long long c) {
-        G[a].push_back({b, (int)G[b].size(), c});
-        G[b].push_back({a, (int)G[a].size() - 1, 0});
+        int i = G[a].size(), j = G[b].size();
+        G[a].push_back({b, j + (a == b), c});
+        G[b].push_back({a, i, 0});
     }
-
     long long dfs(int v, int goal, long long f) {
-        if (v == goal) return f;
-        vis[v] = true;
-        for (auto& edge : G[v]) {
-            if (edge.cap > 0 && !vis[edge.to]) {
-                long long flow = dfs(edge.to, goal, min(f, edge.cap));
-                if (flow >= 1) {
-                    edge.cap -= flow;
-                    G[edge.to][edge.rev_idx].cap += flow;
-                    return flow;
+        vector<int> path{v};
+        vector<long long> limit{f};
+        while (!path.empty()) {
+            v = path.back();
+            if (v == goal) {
+                long long flow = limit.back();
+                path.pop_back();
+                for (int x : path) {
+                    auto& e = G[x][it[x]];
+                    e.cap -= flow;
+                    G[e.to][e.rev_idx].cap += flow;
                 }
+                return flow;
+            }
+            int& i = it[v];
+            while (i < (int)G[v].size() && (!G[v][i].cap || level[G[v][i].to] != level[v] + 1))
+                ++i;
+            if (i == (int)G[v].size()) {
+                level[v] = -1;
+                path.pop_back();
+                limit.pop_back();
+                if (!path.empty()) ++it[path.back()];
+            } else {
+                auto& e = G[v][i];
+                path.push_back(e.to);
+                limit.push_back(min(limit.back(), e.cap));
             }
         }
         return 0;
     }
-
     long long maxflow(int start, int goal) {
-        long long total_flow = 0;
+        assert(start != goal);
+        long long total = 0;
         while (true) {
-            vis.assign(N + 1, false);
-            long long res = dfs(start, goal, (long long)1e18);
-            if (res > 0) total_flow += res;
-            else break;
+            fill(level.begin(), level.end(), -1);
+            level[start] = 0;
+            vector<int> q{start};
+            for (int i = 0; i < (int)q.size() && level[goal] < 0; i++) {
+                int v = q[i];
+                for (auto& e : G[v])
+                    if (e.cap > 0 && level[e.to] < 0) {
+                        level[e.to] = level[v] + 1;
+                        q.push_back(e.to);
+                    }
+            }
+            if (level[goal] < 0) return total;
+            fill(it.begin(), it.end(), 0);
+            while (long long flow = dfs(start, goal, LLONG_MAX))
+                total += flow;
         }
-        return total_flow;
     }
 };

@@ -1,10 +1,7 @@
 # template.py の bit_length を使う。
-# Segtree.py を写経済みの場合の変更手順:
-# 1. 使う成分数の Columns クラスを1つ追加する（2成分なら Columns2）。
-# 2. segtree の __init__ 全体を、下の __init__ に差し替える。
-# 3. add も使う場合は、下の「変更」と付けた2行を反映する。
-# ほかのメソッドはそのまま使える。
-# 呼び出し: segtree(v, op, (0, 0), Columns2)  # op に合う単位元を渡す
+# Codon ではタプルが値型として連続配置されるため、TupleSegtree 本体では
+# タプルを直接 list に保持する。Columns2/3/4 は呼び出し互換のために残している。
+import internal.static as _tuple_segtree_static
 
 
 class Columns2:
@@ -38,17 +35,35 @@ class Columns3:
         s.a[i], s.b[i], s.c[i] = x
 
 
+class Columns4:
+    def add_items(s, a, b):
+        return a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]
+
+    def __init__(self, n, e):
+        self.a = [e[0]] * n
+        self.b = [e[1]] * n
+        self.c = [e[2]] * n
+        self.d = [e[3]] * n
+
+    def __getitem__(s, i):
+        return s.a[i], s.b[i], s.c[i], s.d[i]
+
+    def __setitem__(s, i, x):
+        s.a[i], s.b[i], s.c[i], s.d[i] = x
+
+
 class TupleSegtree:  # すべて 0-index
-    # 変更: __init__ 全体を差し替える。
-    # columns に使うクラスを直接指定する。
-    def __init__(self, v, op, e, columns):
+    def __init__(self, v, op, e, columns=Columns2):
         self.n = len(v)
         z = self.z = 1 << bit_length(max(1, self.n) - 1)
         self.e = e
         self.op = op
-        d = self.d = columns(2 * z, e)  # [e] のリストを Columns に置き換える
-        for i, value in enumerate(v, z):  # Columns はスライス代入できないので1点ずつ
-            d[i] = value
+        d = self.d = List(Array(2 * z), 2 * z)
+        d[0] = e
+        for i in range(self.n):
+            d[z + i] = v[i]
+        for i in range(self.n, z):
+            d[z + i] = e
         for i in range(z - 1, 0, -1):
             d[i] = op(d[2 * i], d[2 * i + 1])
 
@@ -68,9 +83,16 @@ class TupleSegtree:  # すべて 0-index
     # 1 点加算（タプルの成分ごとに加算）
     def add(s, p, x):
         assert 0 <= p < s.n
-        assert len(x) == len(s.e)  # 変更: この行を追加
         p += s.z
-        s.d[p] = s.d.add_items(s.d[p], x)
+        cur = s.d[p]
+        if _tuple_segtree_static.len(x) == 2:
+            s.d[p] = (cur[0] + x[0], cur[1] + x[1])
+        elif _tuple_segtree_static.len(x) == 3:
+            s.d[p] = (cur[0] + x[0], cur[1] + x[1], cur[2] + x[2])
+        elif _tuple_segtree_static.len(x) == 4:
+            s.d[p] = (cur[0] + x[0], cur[1] + x[1], cur[2] + x[2], cur[3] + x[3])
+        else:
+            raise ValueError("unsupported tuple length")
         s._rebuild(p)
 
     # 元の配列の p 番目の要素を取得

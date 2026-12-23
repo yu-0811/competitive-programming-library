@@ -10,8 +10,10 @@ struct CrossAccumulate {
         W = (int)grid[0].size();
         s.assign(H + 1, vector<long long>(W + 1, 0));
         for (int i = 0; i < H; i++) {
+            long long total = 0;
             for (int j = 0; j < W; j++) {
-                s[i + 1][j + 1] = s[i][j + 1] + s[i + 1][j] - s[i][j] + grid[i][j];
+                total += grid[i][j];
+                s[i + 1][j + 1] = s[i][j + 1] + total;
             }
         }
     }

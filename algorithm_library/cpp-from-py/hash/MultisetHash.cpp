@@ -1,27 +1,25 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-template <class T>
-struct MultisetHash {
-    static constexpr unsigned long long mod = (1ULL << 61) - 1;
-    unordered_map<T, unsigned long long> hash_value;
-    vector<unsigned long long> hashA, hashB;
-    mt19937_64 rng;
-
-    MultisetHash(const vector<T>& A, const vector<T>& B) : rng(chrono::steady_clock::now().time_since_epoch().count()) {
-        for (const auto& a : A) hash_value[a] = randint();
-        for (const auto& b : B) hash_value[b] = randint();
-        hashA = {0};
-        hashB = {0};
-        for (const auto& a : A) hashA.push_back((hashA.back() + hash_value[a]) % mod);
-        for (const auto& b : B) hashB.push_back((hashB.back() + hash_value[b]) % mod);
+// 半開区間どうしの多重集合を比較する。
+template <class T> struct MultisetHash {
+    static constexpr long long mod = (1LL << 61) - 1;
+    vector<long long> hashA{0}, hashB{0};
+    MultisetHash(const vector<T>& a, const vector<T>& b) {
+        mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
+        uniform_int_distribution<long long> dist(1, mod - 1);
+        unordered_map<T, long long> h;
+        auto build = [&](const vector<T>& values, vector<long long>& prefix) {
+            for (auto& x : values) {
+                auto& v = h[x];
+                if (!v) v = dist(rng);
+                prefix.push_back((prefix.back() + v) % mod);
+            }
+        };
+        build(a, hashA);
+        build(b, hashB);
     }
-
-    unsigned long long randint() {
-        return uniform_int_distribution<unsigned long long>(1, mod - 1)(rng);
-    }
-
     bool isEqual(int al, int ar, int bl, int br) const {
-        return (hashA[ar] + mod - hashA[al - 1]) % mod == (hashB[br] + mod - hashB[bl - 1]) % mod;
+        return (hashA[ar] - hashA[al] - hashB[br] + hashB[bl]) % mod == 0;
     }
 };

@@ -14,23 +14,41 @@ def cmp_sort(a, cmp):
                 a.reverse()
             return a
 
-    # 幅 w の整列済み区間を隣同士でマージする。
+    # 補助配列を 1 回だけ確保し、幅 w の整列済み区間を交互にマージする。
+    src = a
+    dst = a[:]
     w = 1
     while w < n:
-        for l in range(0, n - w, 2 * w):
-            m, r = l + w, min(l + 2 * w, n)
-            if cmp(a[m - 1], a[m]) <= 0:
+        for l in range(0, n, 2 * w):
+            m = l + w
+            if m >= n:
+                for k in range(l, n):
+                    dst[k] = src[k]
+                break
+            r = min(l + 2 * w, n)
+            if cmp(src[m - 1], src[m]) <= 0:
+                for k in range(l, r):
+                    dst[k] = src[k]
                 continue
-            b = a[l:m]  # 左側だけ退避する。長さは常に w。
-            i, j, k = 0, m, l
-            while i < w and j < r:
-                if cmp(b[i], a[j]) <= 0:
-                    a[k] = b[i]
+            i, j, k = l, m, l
+            while i < m and j < r:
+                if cmp(src[i], src[j]) <= 0:
+                    dst[k] = src[i]
                     i += 1
                 else:
-                    a[k] = a[j]
+                    dst[k] = src[j]
                     j += 1
                 k += 1
-            a[k:j] = b[i:]
+            while i < m:
+                dst[k] = src[i]
+                i += 1
+                k += 1
+            while j < r:
+                dst[k] = src[j]
+                j += 1
+                k += 1
+        src, dst = dst, src
         w *= 2
+    if src is not a:
+        a[:] = src
     return a

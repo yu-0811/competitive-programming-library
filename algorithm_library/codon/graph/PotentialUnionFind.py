@@ -10,16 +10,25 @@ class PotentialUnionFind:
         self.inconsistent = [False] * (
             N + 1
         )  # 連結成分に負閉路があるか（矛盾があるか）
+        self._path: list[int] = []
 
     # 頂点xの根を返す関数
     # O(α(N))
     def root(s, x):
-        p, d = s.p, s.w
-        path = []
+        p = s.p
+        r = p[x]
+        if r < 0:
+            return x
+        if p[r] < 0:
+            return r
+        d = s.w
+        path = s._path
+        path.clear()
         while p[x] >= 0:
             path.append(x)
             x = p[x]
-        for v in reversed(path):
+        for i in range(len(path) - 1, -1, -1):
+            v = path[i]
             d[v] += d[p[v]]
             p[v] = x
         return x

@@ -1,10 +1,10 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-const long long inf = (long long)1e18;
-
-pair<vector<long long>, bool> bellman_ford(const vector<tuple<int, int, long long>>& Edges, int N, int s) {
-    vector<long long> dist(N + 1, inf);
+pair<vector<long long>, bool> bellman_ford(const vector<tuple<int, int, long long>>& Edges, int N,
+                                           int s) {
+    constexpr long long inf = 1000000000000000000LL;
+    vector<long long> dist(N, inf);
     dist[s] = 0;
     int cnt = 0;
     while (cnt < N) {

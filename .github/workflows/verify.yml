@@ -46,7 +46,7 @@ jobs:
         path: |
           .verify-helper/cache
           ~/.cache/online-judge-tools/library-checker-problems
-        key: ${{ runner.os }}-library-checker-v1-${{ steps.library-checker-version.outputs.commit }}-${{ hashFiles('library-checker-submitcode/src/**/*.py', 'library-checker-submitcode/generate.py') }}
+        key: ${{ runner.os }}-library-checker-v1-${{ steps.library-checker-version.outputs.commit }}-${{ hashFiles('library-checker-submitcode/pypy/src/**/*.py', 'library-checker-submitcode/generate.py') }}
         restore-keys: |
           ${{ runner.os }}-library-checker-v1-${{ steps.library-checker-version.outputs.commit }}-
 
@@ -82,8 +82,60 @@ jobs:
           ~/.cache/online-judge-tools/library-checker-problems
         key: ${{ steps.library-checker-cache.outputs.cache-primary-key }}
 
+    - name: Stage benchmark dashboard
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: |
+        mkdir -p "$RUNNER_TEMP/benchmark"
+        if [ -f library-checker-submitcode/benchmark/results/index.html ]; then
+          cp library-checker-submitcode/benchmark/results/index.html "$RUNNER_TEMP/benchmark/index.html"
+        fi
+
     - name: Publish verification documents
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GH_PAT: ${{ secrets.GH_PAT }}
       run: oj-verify docs
+
+    - name: Publish benchmark dashboard to GitHub Pages
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GH_PAT: ${{ secrets.GH_PAT }}
+      run: |
+        if [ ! -f "$RUNNER_TEMP/benchmark/index.html" ]; then
+          echo "No benchmark dashboard found; skipping."
+          exit 0
+        fi
+        git fetch origin gh-pages
+        git checkout -B gh-pages origin/gh-pages
+        mkdir -p benchmark
+        cp "$RUNNER_TEMP/benchmark/index.html" benchmark/index.html
+        if [ -f _includes/toppage_body.html ] && ! grep -q "benchmark/" _includes/toppage_body.html; then
+          cat <<'EOF' > _includes/toppage_body.html.tmp
+        <h2>Benchmark</h2>
+
+        <ul>
+            <li><a href="{{ 'benchmark/' | absolute_url }}">Library Checker Benchmark (PyPy / Codon / C++)</a></li>
+        </ul>
+
+        EOF
+          cat _includes/toppage_body.html >> _includes/toppage_body.html.tmp
+          mv _includes/toppage_body.html.tmp _includes/toppage_body.html
+        fi
+        if [ -n "$(git status --porcelain benchmark/index.html _includes/toppage_body.html)" ]; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmark/index.html
+          if [ -f _includes/toppage_body.html ]; then
+            git add _includes/toppage_body.html
+          fi
+          git commit -m "Update benchmark dashboard"
+          if [ -n "$GH_PAT" ]; then
+            PUSH_URL="https://x-access-token:${GH_PAT}@github.com/${GITHUB_REPOSITORY}.git"
+          else
+            PUSH_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+          git push "$PUSH_URL" gh-pages
+        else
+          echo "Benchmark dashboard unchanged."
+        fi

@@ -4,10 +4,14 @@ class segtree:  # すべて 0-index
         self.n = len(v)
         self.op = op
         self.e = e
-        self.z = 1 << bit_length(self.n - 1)
-        d = self.d = [e] * (2 * self.z)
-        d[self.z : self.z + self.n] = v
-        for i in range(self.z - 1, 0, -1):
+        z = self.z = 1 << bit_length(max(1, self.n) - 1)
+        d = self.d = List(Array(2 * z), 2 * z)
+        d[0] = e
+        for i in range(self.n):
+            d[z + i] = v[i]
+        for i in range(self.n, z):
+            d[z + i] = e
+        for i in range(z - 1, 0, -1):
             d[i] = op(d[2 * i], d[2 * i + 1])
 
     def _rebuild(s, p):

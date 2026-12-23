@@ -10,7 +10,7 @@ class DisjointSparseTable:
         self.op = op
 
         self.max_k = bit_length(n)
-        self.table = [list(arr) for _ in range(self.max_k)]
+        self.table = [arr[:] for _ in range(self.max_k)]
 
         # レベル 0 は左右とも幅 1 なので、元の値をそのまま使う。
         for k, row in enumerate(self.table[1:], 1):

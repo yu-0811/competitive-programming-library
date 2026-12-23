@@ -1,4 +1,4 @@
-from math import sqrt
+from math import log, sqrt
 
 
 def isqrt(n: int) -> int:
@@ -107,21 +107,49 @@ def eratosthenes(N: int):
 def res_primeList(M: int) -> list[int]:
     if M < 2:
         return []
+    if M < 30:
+        return [p for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29) if p <= M]
     root = isqrt(M)
-    small = res_primeList(root)[1:]  # √M 以下の奇素数
-    width = max(1 << 18, root)
+    small = res_primeList(root)[4:]  # 11 以上 √M 以下の奇素数
     limit = (M + 1) // 2
-    res = [2]
+    width = 1 << 15  # L1 キャッシュに収まる区間幅
+    # 3, 5, 7 の倍数は周期 105 の初期パターンで一括消去する。
+    pat = [byte(1)] * 105
+    for p in (3, 5, 7):
+        for i in range(p // 2, 105, p):
+            pat[i] = byte(0)
+    pat_buf = [byte(0)] * (width + 105)
+    for i in range(width + 105):
+        pat_buf[i] = pat[i % 105]
+    flags = [byte(0)] * width
+    next_idx = [p * p // 2 for p in small]
+    est = int(float(M) / max(1.0, log(float(M)) - 1.15)) + 64
+    res = List[int](est)
+    res.append(2)
+    res.append(3)
+    res.append(5)
+    res.append(7)
+    flags_ptr = flags.arr.ptr
+    pat_ptr = pat_buf.arr.ptr
+    nsmall = len(small)
     for lo in range(1, limit, width):
         n = min(width, limit - lo)
-        flags = [True] * n  # flags[i] は 2*(lo+i)+1 に対応
-        for p in small:
-            j = p * p // 2 - lo
-            if j >= n:
-                break
-            if j < 0:
-                j = (j % p + p) % p
-            for i in range(j, n, p):
-                flags[i] = False
-        res.extend([2 * (lo + i) + 1 for i in range(n) if flags[i]])
+        str.memcpy(flags_ptr, pat_ptr + (lo % 105), n)
+        hi = lo + n
+        for idx in range(nsmall):
+            p = small[idx]
+            j = next_idx[idx]
+            if j >= hi:
+                if p * p // 2 >= hi:
+                    break
+                continue
+            j -= lo
+            while j < n:
+                flags_ptr[j] = byte(0)
+                j += p
+            next_idx[idx] = j + lo
+        base = 2 * lo + 1
+        for i in range(n):
+            if flags_ptr[i] != byte(0):
+                res.append(base + 2 * i)
     return res

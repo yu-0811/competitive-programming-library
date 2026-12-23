@@ -1,5 +1,33 @@
 # 任意の場所に挿入したり削除とかができる
 from math import ceil as _bucketlist_ceil, sqrt as _bucketlist_sqrt
+import internal.gc as _bucketlist_gc
+
+
+def _bucketlist_insert(a: list[T], idx: int, x: T, T: type):
+    n = a.len
+    if n == a.arr.len:
+        a._resize_if_full()
+    if idx < n:
+        str.memmove(
+            (a.arr.ptr + idx + 1).as_byte(),
+            (a.arr.ptr + idx).as_byte(),
+            (n - idx) * _bucketlist_gc.sizeof(T),
+        )
+    a.arr.ptr[idx] = x
+    a.len = n + 1
+
+
+def _bucketlist_pop(a: list[T], idx: int, T: type) -> T:
+    n = a.len
+    x = a.arr.ptr[idx]
+    if idx + 1 < n:
+        str.memmove(
+            (a.arr.ptr + idx).as_byte(),
+            (a.arr.ptr + idx + 1).as_byte(),
+            (n - idx - 1) * _bucketlist_gc.sizeof(T),
+        )
+    a.len = n - 1
+    return x
 
 
 class BucketList:
@@ -49,11 +77,13 @@ class BucketList:
             i = len(a)
         else:
             a, b, i = s._locate(i)
-        a.insert(i, x)
+        _bucketlist_insert(a, i, x)
         s.size += 1
         if len(a) > len(s.a) * 24:
             mid = len(a) >> 1
-            s.a[b:b + 1] = [a[:mid], a[mid:]]
+            right = a[mid:]
+            a.len = mid
+            _bucketlist_insert(s.a, b + 1, right)
 
     def append(s, x):
         "末尾に x を追加する。 / 償却 O(1)"
@@ -70,10 +100,10 @@ class BucketList:
     def pop(s, i=-1):
         "i 番目の要素を削除して返す。 / O(√N) / i < 0 なら O(-i)"
         a, b, i = s._locate(i)
-        ans = a.pop(i)
+        ans = _bucketlist_pop(a, i)
         s.size -= 1
         if not a:
-            del s.a[b]
+            _bucketlist_pop(s.a, b)
         return ans
 
     def count(s, x):

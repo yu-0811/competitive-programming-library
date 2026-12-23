@@ -8,14 +8,24 @@ struct PotentialUnionFind {
     vector<bool> inconsistent;
     const long long inf = (long long)1e18;
 
-    PotentialUnionFind(int N_) : N(N_), parents(N + 1, -1), potential(N + 1, 0), inconsistent(N + 1, false) {}
+    PotentialUnionFind(int N_)
+        : N(N_), parents(N + 1, -1), potential(N + 1, 0), inconsistent(N + 1, false) {}
 
     int root(int x) {
-        if (parents[x] < 0) return x;
-        int p = parents[x];
-        int r = root(p);
-        potential[x] += potential[p];
-        parents[x] = r;
+        int r = x;
+        long long total = 0;
+        while (parents[r] >= 0) {
+            total += potential[r];
+            r = parents[r];
+        }
+        while (x != r) {
+            int next = parents[x];
+            parents[x] = r;
+            auto old = potential[x];
+            potential[x] = total;
+            total -= old;
+            x = next;
+        }
         return r;
     }
 
@@ -31,6 +41,7 @@ struct PotentialUnionFind {
             if (potential[y] - potential[x] != w) inconsistent[rx] = true;
             return potential[y] - potential[x] == w;
         }
+        inconsistent[rx] = inconsistent[ry] = inconsistent[rx] || inconsistent[ry];
         if (parents[ry] > parents[rx]) {
             parents[rx] += parents[ry];
             potential[ry] = potential[x] + w - potential[y];
@@ -48,12 +59,14 @@ struct PotentialUnionFind {
     vector<int> members(int x) {
         int r = root(x);
         vector<int> res;
-        for (int i = 1; i <= N; i++) if (root(i) == r) res.push_back(i);
+        for (int i = 1; i <= N; i++)
+            if (root(i) == r) res.push_back(i);
         return res;
     }
     vector<int> roots() {
         vector<int> res;
-        for (int i = 1; i <= N; i++) if (parents[i] < 0) res.push_back(i);
+        for (int i = 0; i <= N; i++)
+            if (parents[i] < 0) res.push_back(i);
         return res;
     }
     int group_count() { return (int)roots().size(); }

@@ -1,41 +1,41 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-vector<int> cycle_detect(int start, const vector<vector<int>>& G) {
-    int N = (int)G.size() - 1;
-    vector<bool> vis(N + 1, false), fin(N + 1, false);
-    vector<int> history;
-    stack<pair<int, int>> sta;
-    sta.emplace(start, 0);
-    int cycle_start = -1;
-    while (!sta.empty() && cycle_start == -1) {
-        auto [v, prev] = sta.top();
-        sta.pop();
-        if (prev == -1) {
-            if (!history.empty()) history.pop_back();
-            fin[v] = true;
-            continue;
-        }
-        if (vis[v]) continue;
-        vis[v] = true;
-        history.push_back(v);
-        for (int v2 : G[v]) {
-            if (v2 == prev || fin[v2]) continue;
-            if (vis[v2]) {
-                cycle_start = v2;
-                break;
+// 無向グラフの閉路を頂点列・辺 ID 列で返す。自己ループ、多重辺に対応。
+pair<vector<int>, vector<int>> cycle_detect(int n, const vector<pair<int, int>>& edges) {
+    vector<vector<pair<int, int>>> g(n);
+    for (int i = 0; i < (int)edges.size(); i++) {
+        auto [u, v] = edges[i];
+        g[u].emplace_back(v, i);
+        g[v].emplace_back(u, i);
+    }
+    vector<int> pos(n, -1);
+    for (int r = 0; r < n; r++) {
+        if (pos[r] != -1) continue;
+        vector<int> vs{r}, es{-1};
+        pos[r] = 0;
+        while (!vs.empty()) {
+            int v = vs.back();
+            if (g[v].empty()) {
+                pos[v] = -2;
+                vs.pop_back();
+                es.pop_back();
+                continue;
             }
-            sta.emplace(v2, -1);
-            sta.emplace(v2, v);
+            auto [u, i] = g[v].back();
+            g[v].pop_back();
+            if (i == es.back()) continue;
+            if (pos[u] >= 0) {
+                es.push_back(i);
+                return {vector<int>(vs.begin() + pos[u], vs.end()),
+                        vector<int>(es.begin() + pos[u] + 1, es.end())};
+            }
+            if (pos[u] == -1) {
+                pos[u] = vs.size();
+                vs.push_back(u);
+                es.push_back(i);
+            }
         }
     }
-    vector<int> cycle;
-    if (cycle_start == -1) return cycle;
-    while (!history.empty()) {
-        int v = history.back();
-        history.pop_back();
-        cycle.push_back(v);
-        if (v == cycle_start) break;
-    }
-    return cycle;
+    return {};
 }

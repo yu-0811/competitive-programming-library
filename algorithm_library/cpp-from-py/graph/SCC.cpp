@@ -1,72 +1,43 @@
-#include <bits/stdc++.h>
-using namespace std;
-
-struct SCC {
-    int N;
-    vector<pair<int, int>> graphEdges;
-
-    SCC(int N_) : N(N_) {}
-
-    void addEdge(int frm, int to) {
-        assert(0 <= frm && frm <= N);
-        assert(0 <= to && to <= N);
-        graphEdges.emplace_back(frm, to);
-    }
-
-    pair<vector<int>, vector<int>> toCSR(int N, const vector<pair<int, int>>& edges) const {
-        vector<int> start(N + 1), endList(edges.size());
-        for (auto [u, v] : edges) start[u + 1]++;
-        for (int i = 1; i <= N; i++) start[i] += start[i - 1];
-        vector<int> pointer = start;
-        for (auto [u, v] : edges) endList[pointer[u]++] = v;
-        return {start, endList};
-    }
-
-    pair<int, vector<int>> decomposeToSCC() const {
-        auto [start, endList] = toCSR(N, graphEdges);
-        int nowOrder = 0, groupNum = 0;
-        vector<int> lowlink(N), order(N, -1), groupId(N), pendingStack;
-        function<void(int)> dfs = [&](int v) {
-            lowlink[v] = order[v] = nowOrder++;
-            pendingStack.push_back(v);
-            for (int i = start[v]; i < start[v + 1]; i++) {
-                int to = endList[i];
-                if (order[to] == -1) {
-                    dfs(to);
-                    lowlink[v] = min(lowlink[v], lowlink[to]);
-                } else {
-                    lowlink[v] = min(lowlink[v], order[to]);
-                }
+#include "CSR.cpp"
+#ifndef CPP_FROM_PY_SCC
+#define CPP_FROM_PY_SCC
+// 反復 DFS。pos は探索中なら active での位置、確定したら n 以上の成分番号。
+pair<vector<vector<int>>, vector<vector<int>>> scc_dag(int n, const vector<pair<int, int>>& edges) {
+    auto [start, to] = csr(n, edges);
+    vector<int> pos(n, -1), active, roots, st;
+    vector<vector<int>> groups;
+    for (int r = 0; r < n; r++) {
+        if (pos[r] != -1) continue;
+        st.push_back(r);
+        while (!st.empty()) {
+            int v = st.back();
+            st.pop_back();
+            if (v < 0) {
+                v = ~v;
+                if (roots.back() != pos[v]) continue;
+                int i = roots.back();
+                roots.pop_back();
+                groups.emplace_back(active.begin() + i, active.end());
+                active.resize(i);
+                for (int u : groups.back())
+                    pos[u] = n + groups.size() - 1;
+            } else if (pos[v] < 0) {
+                pos[v] = active.size();
+                active.push_back(v);
+                roots.push_back(pos[v]);
+                st.push_back(~v);
+                st.insert(st.end(), to.begin() + start[v], to.begin() + start[v + 1]);
+            } else {
+                while (roots.back() > pos[v])
+                    roots.pop_back();
             }
-            if (lowlink[v] == order[v]) {
-                while (true) {
-                    int u = pendingStack.back();
-                    pendingStack.pop_back();
-                    order[u] = N;
-                    groupId[u] = groupNum;
-                    if (u == v) break;
-                }
-                groupNum++;
-            }
-        };
-        for (int v = 0; v < N; v++) if (order[v] == -1) dfs(v);
-        for (int v = 0; v < N; v++) groupId[v] = groupNum - 1 - groupId[v];
-        return {groupNum, groupId};
-    }
-
-    vector<vector<int>> build_scc() const {
-        auto [groupNum, groupId] = decomposeToSCC();
-        vector<vector<int>> groups(groupNum);
-        for (int v = 0; v < N; v++) groups[groupId[v]].push_back(v);
-        return groups;
-    }
-
-    vector<vector<int>> build_dag() const {
-        auto [groupNum, groupId] = decomposeToSCC();
-        vector<vector<int>> dag(groupNum);
-        for (auto [u, v] : graphEdges) {
-            if (groupId[u] != groupId[v]) dag[groupId[u]].push_back(groupId[v]);
         }
-        return dag;
     }
-};
+    reverse(groups.begin(), groups.end());
+    vector<vector<int>> dag(groups.size());
+    int last = n + int(groups.size()) - 1;
+    for (auto [u, v] : edges)
+        if (pos[u] != pos[v]) dag[last - pos[u]].push_back(last - pos[v]);
+    return {move(groups), move(dag)};
+}
+#endif

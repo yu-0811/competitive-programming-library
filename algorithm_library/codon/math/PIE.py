@@ -48,8 +48,14 @@ class PIE:
         約数列挙: n の約数をすべてリストで返す
         O(d(n)) (d(n): n の約数の個数, d(n) < O(n^(1/3)))
         """
+        f = self.min_factor
         res = [1]
-        for p, e in self.prime_factors(n):
+        while n > 1:
+            p = f[n]
+            e = 0
+            while f[n] == p:
+                e += 1
+                n //= p
             for i in range(len(res) * e):
                 res.append(res[i] * p)
         return res

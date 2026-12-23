@@ -17,22 +17,30 @@ class lazy_segtree:  # すべて 0-index
 
     def __init__(self, v, op, e, mp, comp, ide):
         self.n = len(v)
-        self.log = bit_length(self.n - 1)
+        self.log = bit_length(max(1, self.n) - 1)
         z = self.z = 1 << self.log
-        d = self.d = [e] * (2 * z)
-        self.lz = [ide] * z
+        d = self.d = List(Array(2 * z), 2 * z)
+        lz = self.lz = List(Array(z), z)
+        for i in range(z):
+            lz[i] = ide
         self.e = e
         self.op = op
         self.mp = mp
         self.comp = comp
         self.ide = ide
-        d[z : z + self.n] = v
+        d[0] = e
+        for i in range(self.n):
+            d[z + i] = v[i]
+        for i in range(self.n, z):
+            d[z + i] = e
         for i in range(z - 1, 0, -1):
             d[i] = op(d[2 * i], d[2 * i + 1])
 
     # 区間 [l,r) の演算結果を返す
     def prod(s, l, r):
         assert 0 <= l <= r <= s.n
+        if l == r:
+            return s.e
         d, op, push = s.d, s.op, s._push
         l += s.z
         r += s.z

@@ -3,44 +3,59 @@ using namespace std;
 
 struct UnionFind {
     int n;
-    vector<int> parents;
+    vector<int> p;
 
-    UnionFind(int n_) : n(n_), parents(n, -1) {}
+    UnionFind(int n_) : n(n_), p(n, -1) {}
 
     int root(int x) {
-        if (parents[x] < 0) return x;
-        return parents[x] = root(parents[x]);
+        int r = x;
+        while (p[r] >= 0)
+            r = p[r];
+        while (x != r) {
+            int next = p[x];
+            p[x] = r;
+            x = next;
+        }
+        return r;
     }
 
     int union_(int x, int y) {
         x = root(x);
         y = root(y);
         if (x == y) return x;
-        if (parents[x] > parents[y]) swap(x, y);
-        parents[x] += parents[y];
-        parents[y] = x;
+        if (p[x] > p[y]) swap(x, y);
+        p[x] += p[y];
+        p[y] = x;
         return x;
     }
 
-    int size(int x) { return -parents[root(x)]; }
+    int size(int x) { return -p[root(x)]; }
     bool isSame(int x, int y) { return root(x) == root(y); }
     vector<int> members(int x) {
         int r = root(x);
         vector<int> res;
-        for (int i = 0; i < n; i++) if (root(i) == r) res.push_back(i);
+        for (int i = 0; i < n; i++)
+            if (root(i) == r) res.push_back(i);
         return res;
     }
     vector<int> roots() const {
         vector<int> res;
-        for (int i = 0; i < n; i++) if (parents[i] < 0) res.push_back(i);
+        for (int i = 0; i < n; i++)
+            if (p[i] < 0) res.push_back(i);
         return res;
     }
     int group_count() const { return (int)roots().size(); }
     vector<vector<int>> all_group_members() {
-        unordered_map<int, vector<int>> mp;
-        for (int i = 0; i < n; i++) mp[root(i)].push_back(i);
+        vector<int> index(n, -1);
         vector<vector<int>> res;
-        for (auto& [_, v] : mp) res.push_back(v);
+        for (int i = 0; i < n; i++) {
+            int r = root(i);
+            if (index[r] < 0) {
+                index[r] = res.size();
+                res.emplace_back();
+            }
+            res[index[r]].push_back(i);
+        }
         return res;
     }
 };

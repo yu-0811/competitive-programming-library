@@ -1,20 +1,10 @@
 # template.py の bit_length を使う。
-# LazySegtree.py を写経済みの場合の変更手順:
-# 1. data と lazy に使う成分数の Columns クラスを追加する（同じなら1つでよい）。
-# 2. __init__ と _push 全体を、下のものに差し替える。
-# 3. apply 内の「変更」と付けた行を反映する。
-# ほかのメソッドはそのまま使える。
-# 呼び出し: lazy_segtree(v, op, e, mp, comp, ide, Columns2, Columns2)
-# Columns は取得のたびにタプルを作るため、ide との is 比較は使わず pend で管理する。
-
-
-# Columns2 / Columns3 は TupleSegtree.py のものを使う。
+# Codon ではタプルが値型として連続配置されるため、data・lazy ともにタプルを直接 list に保持する。
+# Columns2 / Columns3 / Columns4 引数は呼び出し互換のために受け取る。
 
 
 class TupleLazySegtree:
-    # 変更: __init__ 全体を差し替える。
-    # columns は data 用、lazy_columns は lazy 用のクラスを直接指定する。
-    def __init__(self, v, op, e, mp, comp, ide, columns, lazy_columns):
+    def __init__(self, v, op, e, mp, comp, ide, columns=None, lazy_columns=None):
         self.n = len(v)
         self.log = bit_length(max(1, self.n) - 1)
         z = self.z = 1 << self.log
@@ -23,29 +13,31 @@ class TupleLazySegtree:
         self.op = op
         self.mp = mp
         self.comp = comp
-        d = self.d = columns(2 * z, e)  # data のリストを Columns に置き換える
-        self.lz = lazy_columns(z, ide)  # lazy のリストを Columns に置き換える
-        self.pend = [False] * z  # 各内部ノードに未伝播のタグがあるか
-        for i, value in enumerate(v, z):  # Columns はスライス代入できないので1点ずつ
-            d[i] = value
+        d = self.d = List(Array(2 * z), 2 * z)
+        lz = self.lz = List(Array(z), z)
+        for i in range(z):
+            lz[i] = ide
+        d[0] = e
+        for i in range(self.n):
+            d[z + i] = v[i]
+        for i in range(self.n, z):
+            d[z + i] = e
         for i in range(z - 1, 0, -1):
             d[i] = op(d[2 * i], d[2 * i + 1])
 
-    # 変更: _push 全体を差し替える。タグの有無は pend で判定する。
     def _push(s, k):
-        pend = s.pend
-        if not pend[k]:
-            return
-        d, lz, mp, comp = s.d, s.lz, s.mp, s.comp
+        lz = s.lz
         f = lz[k]
+        if f == s.ide:
+            return
+        d, mp, comp = s.d, s.mp, s.comp
         c = 2 * k
         d[c] = mp(f, d[c])
         d[c + 1] = mp(f, d[c + 1])
         if c < s.z:
-            lz[c] = comp(f, lz[c]) if pend[c] else f
-            lz[c + 1] = comp(f, lz[c + 1]) if pend[c + 1] else f
-            pend[c] = pend[c + 1] = True
-        pend[k] = False
+            lz[c] = comp(f, lz[c])
+            lz[c + 1] = comp(f, lz[c + 1])
+        lz[k] = s.ide
 
     def set(s, p, x):
         """p 番目の値をタプル x に更新する。"""
@@ -112,7 +104,7 @@ class TupleLazySegtree:
         assert 0 <= l <= r <= s.n
         if l == r:
             return
-        d, lz, pend = s.d, s.lz, s.pend  # 変更: pend を追加
+        d, lz = s.d, s.lz
         op, mp, comp = s.op, s.mp, s.comp
         push, z = s._push, s.z
         l += z
@@ -129,15 +121,13 @@ class TupleLazySegtree:
             if l & 1:
                 d[l] = mp(f, d[l])
                 if l < z:
-                    lz[l] = comp(f, lz[l]) if pend[l] else f  # 変更: タグがなければ f を代入
-                    pend[l] = True  # 変更: この行を追加
+                    lz[l] = comp(f, lz[l])
                 l += 1
             if r & 1:
                 r -= 1
                 d[r] = mp(f, d[r])
                 if r < z:
-                    lz[r] = comp(f, lz[r]) if pend[r] else f  # 変更: タグがなければ f を代入
-                    pend[r] = True  # 変更: この行を追加
+                    lz[r] = comp(f, lz[r])
             l >>= 1
             r >>= 1
         for i in range(1, s.log + 1):

@@ -60,7 +60,7 @@ vector<int> sa_is(const vector<int>& s, int upper) {
                     l++;
                     r++;
                 }
-                if (l == n || s[l] != s[r]) same = false;
+                if (l == n || r == n || s[l] != s[r]) same = false;
             }
             if (!same) rec_upper++;
             rec_s[lms_map[sorted_lms[i]]] = rec_upper;
@@ -99,7 +99,8 @@ vector<int> suffix_array(const vector<T>& s) {
     return sa_is(s2, now);
 }
 
-vector<int> lcp_array(const string& s, const vector<int>& sa) {
+template <class T>
+vector<int> lcp_array(const T& s, const vector<int>& sa) {
     int n = (int)s.size();
     assert(n >= 1);
     vector<int> rnk(n), lcp(n - 1);
@@ -113,4 +114,11 @@ vector<int> lcp_array(const string& s, const vector<int>& sa) {
         lcp[rnk[i] - 1] = h;
     }
     return lcp;
+}
+
+// 接尾辞の先頭が T 以上になる最小の添字を返す。
+int suffix_array_bisect(string_view s, const vector<int>& sa, string_view t) {
+    return lower_bound(sa.begin(), sa.end(), t, [&](int i, string_view key) {
+        return s.substr(i, key.size()) < key;
+    }) - sa.begin();
 }

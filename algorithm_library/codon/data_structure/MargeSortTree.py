@@ -1,17 +1,21 @@
 # template.py の bit_length を使う。
 from bisect import bisect_left, bisect_right
+from collections import defaultdict
 
 
 # 静的な配列 A の区間 [l, r) に、値 x が何回出現するかを答える関数 count を返す
 # count = range_frequency(data) で前処理（期待 O(n)）。
 # count(l, r, x) は半開区間 [l, r) 内の x の個数を返す。
 def range_frequency(data):
-    pos = {}
+    pos = defaultdict(list[int])
     for i, x in enumerate(data):
-        pos.setdefault(x, []).append(i)
+        pos[x].append(i)
+    empty: list[int] = []
 
     def count(l, r, x):
-        indices = pos.get(x, [])
+        indices = pos.get(x, empty)
+        if not indices:
+            return 0
         return bisect_left(indices, r) - bisect_left(indices, l)
 
     return count
@@ -22,23 +26,41 @@ class MergeSortTree:
     def __init__(self, data):
         self.n = len(data)
         self.size = size = 1 << bit_length(max(0, self.n - 1))
-        self.tree = tree = [[]] * (2 * size)
-        self.link = links = [[] for _ in range(size)]
+        self.tree = tree = [data[:0] for _ in range(2 * size)]
+        self.link = links = [list[int]() for _ in range(size)]
 
-        tree[size : size + self.n] = [[x] for x in data]
-        # 子ノードの要素をソートしてすべて持つように構築
+        for i, x in enumerate(data):
+            tree[size + i] = [x]
+        # 子ノードのソート済み列を線形マージしつつ、左の子への遷移表を同時に作る。
         for i in range(size - 1, 0, -1):
             left = tree[2 * i]
-            values = tree[i] = sorted(left + tree[2 * i + 1])
-            left_size = len(left)
-            # 親の先頭 k 要素に含まれる左の子の要素数を記録する。
-            # 同値の要素は、安定ソートと同じく左の子を先に数える。
-            prefix = [0]
-            rank = 0
-            for value in values:
-                if rank < left_size and not value < left[rank]:
-                    rank += 1
-                prefix.append(rank)
+            right = tree[2 * i + 1]
+            ln, rn = len(left), len(right)
+            tot = ln + rn
+            values = List(Array(tot), tot)
+            prefix = List(Array[int](tot + 1), tot + 1)
+            prefix[0] = 0
+            a = b = k = 0
+            while a < ln and b < rn:
+                if not right[b] < left[a]:
+                    values[k] = left[a]
+                    a += 1
+                else:
+                    values[k] = right[b]
+                    b += 1
+                k += 1
+                prefix[k] = a
+            while a < ln:
+                values[k] = left[a]
+                a += 1
+                k += 1
+                prefix[k] = a
+            while b < rn:
+                values[k] = right[b]
+                b += 1
+                k += 1
+                prefix[k] = a
+            tree[i] = values
             links[i] = prefix
 
     def _count(s, l, r, lo, hi, node, height):
