@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: library-checker-submitcode/cpp-from-py/graph/minimum_spanning_tree.cpp
+    title: library-checker-submitcode/cpp-from-py/graph/minimum_spanning_tree.cpp
+  - icon: ':warning:'
     path: library-checker-submitcode/cpp-from-py/graph/unionfind.cpp
     title: library-checker-submitcode/cpp-from-py/graph/unionfind.cpp
   _extendedVerifiedWith: []
@@ -56,6 +59,7 @@ data:
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/graph/UnionFind.cpp
   requiredBy:
+  - library-checker-submitcode/cpp-from-py/graph/minimum_spanning_tree.cpp
   - library-checker-submitcode/cpp-from-py/graph/unionfind.cpp
   timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS

@@ -42,9 +42,6 @@ data:
       path: algorithm_library/codon/data_structure/MargeSortTree.py
       title: algorithm_library/codon/data_structure/MargeSortTree.py
     - icon: ':warning:'
-      path: algorithm_library/codon/data_structure/PackedTupleHeap.py
-      title: algorithm_library/codon/data_structure/PackedTupleHeap.py
-    - icon: ':warning:'
       path: algorithm_library/codon/data_structure/Segtree.py
       title: algorithm_library/codon/data_structure/Segtree.py
     - icon: ':warning:'
@@ -352,9 +349,6 @@ data:
       path: algorithm_library/cpp-from-py/data_structure/MargeSortTree.cpp
       title: algorithm_library/cpp-from-py/data_structure/MargeSortTree.cpp
     - icon: ':warning:'
-      path: algorithm_library/cpp-from-py/data_structure/PackedTupleHeap.cpp
-      title: algorithm_library/cpp-from-py/data_structure/PackedTupleHeap.cpp
-    - icon: ':warning:'
       path: algorithm_library/cpp-from-py/data_structure/Segtree.cpp
       title: algorithm_library/cpp-from-py/data_structure/Segtree.cpp
     - icon: ':warning:'
@@ -459,6 +453,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/math/AngularSort.cpp
       title: algorithm_library/cpp-from-py/math/AngularSort.cpp
+    - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/math/Barrett.cpp
+      title: algorithm_library/cpp-from-py/math/Barrett.cpp
     - icon: ':warning:'
       path: algorithm_library/cpp-from-py/math/FFT.cpp
       title: algorithm_library/cpp-from-py/math/FFT.cpp
@@ -605,9 +602,6 @@ data:
     - icon: ':warning:'
       path: algorithm_library/python/data_structure/MargeSortTree.py
       title: algorithm_library/python/data_structure/MargeSortTree.py
-    - icon: ':warning:'
-      path: algorithm_library/python/data_structure/PackedTupleHeap.py
-      title: algorithm_library/python/data_structure/PackedTupleHeap.py
     - icon: ':warning:'
       path: algorithm_library/python/data_structure/Segtree.py
       title: algorithm_library/python/data_structure/Segtree.py
@@ -870,6 +864,9 @@ data:
   - name: library-checker-submitcode/codon/data_structure
     pages:
     - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/area_of_union_of_rectangles.py
+      title: library-checker-submitcode/codon/data_structure/area_of_union_of_rectangles.py
+    - icon: ':warning:'
       path: library-checker-submitcode/codon/data_structure/associative_array.py
       title: library-checker-submitcode/codon/data_structure/associative_array.py
     - icon: ':warning:'
@@ -884,6 +881,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/codon/data_structure/double_ended_priority_queue_multiset.py
       title: library-checker-submitcode/codon/data_structure/double_ended_priority_queue_multiset.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/majority_voting.py
+      title: library-checker-submitcode/codon/data_structure/majority_voting.py
     - icon: ':warning:'
       path: library-checker-submitcode/codon/data_structure/ordered_set.py
       title: library-checker-submitcode/codon/data_structure/ordered_set.py
@@ -903,11 +903,20 @@ data:
       path: library-checker-submitcode/codon/data_structure/point_set_range_composite_tuple.py
       title: library-checker-submitcode/codon/data_structure/point_set_range_composite_tuple.py
     - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/point_set_range_frequency.py
+      title: library-checker-submitcode/codon/data_structure/point_set_range_frequency.py
+    - icon: ':warning:'
       path: library-checker-submitcode/codon/data_structure/predecessor_problem_bit.py
       title: library-checker-submitcode/codon/data_structure/predecessor_problem_bit.py
     - icon: ':warning:'
       path: library-checker-submitcode/codon/data_structure/predecessor_problem_segtree.py
       title: library-checker-submitcode/codon/data_structure/predecessor_problem_segtree.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/range_add_range_min.py
+      title: library-checker-submitcode/codon/data_structure/range_add_range_min.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/range_affine_point_get.py
+      title: library-checker-submitcode/codon/data_structure/range_affine_point_get.py
     - icon: ':warning:'
       path: library-checker-submitcode/codon/data_structure/range_affine_range_sum.py
       title: library-checker-submitcode/codon/data_structure/range_affine_range_sum.py
@@ -920,6 +929,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/codon/data_structure/range_kth_smallest.py
       title: library-checker-submitcode/codon/data_structure/range_kth_smallest.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/range_set_range_composite.py
+      title: library-checker-submitcode/codon/data_structure/range_set_range_composite.py
     - icon: ':warning:'
       path: library-checker-submitcode/codon/data_structure/rectangle_sum.py
       title: library-checker-submitcode/codon/data_structure/rectangle_sum.py
@@ -942,6 +954,9 @@ data:
       path: library-checker-submitcode/codon/data_structure/static_range_sum.py
       title: library-checker-submitcode/codon/data_structure/static_range_sum.py
     - icon: ':warning:'
+      path: library-checker-submitcode/codon/data_structure/static_range_sum_with_upper_bound.py
+      title: library-checker-submitcode/codon/data_structure/static_range_sum_with_upper_bound.py
+    - icon: ':warning:'
       path: library-checker-submitcode/codon/data_structure/staticrmq.py
       title: library-checker-submitcode/codon/data_structure/staticrmq.py
   - name: library-checker-submitcode/codon/graph
@@ -949,6 +964,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/codon/graph/assignment.py
       title: library-checker-submitcode/codon/graph/assignment.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/bipartite_independent_set.py
+      title: library-checker-submitcode/codon/graph/bipartite_independent_set.py
     - icon: ':warning:'
       path: library-checker-submitcode/codon/graph/bipartitematching.py
       title: library-checker-submitcode/codon/graph/bipartitematching.py
@@ -968,8 +986,14 @@ data:
       path: library-checker-submitcode/codon/graph/lca_euler_tour.py
       title: library-checker-submitcode/codon/graph/lca_euler_tour.py
     - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/minimum_spanning_tree.py
+      title: library-checker-submitcode/codon/graph/minimum_spanning_tree.py
+    - icon: ':warning:'
       path: library-checker-submitcode/codon/graph/scc.py
       title: library-checker-submitcode/codon/graph/scc.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/shortest_path.py
+      title: library-checker-submitcode/codon/graph/shortest_path.py
     - icon: ':warning:'
       path: library-checker-submitcode/codon/graph/tree_path_composite_sum.py
       title: library-checker-submitcode/codon/graph/tree_path_composite_sum.py
@@ -1015,6 +1039,9 @@ data:
       path: library-checker-submitcode/codon/math/gcd_convolution.py
       title: library-checker-submitcode/codon/math/gcd_convolution.py
     - icon: ':warning:'
+      path: library-checker-submitcode/codon/math/lcm_convolution.py
+      title: library-checker-submitcode/codon/math/lcm_convolution.py
+    - icon: ':warning:'
       path: library-checker-submitcode/codon/math/matrix_product.py
       title: library-checker-submitcode/codon/math/matrix_product.py
     - icon: ':warning:'
@@ -1049,13 +1076,22 @@ data:
   - name: library-checker-submitcode/codon/techniques
     pages:
     - icon: ':warning:'
+      path: library-checker-submitcode/codon/techniques/longest_increasing_subsequence.py
+      title: library-checker-submitcode/codon/techniques/longest_increasing_subsequence.py
+    - icon: ':warning:'
       path: library-checker-submitcode/codon/techniques/static_range_inversions_query.py
       title: library-checker-submitcode/codon/techniques/static_range_inversions_query.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/techniques/static_range_mode_query.py
+      title: library-checker-submitcode/codon/techniques/static_range_mode_query.py
     - icon: ':warning:'
       path: library-checker-submitcode/codon/techniques/two_sat.py
       title: library-checker-submitcode/codon/techniques/two_sat.py
   - name: library-checker-submitcode/cpp-from-py/data_structure
     pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/area_of_union_of_rectangles.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/area_of_union_of_rectangles.cpp
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/data_structure/associative_array.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/associative_array.cpp
@@ -1071,6 +1107,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/data_structure/double_ended_priority_queue_multiset.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/double_ended_priority_queue_multiset.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/majority_voting.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/majority_voting.cpp
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/data_structure/ordered_set.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/ordered_set.cpp
@@ -1090,11 +1129,20 @@ data:
       path: library-checker-submitcode/cpp-from-py/data_structure/point_set_range_composite_tuple.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/point_set_range_composite_tuple.cpp
     - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/point_set_range_frequency.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/point_set_range_frequency.cpp
+    - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_bit.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_bit.cpp
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_segtree.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_segtree.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/range_add_range_min.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/range_add_range_min.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/range_affine_point_get.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/range_affine_point_get.cpp
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum.cpp
@@ -1107,6 +1155,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/data_structure/range_kth_smallest.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/range_kth_smallest.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/range_set_range_composite.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/range_set_range_composite.cpp
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/data_structure/rectangle_sum.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/rectangle_sum.cpp
@@ -1129,6 +1180,9 @@ data:
       path: library-checker-submitcode/cpp-from-py/data_structure/static_range_sum.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/static_range_sum.cpp
     - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/data_structure/static_range_sum_with_upper_bound.cpp
+      title: library-checker-submitcode/cpp-from-py/data_structure/static_range_sum_with_upper_bound.cpp
+    - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/data_structure/staticrmq.cpp
       title: library-checker-submitcode/cpp-from-py/data_structure/staticrmq.cpp
   - name: library-checker-submitcode/cpp-from-py/graph
@@ -1136,6 +1190,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/graph/assignment.cpp
       title: library-checker-submitcode/cpp-from-py/graph/assignment.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/bipartite_independent_set.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/bipartite_independent_set.cpp
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/graph/bipartitematching.cpp
       title: library-checker-submitcode/cpp-from-py/graph/bipartitematching.cpp
@@ -1155,8 +1212,14 @@ data:
       path: library-checker-submitcode/cpp-from-py/graph/lca_euler_tour.cpp
       title: library-checker-submitcode/cpp-from-py/graph/lca_euler_tour.cpp
     - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/minimum_spanning_tree.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/minimum_spanning_tree.cpp
+    - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/graph/scc.cpp
       title: library-checker-submitcode/cpp-from-py/graph/scc.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/shortest_path.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/shortest_path.cpp
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/graph/tree_path_composite_sum.cpp
       title: library-checker-submitcode/cpp-from-py/graph/tree_path_composite_sum.cpp
@@ -1202,6 +1265,9 @@ data:
       path: library-checker-submitcode/cpp-from-py/math/gcd_convolution.cpp
       title: library-checker-submitcode/cpp-from-py/math/gcd_convolution.cpp
     - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/math/lcm_convolution.cpp
+      title: library-checker-submitcode/cpp-from-py/math/lcm_convolution.cpp
+    - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/math/matrix_product.cpp
       title: library-checker-submitcode/cpp-from-py/math/matrix_product.cpp
     - icon: ':warning:'
@@ -1236,8 +1302,14 @@ data:
   - name: library-checker-submitcode/cpp-from-py/techniques
     pages:
     - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/techniques/longest_increasing_subsequence.cpp
+      title: library-checker-submitcode/cpp-from-py/techniques/longest_increasing_subsequence.cpp
+    - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
       title: library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/techniques/static_range_mode_query.cpp
+      title: library-checker-submitcode/cpp-from-py/techniques/static_range_mode_query.cpp
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/techniques/two_sat.cpp
       title: library-checker-submitcode/cpp-from-py/techniques/two_sat.cpp
@@ -1248,6 +1320,9 @@ data:
       title: library-checker-submitcode/generate.py
   - name: library-checker-submitcode/pypy/src/data_structure
     pages:
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/data_structure/area_of_union_of_rectangles.py
+      title: library-checker-submitcode/pypy/src/data_structure/area_of_union_of_rectangles.py
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/data_structure/associative_array.py
       title: library-checker-submitcode/pypy/src/data_structure/associative_array.py
@@ -1263,6 +1338,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/data_structure/double_ended_priority_queue_multiset.py
       title: library-checker-submitcode/pypy/src/data_structure/double_ended_priority_queue_multiset.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/data_structure/majority_voting.py
+      title: library-checker-submitcode/pypy/src/data_structure/majority_voting.py
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/data_structure/ordered_set.py
       title: library-checker-submitcode/pypy/src/data_structure/ordered_set.py
@@ -1282,11 +1360,20 @@ data:
       path: library-checker-submitcode/pypy/src/data_structure/point_set_range_composite_tuple.py
       title: library-checker-submitcode/pypy/src/data_structure/point_set_range_composite_tuple.py
     - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/data_structure/point_set_range_frequency.py
+      title: library-checker-submitcode/pypy/src/data_structure/point_set_range_frequency.py
+    - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/data_structure/predecessor_problem_bit.py
       title: library-checker-submitcode/pypy/src/data_structure/predecessor_problem_bit.py
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/data_structure/predecessor_problem_segtree.py
       title: library-checker-submitcode/pypy/src/data_structure/predecessor_problem_segtree.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/data_structure/range_add_range_min.py
+      title: library-checker-submitcode/pypy/src/data_structure/range_add_range_min.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/data_structure/range_affine_point_get.py
+      title: library-checker-submitcode/pypy/src/data_structure/range_affine_point_get.py
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/data_structure/range_affine_range_sum.py
       title: library-checker-submitcode/pypy/src/data_structure/range_affine_range_sum.py
@@ -1299,6 +1386,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/data_structure/range_kth_smallest.py
       title: library-checker-submitcode/pypy/src/data_structure/range_kth_smallest.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/data_structure/range_set_range_composite.py
+      title: library-checker-submitcode/pypy/src/data_structure/range_set_range_composite.py
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/data_structure/rectangle_sum.py
       title: library-checker-submitcode/pypy/src/data_structure/rectangle_sum.py
@@ -1321,6 +1411,9 @@ data:
       path: library-checker-submitcode/pypy/src/data_structure/static_range_sum.py
       title: library-checker-submitcode/pypy/src/data_structure/static_range_sum.py
     - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/data_structure/static_range_sum_with_upper_bound.py
+      title: library-checker-submitcode/pypy/src/data_structure/static_range_sum_with_upper_bound.py
+    - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/data_structure/staticrmq.py
       title: library-checker-submitcode/pypy/src/data_structure/staticrmq.py
   - name: library-checker-submitcode/pypy/src/graph
@@ -1328,6 +1421,9 @@ data:
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/graph/assignment.py
       title: library-checker-submitcode/pypy/src/graph/assignment.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/graph/bipartite_independent_set.py
+      title: library-checker-submitcode/pypy/src/graph/bipartite_independent_set.py
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/graph/bipartitematching.py
       title: library-checker-submitcode/pypy/src/graph/bipartitematching.py
@@ -1347,8 +1443,14 @@ data:
       path: library-checker-submitcode/pypy/src/graph/lca_euler_tour.py
       title: library-checker-submitcode/pypy/src/graph/lca_euler_tour.py
     - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/graph/minimum_spanning_tree.py
+      title: library-checker-submitcode/pypy/src/graph/minimum_spanning_tree.py
+    - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/graph/scc.py
       title: library-checker-submitcode/pypy/src/graph/scc.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/graph/shortest_path.py
+      title: library-checker-submitcode/pypy/src/graph/shortest_path.py
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/graph/tree_path_composite_sum.py
       title: library-checker-submitcode/pypy/src/graph/tree_path_composite_sum.py
@@ -1394,6 +1496,9 @@ data:
       path: library-checker-submitcode/pypy/src/math/gcd_convolution.py
       title: library-checker-submitcode/pypy/src/math/gcd_convolution.py
     - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/math/lcm_convolution.py
+      title: library-checker-submitcode/pypy/src/math/lcm_convolution.py
+    - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/math/matrix_product.py
       title: library-checker-submitcode/pypy/src/math/matrix_product.py
     - icon: ':warning:'
@@ -1428,8 +1533,14 @@ data:
   - name: library-checker-submitcode/pypy/src/techniques
     pages:
     - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/techniques/longest_increasing_subsequence.py
+      title: library-checker-submitcode/pypy/src/techniques/longest_increasing_subsequence.py
+    - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/techniques/static_range_inversions_query.py
       title: library-checker-submitcode/pypy/src/techniques/static_range_inversions_query.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/techniques/static_range_mode_query.py
+      title: library-checker-submitcode/pypy/src/techniques/static_range_mode_query.py
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/techniques/two_sat.py
       title: library-checker-submitcode/pypy/src/techniques/two_sat.py
@@ -1452,6 +1563,9 @@ data:
   - name: library-checker-submitcode/pypy/data_structure
     pages:
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/data_structure/area_of_union_of_rectangles.test.py
+      title: library-checker-submitcode/pypy/data_structure/area_of_union_of_rectangles.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/data_structure/associative_array.test.py
       title: library-checker-submitcode/pypy/data_structure/associative_array.test.py
     - icon: ':heavy_check_mark:'
@@ -1466,6 +1580,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/data_structure/double_ended_priority_queue_multiset.test.py
       title: library-checker-submitcode/pypy/data_structure/double_ended_priority_queue_multiset.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/data_structure/majority_voting.test.py
+      title: library-checker-submitcode/pypy/data_structure/majority_voting.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/data_structure/ordered_set.test.py
       title: library-checker-submitcode/pypy/data_structure/ordered_set.test.py
@@ -1485,11 +1602,20 @@ data:
       path: library-checker-submitcode/pypy/data_structure/point_set_range_composite_tuple.test.py
       title: library-checker-submitcode/pypy/data_structure/point_set_range_composite_tuple.test.py
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/data_structure/point_set_range_frequency.test.py
+      title: library-checker-submitcode/pypy/data_structure/point_set_range_frequency.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/data_structure/predecessor_problem_bit.test.py
       title: library-checker-submitcode/pypy/data_structure/predecessor_problem_bit.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/data_structure/predecessor_problem_segtree.test.py
       title: library-checker-submitcode/pypy/data_structure/predecessor_problem_segtree.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/data_structure/range_add_range_min.test.py
+      title: library-checker-submitcode/pypy/data_structure/range_add_range_min.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/data_structure/range_affine_point_get.test.py
+      title: library-checker-submitcode/pypy/data_structure/range_affine_point_get.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/data_structure/range_affine_range_sum.test.py
       title: library-checker-submitcode/pypy/data_structure/range_affine_range_sum.test.py
@@ -1502,6 +1628,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/data_structure/range_kth_smallest.test.py
       title: library-checker-submitcode/pypy/data_structure/range_kth_smallest.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/data_structure/range_set_range_composite.test.py
+      title: library-checker-submitcode/pypy/data_structure/range_set_range_composite.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/data_structure/rectangle_sum.test.py
       title: library-checker-submitcode/pypy/data_structure/rectangle_sum.test.py
@@ -1524,6 +1653,9 @@ data:
       path: library-checker-submitcode/pypy/data_structure/static_range_sum.test.py
       title: library-checker-submitcode/pypy/data_structure/static_range_sum.test.py
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/data_structure/static_range_sum_with_upper_bound.test.py
+      title: library-checker-submitcode/pypy/data_structure/static_range_sum_with_upper_bound.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/data_structure/staticrmq.test.py
       title: library-checker-submitcode/pypy/data_structure/staticrmq.test.py
   - name: library-checker-submitcode/pypy/graph
@@ -1531,6 +1663,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/graph/assignment.test.py
       title: library-checker-submitcode/pypy/graph/assignment.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/graph/bipartite_independent_set.test.py
+      title: library-checker-submitcode/pypy/graph/bipartite_independent_set.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/graph/bipartitematching.test.py
       title: library-checker-submitcode/pypy/graph/bipartitematching.test.py
@@ -1550,8 +1685,14 @@ data:
       path: library-checker-submitcode/pypy/graph/lca_euler_tour.test.py
       title: library-checker-submitcode/pypy/graph/lca_euler_tour.test.py
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/graph/minimum_spanning_tree.test.py
+      title: library-checker-submitcode/pypy/graph/minimum_spanning_tree.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/graph/scc.test.py
       title: library-checker-submitcode/pypy/graph/scc.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/graph/shortest_path.test.py
+      title: library-checker-submitcode/pypy/graph/shortest_path.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/graph/tree_path_composite_sum.test.py
       title: library-checker-submitcode/pypy/graph/tree_path_composite_sum.test.py
@@ -1597,6 +1738,9 @@ data:
       path: library-checker-submitcode/pypy/math/gcd_convolution.test.py
       title: library-checker-submitcode/pypy/math/gcd_convolution.test.py
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/math/lcm_convolution.test.py
+      title: library-checker-submitcode/pypy/math/lcm_convolution.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/math/matrix_product.test.py
       title: library-checker-submitcode/pypy/math/matrix_product.test.py
     - icon: ':heavy_check_mark:'
@@ -1631,8 +1775,14 @@ data:
   - name: library-checker-submitcode/pypy/techniques
     pages:
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/techniques/longest_increasing_subsequence.test.py
+      title: library-checker-submitcode/pypy/techniques/longest_increasing_subsequence.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/techniques/static_range_inversions_query.test.py
       title: library-checker-submitcode/pypy/techniques/static_range_inversions_query.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/techniques/static_range_mode_query.test.py
+      title: library-checker-submitcode/pypy/techniques/static_range_mode_query.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/techniques/two_sat.test.py
       title: library-checker-submitcode/pypy/techniques/two_sat.test.py

@@ -1,12 +1,6 @@
 ---
 data:
-  _extendedDependsOn:
-  - icon: ':warning:'
-    path: algorithm_library/cpp-from-py/graph/CSR.cpp
-    title: algorithm_library/cpp-from-py/graph/CSR.cpp
-  - icon: ':warning:'
-    path: algorithm_library/cpp-from-py/graph/SCC.cpp
-    title: algorithm_library/cpp-from-py/graph/SCC.cpp
+  _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
     path: library-checker-submitcode/cpp-from-py/techniques/two_sat.cpp
@@ -17,77 +11,73 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 1 \"algorithm_library/cpp-from-py/graph/CSR.cpp\"\n\n\n#include\
-    \ <bits/stdc++.h>\nusing namespace std;\n\npair<vector<int>, vector<int>> csr(int\
-    \ N, const vector<pair<int, int>>& graphEdges) {\n    vector<int> start(N + 1,\
-    \ 0), endList(graphEdges.size());\n    for (auto [u, v] : graphEdges)\n      \
-    \  start[u + 1]++;\n    for (int i = 1; i <= N; i++)\n        start[i] += start[i\
-    \ - 1];\n    vector<int> pointer = start;\n    for (auto [u, v] : graphEdges)\n\
-    \        endList[pointer[u]++] = v;\n    return {start, endList};\n}\n\ntemplate\
-    \ <class Cost = long long> struct Graph {\n    int N, M;\n    vector<int> start;\n\
-    \    vector<tuple<int, int, optional<Cost>>> buf;\n    vector<pair<int, optional<Cost>>>\
-    \ endList;\n\n    Graph(int n, int m) : N(n + 1), M(m), start(N + 1, 0), endList(m)\
-    \ {}\n\n    void add_edge(int u, int v, optional<Cost> cost = nullopt) {\n   \
-    \     buf.emplace_back(u, v, cost);\n        if ((int)buf.size() == M) build();\n\
-    \    }\n\n    void build() {\n        fill(start.begin(), start.end(), 0);\n \
-    \       for (auto& e : buf)\n            ++start[get<0>(e)];\n        partial_sum(start.begin(),\
-    \ start.end(), start.begin());\n        for (auto [u, v, c] : buf) {\n       \
-    \     start[u]--;\n            endList[start[u]] = {v, c};\n        }\n    }\n\
-    \n    vector<pair<int, optional<Cost>>> get_edges(int u) const {\n        return\
-    \ vector<pair<int, optional<Cost>>>(endList.begin() + start[u],\n            \
-    \                                     endList.begin() + start[u + 1]);\n    }\n\
-    };\n\n\n#line 2 \"algorithm_library/cpp-from-py/graph/SCC.cpp\"\n#ifndef CPP_FROM_PY_SCC\n\
-    #define CPP_FROM_PY_SCC\n// \u53CD\u5FA9 DFS\u3002pos \u306F\u63A2\u7D22\u4E2D\
-    \u306A\u3089 active \u3067\u306E\u4F4D\u7F6E\u3001\u78BA\u5B9A\u3057\u305F\u3089\
-    \ n \u4EE5\u4E0A\u306E\u6210\u5206\u756A\u53F7\u3002\npair<vector<vector<int>>,\
-    \ vector<vector<int>>> scc_dag(int n, const vector<pair<int, int>>& edges) {\n\
-    \    auto [start, to] = csr(n, edges);\n    vector<int> pos(n, -1), active, roots,\
-    \ st;\n    vector<vector<int>> groups;\n    for (int r = 0; r < n; r++) {\n  \
-    \      if (pos[r] != -1) continue;\n        st.push_back(r);\n        while (!st.empty())\
+  bundledCode: "#line 1 \"algorithm_library/cpp-from-py/techniques/2-SAT.cpp\"\n#include\
+    \ <bits/stdc++.h>\nusing namespace std;\n\n// (x[i] == f) \u307E\u305F\u306F (x[j]\
+    \ == g)\u3002\u89E3\u304C\u306A\u3051\u308C\u3070 nullopt\u3002\noptional<vector<bool>>\
+    \ two_sat(int n, const vector<tuple<int, bool, int, bool>>& clause) {\n    int\
+    \ N = 2 * n;\n    vector<int> start(N + 1, 0);\n    for (auto [i, f, j, g] : clause)\
+    \ {\n        ++start[(2 * i + f) ^ 1];\n        ++start[(2 * j + g) ^ 1];\n  \
+    \  }\n    for (int i = 0; i < N; ++i) start[i + 1] += start[i];\n    vector<int>\
+    \ to(start[N]);\n    for (auto [i, f, j, g] : clause) {\n        int a = 2 * i\
+    \ + f, b = 2 * j + g;\n        to[--start[a ^ 1]] = b;\n        to[--start[b ^\
+    \ 1]] = a;\n    }\n    // \u53CD\u5FA9 DFS \u3067\u5F37\u9023\u7D50\u6210\u5206\
+    \u3092\u76F4\u63A5\u6C42\u3081\u3001\u77DB\u76FE\u3092\u898B\u3064\u3051\u6B21\
+    \u7B2C\u6253\u3061\u5207\u308B\u3002\n    vector<int> pos(N, -1), active, roots,\
+    \ st;\n    active.reserve(N);\n    roots.reserve(N);\n    st.reserve(N);\n   \
+    \ int comp = N;\n    for (int r = 0; r < N; ++r) {\n        if (pos[r] != -1)\
+    \ continue;\n        if (start[r] == start[r + 1]) {\n            pos[r] = comp++;\n\
+    \            continue;\n        }\n        st.push_back(r);\n        while (!st.empty())\
     \ {\n            int v = st.back();\n            st.pop_back();\n            if\
     \ (v < 0) {\n                v = ~v;\n                if (roots.back() != pos[v])\
     \ continue;\n                int i = roots.back();\n                roots.pop_back();\n\
-    \                groups.emplace_back(active.begin() + i, active.end());\n    \
-    \            active.resize(i);\n                for (int u : groups.back())\n\
-    \                    pos[u] = n + groups.size() - 1;\n            } else if (pos[v]\
-    \ < 0) {\n                pos[v] = active.size();\n                active.push_back(v);\n\
+    \                while ((int)active.size() > i) {\n                    int u =\
+    \ active.back();\n                    active.pop_back();\n                   \
+    \ pos[u] = comp;\n                    if (pos[u ^ 1] == comp) return nullopt;\n\
+    \                }\n                ++comp;\n            } else if (pos[v] < 0)\
+    \ {\n                pos[v] = (int)active.size();\n                active.push_back(v);\n\
     \                roots.push_back(pos[v]);\n                st.push_back(~v);\n\
-    \                st.insert(st.end(), to.begin() + start[v], to.begin() + start[v\
-    \ + 1]);\n            } else {\n                while (roots.back() > pos[v])\n\
-    \                    roots.pop_back();\n            }\n        }\n    }\n    reverse(groups.begin(),\
-    \ groups.end());\n    vector<vector<int>> dag(groups.size());\n    int last =\
-    \ n + int(groups.size()) - 1;\n    for (auto [u, v] : edges)\n        if (pos[u]\
-    \ != pos[v]) dag[last - pos[u]].push_back(last - pos[v]);\n    return {move(groups),\
-    \ move(dag)};\n}\n#endif\n#line 2 \"algorithm_library/cpp-from-py/techniques/2-SAT.cpp\"\
-    \n// (x[i] == f) \u307E\u305F\u306F (x[j] == g)\u3002\u89E3\u304C\u306A\u3051\u308C\
-    \u3070 nullopt\u3002\noptional<vector<bool>> two_sat(int n, const vector<tuple<int,\
-    \ bool, int, bool>>& clause) {\n    vector<pair<int, int>> edges;\n    edges.reserve(2\
-    \ * clause.size());\n    for (auto [i, f, j, g] : clause) {\n        int a = 2\
-    \ * i + f, b = 2 * j + g;\n        edges.emplace_back(a ^ 1, b);\n        edges.emplace_back(b\
-    \ ^ 1, a);\n    }\n    auto groups = scc_dag(2 * n, edges).first;\n    vector<int>\
-    \ id(2 * n);\n    for (int i = 0; i < (int)groups.size(); ++i)\n        for (int\
-    \ v : groups[i])\n            id[v] = i;\n    vector<bool> ans(n);\n    for (int\
-    \ i = 0; i < n; ++i) {\n        if (id[2 * i] == id[2 * i + 1]) return nullopt;\n\
-    \        ans[i] = id[2 * i] < id[2 * i + 1];\n    }\n    return ans;\n}\n"
-  code: "#include \"../graph/SCC.cpp\"\n// (x[i] == f) \u307E\u305F\u306F (x[j] ==\
-    \ g)\u3002\u89E3\u304C\u306A\u3051\u308C\u3070 nullopt\u3002\noptional<vector<bool>>\
-    \ two_sat(int n, const vector<tuple<int, bool, int, bool>>& clause) {\n    vector<pair<int,\
-    \ int>> edges;\n    edges.reserve(2 * clause.size());\n    for (auto [i, f, j,\
-    \ g] : clause) {\n        int a = 2 * i + f, b = 2 * j + g;\n        edges.emplace_back(a\
-    \ ^ 1, b);\n        edges.emplace_back(b ^ 1, a);\n    }\n    auto groups = scc_dag(2\
-    \ * n, edges).first;\n    vector<int> id(2 * n);\n    for (int i = 0; i < (int)groups.size();\
-    \ ++i)\n        for (int v : groups[i])\n            id[v] = i;\n    vector<bool>\
-    \ ans(n);\n    for (int i = 0; i < n; ++i) {\n        if (id[2 * i] == id[2 *\
-    \ i + 1]) return nullopt;\n        ans[i] = id[2 * i] < id[2 * i + 1];\n    }\n\
-    \    return ans;\n}\n"
-  dependsOn:
-  - algorithm_library/cpp-from-py/graph/SCC.cpp
-  - algorithm_library/cpp-from-py/graph/CSR.cpp
+    \                for (int e = start[v]; e < start[v + 1]; ++e) {\n           \
+    \         int u = to[e];\n                    if (pos[u] < N) st.push_back(u);\n\
+    \                }\n            } else if (pos[v] < N) {\n                while\
+    \ (roots.back() > pos[v]) roots.pop_back();\n            }\n        }\n    }\n\
+    \    vector<bool> ans(n);\n    for (int i = 0; i < n; ++i) ans[i] = pos[2 * i]\
+    \ > pos[2 * i + 1];\n    return ans;\n}\n"
+  code: "#include <bits/stdc++.h>\nusing namespace std;\n\n// (x[i] == f) \u307E\u305F\
+    \u306F (x[j] == g)\u3002\u89E3\u304C\u306A\u3051\u308C\u3070 nullopt\u3002\noptional<vector<bool>>\
+    \ two_sat(int n, const vector<tuple<int, bool, int, bool>>& clause) {\n    int\
+    \ N = 2 * n;\n    vector<int> start(N + 1, 0);\n    for (auto [i, f, j, g] : clause)\
+    \ {\n        ++start[(2 * i + f) ^ 1];\n        ++start[(2 * j + g) ^ 1];\n  \
+    \  }\n    for (int i = 0; i < N; ++i) start[i + 1] += start[i];\n    vector<int>\
+    \ to(start[N]);\n    for (auto [i, f, j, g] : clause) {\n        int a = 2 * i\
+    \ + f, b = 2 * j + g;\n        to[--start[a ^ 1]] = b;\n        to[--start[b ^\
+    \ 1]] = a;\n    }\n    // \u53CD\u5FA9 DFS \u3067\u5F37\u9023\u7D50\u6210\u5206\
+    \u3092\u76F4\u63A5\u6C42\u3081\u3001\u77DB\u76FE\u3092\u898B\u3064\u3051\u6B21\
+    \u7B2C\u6253\u3061\u5207\u308B\u3002\n    vector<int> pos(N, -1), active, roots,\
+    \ st;\n    active.reserve(N);\n    roots.reserve(N);\n    st.reserve(N);\n   \
+    \ int comp = N;\n    for (int r = 0; r < N; ++r) {\n        if (pos[r] != -1)\
+    \ continue;\n        if (start[r] == start[r + 1]) {\n            pos[r] = comp++;\n\
+    \            continue;\n        }\n        st.push_back(r);\n        while (!st.empty())\
+    \ {\n            int v = st.back();\n            st.pop_back();\n            if\
+    \ (v < 0) {\n                v = ~v;\n                if (roots.back() != pos[v])\
+    \ continue;\n                int i = roots.back();\n                roots.pop_back();\n\
+    \                while ((int)active.size() > i) {\n                    int u =\
+    \ active.back();\n                    active.pop_back();\n                   \
+    \ pos[u] = comp;\n                    if (pos[u ^ 1] == comp) return nullopt;\n\
+    \                }\n                ++comp;\n            } else if (pos[v] < 0)\
+    \ {\n                pos[v] = (int)active.size();\n                active.push_back(v);\n\
+    \                roots.push_back(pos[v]);\n                st.push_back(~v);\n\
+    \                for (int e = start[v]; e < start[v + 1]; ++e) {\n           \
+    \         int u = to[e];\n                    if (pos[u] < N) st.push_back(u);\n\
+    \                }\n            } else if (pos[v] < N) {\n                while\
+    \ (roots.back() > pos[v]) roots.pop_back();\n            }\n        }\n    }\n\
+    \    vector<bool> ans(n);\n    for (int i = 0; i < n; ++i) ans[i] = pos[2 * i]\
+    \ > pos[2 * i + 1];\n    return ans;\n}\n"
+  dependsOn: []
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/techniques/2-SAT.cpp
   requiredBy:
   - library-checker-submitcode/cpp-from-py/techniques/two_sat.cpp
-  timestamp: '2026-12-23 12:45:38+09:00'
+  timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/cpp-from-py/techniques/2-SAT.cpp

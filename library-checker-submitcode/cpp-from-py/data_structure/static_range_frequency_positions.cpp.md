@@ -16,40 +16,74 @@ data:
     \n// problem: https://judge.yosupo.jp/problem/static_range_frequency\n#line 1\
     \ \"algorithm_library/cpp-from-py/data_structure/MargeSortTree.cpp\"\n#include\
     \ <bits/stdc++.h>\nusing namespace std;\n\ntemplate <class T> auto range_frequency(const\
-    \ vector<T>& data) {\n    unordered_map<T, vector<int>> pos;\n    for (int i =\
-    \ 0; i < (int)data.size(); i++)\n        pos[data[i]].push_back(i);\n    return\
-    \ [pos = move(pos)](int l, int r, const T& x) -> int {\n        auto it = pos.find(x);\n\
-    \        if (it == pos.end()) return 0;\n        const auto& a = it->second;\n\
-    \        return lower_bound(a.begin(), a.end(), r) - lower_bound(a.begin(), a.end(),\
-    \ l);\n    };\n}\n\n// \u89AA\u306E\u5148\u982D k \u8981\u7D20\u306B\u542B\u307E\
-    \u308C\u308B\u5DE6\u306E\u5B50\u306E\u8981\u7D20\u6570\u3092\u4FDD\u6301\u3057\
-    \u3001\u4E8C\u5206\u63A2\u7D22\u3092\u6839\u3060\u3051\u3067\u884C\u3046\u3002\
-    \ntemplate <class T> struct MergeSortTree {\n    int size = 1;\n    vector<vector<T>>\
-    \ tree;\n    vector<vector<int>> link;\n    explicit MergeSortTree(const vector<T>&\
-    \ a) {\n        while (size < (int)a.size())\n            size *= 2;\n       \
-    \ tree.resize(2 * size);\n        link.resize(size);\n        for (int i = 0;\
-    \ i < (int)a.size(); i++)\n            tree[size + i] = {a[i]};\n        for (int\
-    \ i = size - 1; i; i--) {\n            auto &l = tree[i * 2], &r = tree[i * 2\
-    \ + 1];\n            tree[i].reserve(l.size() + r.size());\n            link[i].reserve(l.size()\
-    \ + r.size() + 1);\n            link[i].push_back(0);\n            int x = 0,\
-    \ y = 0;\n            while (x < (int)l.size() || y < (int)r.size()) {\n     \
-    \           if (y == (int)r.size() || (x < (int)l.size() && !(r[y] < l[x])))\n\
-    \                    tree[i].push_back(l[x++]);\n                else\n      \
-    \              tree[i].push_back(r[y++]);\n                link[i].push_back(x);\n\
-    \            }\n        }\n    }\n    int prefix(int r, int k) const {\n     \
-    \   if (r == size) return k;\n        int ans = 0, v = 1;\n        for (int w\
-    \ = size / 2; w && k; w /= 2) {\n            int left = link[v][k];\n        \
-    \    v *= 2;\n            if (r & w) {\n                ans += left;\n       \
-    \         k -= left;\n                v++;\n            } else\n             \
-    \   k = left;\n        }\n        return ans;\n    }\n    int query_leq(int l,\
-    \ int r, const T& x) const {\n        if (l >= r) return 0;\n        const auto&\
-    \ a = tree[1];\n        int k = upper_bound(a.begin(), a.end(), x) - a.begin();\n\
-    \        return prefix(r, k) - prefix(l, k);\n    }\n    int query_range(int l,\
-    \ int r, const T& a, const T& b) const {\n        if (l >= r || !(a < b)) return\
-    \ 0;\n        const auto& v = tree[1];\n        int lo = lower_bound(v.begin(),\
-    \ v.end(), a) - v.begin(),\n            hi = lower_bound(v.begin(), v.end(), b)\
-    \ - v.begin();\n        return prefix(r, hi) - prefix(l, hi) - prefix(r, lo) +\
-    \ prefix(l, lo);\n    }\n};\n#line 3 \"library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_positions.cpp\"\
+    \ vector<T>& data) {\n    int n = (int)data.size();\n    vector<T> values;\n \
+    \   vector<int> offsets, indices;\n    if (n > 0) {\n        vector<pair<T, int>>\
+    \ ord(n);\n        for (int i = 0; i < n; ++i) ord[i] = {data[i], i};\n      \
+    \  sort(ord.begin(), ord.end());\n        values.reserve(n);\n        offsets.reserve(n\
+    \ + 1);\n        indices.resize(n);\n        for (int i = 0; i < n; ++i) {\n \
+    \           if (values.empty() || values.back() < ord[i].first) {\n          \
+    \      values.push_back(ord[i].first);\n                offsets.push_back(i);\n\
+    \            }\n            indices[i] = ord[i].second;\n        }\n        offsets.push_back(n);\n\
+    \    }\n    return [values = move(values), offsets = move(offsets),\n        \
+    \    indices = move(indices)](int l, int r, const T& x) -> int {\n        if (l\
+    \ >= r) return 0;\n        auto it = lower_bound(values.begin(), values.end(),\
+    \ x);\n        if (it == values.end() || x < *it) return 0;\n        int id =\
+    \ (int)(it - values.begin());\n        auto beg = indices.begin() + offsets[id];\n\
+    \        auto end = indices.begin() + offsets[id + 1];\n        if (end - beg\
+    \ == 1) return (*beg >= l && *beg < r) ? 1 : 0;\n        return (int)(lower_bound(beg,\
+    \ end, r) - lower_bound(beg, end, l));\n    };\n}\n\n// \u30BD\u30FC\u30C8\u6E08\
+    \u307F\u914D\u5217\u3068\u5143\u6DFB\u5B57\u306E\u30D3\u30C3\u30C8\u30D9\u30AF\
+    \u30C8\u30EB\u6728\u3067\u533A\u9593\u5185\u306E\u5024\u57DF\u500B\u6570\u3092\
+    \ O(log n) \u3067\u6C42\u3081\u308B\u3002\ntemplate <class T> struct MergeSortTree\
+    \ {\n    static int popcnt64(uint64_t x) {\n#ifdef __POPCNT__\n        return\
+    \ __builtin_popcountll(x);\n#else\n        x -= (x >> 1) & 0x5555555555555555ULL;\n\
+    \        x = (x & 0x3333333333333333ULL) + ((x >> 2) & 0x3333333333333333ULL);\n\
+    \        return (int)((((x + (x >> 4)) & 0x0f0f0f0f0f0f0f0fULL) * 0x0101010101010101ULL)\
+    \ >> 56);\n#endif\n    }\n    struct Block {\n        uint64_t bit = 0;\n    \
+    \    uint32_t sum = 0;\n    };\n    struct Level {\n        int bit, mid = 0;\n\
+    \        vector<Block> blocks;\n        Level(int bit, int n) : bit(bit), blocks((n\
+    \ >> 6) + 1) {}\n        int rank0(int r) const {\n            const auto& blk\
+    \ = blocks[r >> 6];\n            return (int)blk.sum + popcnt64(blk.bit & ((1ULL\
+    \ << (r & 63)) - 1));\n        }\n    };\n\n    int n = 0;\n    vector<T> values;\n\
+    \    vector<int> pos;\n    vector<Level> levels;\n\n    explicit MergeSortTree(const\
+    \ vector<T>& a) : n(a.size()) {\n        if (!n) return;\n        vector<pair<T,\
+    \ int>> ord(n);\n        for (int i = 0; i < n; ++i) ord[i] = {a[i], i};\n   \
+    \     sort(ord.begin(), ord.end());\n        values.reserve(n);\n        pos.resize(n);\n\
+    \        for (int i = 0; i < n; ++i) {\n            values.push_back(move(ord[i].first));\n\
+    \            pos[i] = ord[i].second;\n        }\n        vector<int> cur = pos,\
+    \ ones(n);\n        for (int bit = n > 1 ? 1 << (31 - __builtin_clz(n - 1)) :\
+    \ 0; bit; bit >>= 1) {\n            auto& level = levels.emplace_back(bit, n);\n\
+    \            int z = 0, o = 0;\n            for (int i = 0; i < n; ++i) {\n  \
+    \              int x = cur[i];\n                if (!(x & bit)) {\n          \
+    \          level.blocks[i >> 6].bit |= 1ULL << (i & 63);\n                   \
+    \ cur[z++] = x;\n                } else {\n                    ones[o++] = x;\n\
+    \                }\n            }\n            uint32_t total = 0;\n         \
+    \   for (auto& blk : level.blocks) {\n                blk.sum = total;\n     \
+    \           total += (uint32_t)popcnt64(blk.bit);\n            }\n           \
+    \ level.mid = (int)total;\n            if (bit > 1 && o > 0) copy_n(ones.begin(),\
+    \ o, cur.begin() + z);\n        }\n    }\n\n    int count_pos_lt(int lo, int hi,\
+    \ int bound) const {\n        if (lo >= hi || bound <= 0) return 0;\n        if\
+    \ (bound >= n) return hi - lo;\n        int less = 0;\n        for (const auto&\
+    \ level : levels) {\n            int a = level.rank0(lo), b = level.rank0(hi);\n\
+    \            if (bound & level.bit) {\n                less += b - a;\n      \
+    \          lo += level.mid - a;\n                hi += level.mid - b;\n      \
+    \      } else {\n                lo = a;\n                hi = b;\n          \
+    \  }\n            if (lo == hi) break;\n        }\n        return less;\n    }\n\
+    \n    int count_pos_range(int lo, int hi, int l, int r) const {\n        if (lo\
+    \ >= hi) return 0;\n        if (l == 0 && r == n) return hi - lo;\n        if\
+    \ (hi - lo <= 16) {\n            int ans = 0;\n            for (int i = lo; i\
+    \ < hi; ++i) ans += (pos[i] >= l && pos[i] < r);\n            return ans;\n  \
+    \      }\n        return count_pos_lt(lo, hi, r) - count_pos_lt(lo, hi, l);\n\
+    \    }\n\n    int query_leq(int l, int r, const T& x) const {\n        l = max(l,\
+    \ 0);\n        r = min(r, n);\n        if (l >= r) return 0;\n        int hi =\
+    \ (int)(upper_bound(values.begin(), values.end(), x) - values.begin());\n    \
+    \    return count_pos_range(0, hi, l, r);\n    }\n\n    int query_range(int l,\
+    \ int r, const T& a, const T& b) const {\n        l = max(l, 0);\n        r =\
+    \ min(r, n);\n        if (l >= r || !(a < b)) return 0;\n        int lo = (int)(lower_bound(values.begin(),\
+    \ values.end(), a) - values.begin());\n        if (lo == n || !(values[lo] < b))\
+    \ return 0;\n        int hi = (int)(lower_bound(values.begin() + lo + 1, values.end(),\
+    \ b) - values.begin());\n        return count_pos_range(lo, hi, l, r);\n    }\n\
+    };\n#line 3 \"library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_positions.cpp\"\
     \n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n\
     \    int N, Q;\n    cin >> N >> Q;\n    vector<int> a(N);\n    for (int i = 0;\
     \ i < N; i++) cin >> a[i];\n    auto count = range_frequency(a);\n    for (int\
@@ -67,7 +101,7 @@ data:
   isVerificationFile: false
   path: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_positions.cpp
   requiredBy: []
-  timestamp: '2026-12-23 12:45:38+09:00'
+  timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_positions.cpp

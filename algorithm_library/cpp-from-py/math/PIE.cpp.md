@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: library-checker-submitcode/cpp-from-py/math/gcd_convolution.cpp
     title: library-checker-submitcode/cpp-from-py/math/gcd_convolution.cpp
+  - icon: ':warning:'
+    path: library-checker-submitcode/cpp-from-py/math/lcm_convolution.cpp
+    title: library-checker-submitcode/cpp-from-py/math/lcm_convolution.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: cpp
@@ -57,6 +60,7 @@ data:
   path: algorithm_library/cpp-from-py/math/PIE.cpp
   requiredBy:
   - library-checker-submitcode/cpp-from-py/math/gcd_convolution.cpp
+  - library-checker-submitcode/cpp-from-py/math/lcm_convolution.cpp
   timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

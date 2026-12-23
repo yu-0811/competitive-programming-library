@@ -6,14 +6,11 @@ data:
     path: algorithm_library/cpp-from-py/graph/SCC.cpp
     title: algorithm_library/cpp-from-py/graph/SCC.cpp
   - icon: ':warning:'
-    path: algorithm_library/cpp-from-py/techniques/2-SAT.cpp
-    title: algorithm_library/cpp-from-py/techniques/2-SAT.cpp
-  - icon: ':warning:'
     path: library-checker-submitcode/cpp-from-py/graph/scc.cpp
     title: library-checker-submitcode/cpp-from-py/graph/scc.cpp
   - icon: ':warning:'
-    path: library-checker-submitcode/cpp-from-py/techniques/two_sat.cpp
-    title: library-checker-submitcode/cpp-from-py/techniques/two_sat.cpp
+    path: library-checker-submitcode/cpp-from-py/graph/shortest_path.cpp
+    title: library-checker-submitcode/cpp-from-py/graph/shortest_path.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: cpp
@@ -63,9 +60,8 @@ data:
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/graph/CSR.cpp
   requiredBy:
-  - algorithm_library/cpp-from-py/techniques/2-SAT.cpp
   - algorithm_library/cpp-from-py/graph/SCC.cpp
-  - library-checker-submitcode/cpp-from-py/techniques/two_sat.cpp
+  - library-checker-submitcode/cpp-from-py/graph/shortest_path.cpp
   - library-checker-submitcode/cpp-from-py/graph/scc.cpp
   timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS

@@ -22,4 +22,10 @@ int main() {
 - `TupleSegtree` は `pair`、`tuple`、`array` をそのまま格納します。成分数は型から推論でき、明示するときは `Columns4{}` などを渡します。
 - `UnionFind` と `PotentialUnionFind` の結合は `union_` です。`rerooting<false>(...)` は各根の答えだけを返します。
 - `Comb` は階乗表を使う `C` と、小さい k 向けの `nCk` を両方持ちます。`ZobristHash::isEqual` は引数が 2 個なら接頭辞をハッシュで、4 個なら任意区間を厳密に比較します。
-- `SortedSet` と `SortedMultiset` は GNU PBDS を使います。文字列の長さと添字はバイト単位です。
+- `SortedSet` と `SortedMultiset` は Python 版と同じ平方分割バケット配列を使います。文字列の長さと添字はバイト単位です。
+
+## 実装上の注意
+
+- `LCA` は木を葉から順に縮めて重軽分解します。頂点 `v` の部分木は `[tin[v], tin[v] + siz[v])` です。兄弟間の順序は辺の入力順と異なることがあります。
+- `MatrixPower.cpp` の `mat_mul`、`vec_mul`、`mat_pow` は正の `long long` の法を受け取ります。x86-64 では実行時に AVX2 の対応を調べ、法が 2^31 以下で 4 列以上ある場合に利用します。追加のコンパイルオプションは不要です。
+- `FFT.cpp` と `modComb.cpp` は剰余計算に `math/Barrett.cpp` を使います。`Barrett(m).reduce(x)` は正の法 `m` に対する `uint64_t` の剰余を返します。同じ法で繰り返し計算するときは、作成した `Barrett` を使い回せます。

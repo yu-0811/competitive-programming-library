@@ -14,32 +14,37 @@ data:
     - https://judge.yosupo.jp/problem/static_range_frequency
   bundledCode: "#line 1 \"library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_tuple_sort.cpp\"\
     \n// problem: https://judge.yosupo.jp/problem/static_range_frequency\n#line 1\
-    \ \"algorithm_library/cpp-from-py/techniques/TupleSort.cpp\"\n#include <bits/stdc++.h>\n\
-    using namespace std;\n\n// \u5F8C\u308D\u306E\u6210\u5206\u304B\u3089\u5B89\u5B9A\
-    \u30BD\u30FC\u30C8\u3002\u5927\u304D\u306A\u6574\u6570\u5217\u306F 8 \u30D3\u30C3\
-    \u30C8\u305A\u3064\u57FA\u6570\u30BD\u30FC\u30C8\u3059\u308B\u3002\ntemplate <size_t\
-    \ I, class T> void tuple_sort_key(vector<T>& a, int k) {\n    if (I < size_t(k))\
-    \ {\n        using K = tuple_element_t<I, T>;\n        if constexpr (is_integral_v<K>\
-    \ && !is_same_v<K, bool>) {\n            if (a.size() >= 1024) {\n           \
-    \     using U = make_unsigned_t<K>;\n                vector<T> tmp = a;\n    \
-    \            for (int shift = 0; shift < int(sizeof(K) * 8); shift += 8) {\n \
-    \                   auto digit = [&](const T& x) {\n                        U\
-    \ u = get<I>(x);\n                        if constexpr (is_signed_v<K>) u ^= U(1)\
-    \ << (sizeof(K) * 8 - 1);\n                        return (u >> shift) & 255;\n\
-    \                    };\n                    array<size_t, 256> pos{};\n     \
-    \               for (auto& x : a)\n                        ++pos[digit(x)];\n\
-    \                    size_t s = 0;\n                    for (auto& count : pos)\
-    \ {\n                        size_t c = count;\n                        count\
-    \ = s;\n                        s += c;\n                    }\n             \
-    \       for (auto& x : a)\n                        tmp[pos[digit(x)]++] = move(x);\n\
-    \                    a.swap(tmp);\n                }\n                if constexpr\
-    \ (I > 0) tuple_sort_key<I - 1>(a, k);\n                return;\n            }\n\
-    \        }\n        stable_sort(a.begin(), a.end(),\n                    [](const\
-    \ T& x, const T& y) { return get<I>(x) < get<I>(y); });\n    }\n    if constexpr\
-    \ (I > 0) tuple_sort_key<I - 1>(a, k);\n}\ntemplate <class T> vector<T>& tuple_sort(vector<T>&\
-    \ a, int k = tuple_size_v<T>) {\n    assert(1 <= k && k <= int(tuple_size_v<T>));\n\
-    \    tuple_sort_key<tuple_size_v<T> - 1>(a, k);\n    return a;\n}\n#line 3 \"\
-    library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_tuple_sort.cpp\"\
+    \ \"algorithm_library/cpp-from-py/techniques/TupleSort.cpp\"\n\n\n#include <bits/stdc++.h>\n\
+    using namespace std;\n\nnamespace tuple_sort_detail {\n// \u5404\u6841\u306E\u5EA6\
+    \u6570\u306F\u4E26\u3079\u66FF\u3048\u3066\u3082\u5909\u308F\u3089\u306A\u3044\
+    \u30021 \u56DE\u306E\u8D70\u67FB\u3067\u307E\u3068\u3081\u3066\u6570\u3048\u308B\
+    \u3002\ntemplate <size_t I, class T> void radix_sort(vector<T>& a, vector<T>&\
+    \ tmp) {\n    using K = tuple_element_t<I, T>;\n    using U = make_unsigned_t<K>;\n\
+    \    auto key = [](const T& x) -> U {\n        U u = get<I>(x);\n        if constexpr\
+    \ (is_signed_v<K>) u ^= U(1) << (sizeof(K) * 8 - 1);\n        return u;\n    };\n\
+    \    array<array<size_t, 256>, sizeof(K)> hist{};\n    for (const auto& x : a)\
+    \ {\n        U u = key(x);\n        for (size_t j = 0; j < sizeof(K); ++j)\n \
+    \           ++hist[j][(u >> (j * 8)) & 255];\n    }\n    for (size_t j = 0; j\
+    \ < sizeof(K); ++j) {\n        auto& pos = hist[j];\n        auto digit = [&](const\
+    \ T& x) { return (key(x) >> (j * 8)) & 255; };\n        if (pos[digit(a.front())]\
+    \ == a.size()) continue;\n        size_t s = 0;\n        for (auto& count : pos)\
+    \ {\n            size_t c = count;\n            count = s;\n            s += c;\n\
+    \        }\n        if (tmp.empty()) tmp = a;\n        for (auto& x : a) tmp[pos[digit(x)]++]\
+    \ = move(x);\n        a.swap(tmp);\n    }\n}\n\n// \u5F8C\u308D\u306E\u6210\u5206\
+    \u304B\u3089\u5B89\u5B9A\u30BD\u30FC\u30C8\u3002\u5168\u6210\u5206\u3067\u540C\
+    \u3058\u4F5C\u696D\u9818\u57DF\u3092\u4F7F\u3046\u3002\ntemplate <size_t I, class\
+    \ T> void sort_keys(vector<T>& a, int k, vector<T>& tmp) {\n    if (I < size_t(k))\
+    \ {\n        using K = tuple_element_t<I, T>;\n        auto less = [](const T&\
+    \ x, const T& y) { return get<I>(x) < get<I>(y); };\n        if constexpr (is_integral_v<K>\
+    \ && !is_same_v<K, bool>) {\n            if (a.size() >= 1024)\n             \
+    \   radix_sort<I>(a, tmp);\n            else\n                stable_sort(a.begin(),\
+    \ a.end(), less);\n        } else {\n            stable_sort(a.begin(), a.end(),\
+    \ less);\n        }\n    }\n    if constexpr (I > 0) sort_keys<I - 1>(a, k, tmp);\n\
+    }\n}  // namespace tuple_sort_detail\n\ntemplate <size_t I, class T> void tuple_sort_key(vector<T>&\
+    \ a, int k) {\n    vector<T> tmp;\n    tuple_sort_detail::sort_keys<I>(a, k, tmp);\n\
+    }\ntemplate <class T> vector<T>& tuple_sort(vector<T>& a, int k = tuple_size_v<T>)\
+    \ {\n    assert(1 <= k && k <= int(tuple_size_v<T>));\n    tuple_sort_key<tuple_size_v<T>\
+    \ - 1>(a, k);\n    return a;\n}\n\n#line 3 \"library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_tuple_sort.cpp\"\
     \n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n\
     \    int n, q;\n    cin >> n >> q;\n    vector<tuple<int, int, int>> events;\n\
     \    events.reserve(n + 2 * q);\n    for (int i = 0; i < n; i++) {\n        int\
@@ -77,7 +82,7 @@ data:
   isVerificationFile: false
   path: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_tuple_sort.cpp
   requiredBy: []
-  timestamp: '2026-12-23 12:45:38+09:00'
+  timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: library-checker-submitcode/cpp-from-py/data_structure/static_range_frequency_tuple_sort.cpp

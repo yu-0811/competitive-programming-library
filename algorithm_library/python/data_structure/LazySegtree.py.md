@@ -13,61 +13,84 @@ data:
     \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
     \                  ^^^^^^\n  File \"/opt/hostedtoolcache/PyPy/3.11.17/x64/lib/pypy3.11/site-packages/onlinejudge_verify/languages/python.py\"\
     , line 96, in bundle\n    raise NotImplementedError\nNotImplementedError\n"
-  code: "class lazy_segtree:  # \u3059\u3079\u3066 0-index\n    def _push(s, k):\n\
-    \        lz = s.lz\n        f = lz[k]\n        # \u521D\u671F\u72B6\u614B\u30FB\
-    \u4F1D\u64AD\u6E08\u307F\u306E\u30BF\u30B0\u306F\u4F55\u3082\u3057\u306A\u3044\
-    \n        if f is s.ide:\n            return\n        d, mp, comp = s.d, s.mp,\
-    \ s.comp\n        c = 2 * k\n        d[c] = mp(f, d[c])\n        d[c + 1] = mp(f,\
-    \ d[c + 1])\n        if c < s.z:\n            lz[c] = comp(f, lz[c])\n       \
-    \     lz[c + 1] = comp(f, lz[c + 1])\n        lz[k] = s.ide\n\n    def __init__(s,\
-    \ v, op, e, mp, comp, ide):\n        s.n = len(v)\n        s.log = (s.n - 1).bit_length()\n\
-    \        z = s.z = 1 << s.log\n        d = s.d = [e] * (2 * z)\n        s.lz =\
-    \ [ide] * z\n        s.e = e\n        s.op = op\n        s.mp = mp\n        s.comp\
-    \ = comp\n        s.ide = ide\n        d[z : z + s.n] = v\n        for i in range(z\
-    \ - 1, 0, -1):\n            d[i] = op(d[2 * i], d[2 * i + 1])\n\n    # \u533A\u9593\
+  code: "class _LazyColumns:\n    # PyPy \u3067\u306F\u6574\u6570\u5217\u3092\u6210\
+    \u5206\u5225\u306B\u6301\u3064\u3068\u3001\u9577\u5BFF\u547D\u306E\u30BF\u30D7\
+    \u30EB\u3092\u5927\u91CF\u306B\u4FDD\u6301\u305B\u305A\u306B\u6E08\u3080\u3002\
+    \n    def __init__(s, n, e):\n        s.a, s.b = [e[0]] * n, [e[1]] * n\n    \
+    \    s.c = [e[2]] * n if len(e) == 3 else None\n        s.rows = None\n\n    def\
+    \ __getitem__(s, i):\n        if s.rows is not None:\n            return s.rows[i]\n\
+    \        if s.c is None:\n            return s.a[i], s.b[i]\n        return s.a[i],\
+    \ s.b[i], s.c[i]\n\n    def __setitem__(s, i, x):\n        if s.rows is not None:\n\
+    \            s.rows[i] = x\n        elif s.c is None and type(x) is tuple and\
+    \ len(x) == 2:\n            s.a[i], s.b[i] = x\n        elif s.c is not None and\
+    \ type(x) is tuple and len(x) == 3:\n            s.a[i], s.b[i], s.c[i] = x\n\
+    \        else:\n            # \u5024\u304C\u5358\u4F4D\u5143\u3068\u7570\u306A\
+    \u308B\u578B\u30FB\u6210\u5206\u6570\u306A\u3089\u901A\u5E38\u306E\u30EA\u30B9\
+    \u30C8\u306B\u623B\u3059\u3002\n            s.rows = [s[j] for j in range(len(s.a))]\n\
+    \            s.a = s.b = s.c = None\n            s.rows[i] = x\n\n\ndef _lazy_storage(n,\
+    \ e):\n    if type(e) is tuple and len(e) in (2, 3) and all(type(x) is int for\
+    \ x in e):\n        return _LazyColumns(n, e)\n    return [e] * n\n\n\nclass lazy_segtree:\
+    \  # \u3059\u3079\u3066 0-index\n    def _all_apply(s, k, f):\n        s.d[k]\
+    \ = s.mp(f, s.d[k])\n        if k >= s.z:\n            return\n        if s.pend\
+    \ is None:\n            s.lz[k] = s.comp(f, s.lz[k])\n        else:\n        \
+    \    # \u672A\u4F1D\u64AD\u306E\u64CD\u4F5C\u304C\u306A\u3051\u308C\u3070\u5408\
+    \u6210\u3092\u7701\u7565\u3067\u304D\u308B\u3002\n            s.lz[k] = s.comp(f,\
+    \ s.lz[k]) if s.pend[k] else f\n            s.pend[k] = 1\n\n    def _push(s,\
+    \ k):\n        lz, pend = s.lz, s.pend\n        if pend is None:\n           \
+    \ f = lz[k]\n            if f is s.ide:\n                return\n            lz[k]\
+    \ = s.ide\n        else:\n            if not pend[k]:\n                return\n\
+    \            f = lz[k]\n            pend[k] = 0\n        s._all_apply(k << 1,\
+    \ f)\n        s._all_apply((k << 1) | 1, f)\n\n    def __init__(s, v, op, e, mp,\
+    \ comp, ide):\n        s.n = len(v)\n        s.log = (s.n - 1).bit_length()\n\
+    \        z = s.z = 1 << s.log\n        d = s.d = _lazy_storage(2 * z, e)\n   \
+    \     s.lz = _lazy_storage(z, ide)\n        # \u5217\u3054\u3068\u306B\u6301\u3064\
+    \u5834\u5408\u306F\u53D6\u5F97\u6642\u306B\u30BF\u30D7\u30EB\u3092\u4F5C\u308A\
+    \u76F4\u3059\u306E\u3067\u3001\u5358\u4F4D\u5143\u3068\u306E is \u6BD4\u8F03\u306F\
+    \u4F7F\u3048\u306A\u3044\u3002\n        s.pend = bytearray(z) if isinstance(s.lz,\
+    \ _LazyColumns) else None\n        s.e = e\n        s.op = op\n        s.mp =\
+    \ mp\n        s.comp = comp\n        s.ide = ide\n        for i, x in enumerate(v,\
+    \ z):\n            d[i] = x\n        for i in range(z - 1, 0, -1):\n         \
+    \   d[i] = op(d[2 * i], d[2 * i + 1])\n\n    def _push_bounds(s, l, r):\n    \
+    \    push = s._push\n        # \u5883\u754C\u304C\u63C3\u308F\u305A\u3001\u4F1D\
+    \u64AD\u30FB\u518D\u8A08\u7B97\u304C\u5FC5\u8981\u306B\u306A\u308B\u6700\u521D\
+    \u306E\u6BB5\n        left = (l & -l).bit_length()\n        right = (r & -r).bit_length()\n\
+    \        # \u5171\u901A\u306E\u7956\u5148\u306F\u53F3\u7AEF\u306E\u7D4C\u8DEF\u3067\
+    \u4E00\u5EA6\u3060\u3051\u51E6\u7406\u3059\u308B\u3002\n        split = min(s.log\
+    \ + 1, (l ^ r).bit_length())\n        for i in range(s.log, right - 1, -1):\n\
+    \            push(r >> i)\n        for i in range(split - 1, left - 1, -1):\n\
+    \            push(l >> i)\n        return left, right, split\n\n    # \u533A\u9593\
     \ [l,r) \u306E\u6F14\u7B97\u7D50\u679C\u3092\u8FD4\u3059\n    def prod(s, l, r):\n\
-    \        assert 0 <= l <= r <= s.n\n        d, op, push = s.d, s.op, s._push\n\
-    \        l += s.z\n        r += s.z\n        # \u5883\u754C\u304C\u63C3\u308F\u305A\
-    \u3001\u4F1D\u64AD\u30FB\u518D\u8A08\u7B97\u304C\u5FC5\u8981\u306B\u306A\u308B\
-    \u6700\u521D\u306E\u6BB5\n        left = (l & -l).bit_length()\n        right\
-    \ = (r & -r).bit_length()\n        for i in range(s.log, 0, -1):\n           \
-    \ if i >= left:\n                push(l >> i)\n            if i >= right:\n  \
-    \              push(r >> i)\n        sml = smr = s.e\n        while l < r:\n \
-    \           if l & 1:\n                sml = op(sml, d[l])\n                l\
-    \ += 1\n            if r & 1:\n                smr = op(d[r - 1], smr)\n     \
-    \       l >>= 1\n            r >>= 1\n        return op(sml, smr)\n\n    # \u533A\
-    \u9593\u64CD\u4F5C\n    # f \u306F mp \u306B\u4E0E\u3048\u308B\u5F15\u6570\u306E\
-    \ f\n    def apply(s, l, r, f):\n        assert 0 <= l <= r <= s.n\n        if\
-    \ l == r:\n            return\n        d, lz = s.d, s.lz\n        op, mp, comp\
-    \ = s.op, s.mp, s.comp\n        push, z = s._push, s.z\n        l += z\n     \
-    \   r += z\n        # \u5883\u754C\u304C\u63C3\u308F\u305A\u3001\u4F1D\u64AD\u30FB\
-    \u518D\u8A08\u7B97\u304C\u5FC5\u8981\u306B\u306A\u308B\u6700\u521D\u306E\u6BB5\
-    \n        left = (l & -l).bit_length()\n        right = (r & -r).bit_length()\n\
-    \        for i in range(s.log, 0, -1):\n            if i >= left:\n          \
-    \      push(l >> i)\n            if i >= right:\n                push(r >> i)\n\
-    \        l2, r2 = l, r\n        while l < r:\n            if l & 1:\n        \
-    \        d[l] = mp(f, d[l])\n                if l < z:\n                    lz[l]\
-    \ = comp(f, lz[l])\n                l += 1\n            if r & 1:\n          \
-    \      r -= 1\n                d[r] = mp(f, d[r])\n                if r < z:\n\
-    \                    lz[r] = comp(f, lz[r])\n            l >>= 1\n           \
-    \ r >>= 1\n        for i in range(1, s.log + 1):\n            if i >= left:\n\
-    \                k = l2 >> i\n                d[k] = op(d[2 * k], d[2 * k + 1])\n\
-    \            if i >= right:\n                k = r2 >> i\n                d[k]\
-    \ = op(d[2 * k], d[2 * k + 1])\n\n    # option: \u4E00\u70B9\u66F4\u65B0\n   \
-    \ def set(s, p, x):\n        assert 0 <= p < s.n\n        d, op, push = s.d, s.op,\
-    \ s._push\n        p += s.z\n        for i in range(s.log, 0, -1):\n         \
-    \   push(p >> i)\n        d[p] = x\n        p >>= 1\n        while p:\n      \
-    \      d[p] = op(d[2 * p], d[2 * p + 1])\n            p >>= 1\n\n    # option:\
-    \ d[p] \u3092\u53D6\u5F97\u3059\u308B\n    def get(s, p):\n        assert 0 <=\
-    \ p < s.n\n        push = s._push\n        p += s.z\n        for i in range(s.log,\
-    \ 0, -1):\n            push(p >> i)\n        return s.d[p]\n\n    # option: \u4E00\
-    \u70B9\u306B\u5BFE\u3057\u3066\u64CD\u4F5C\u3059\u308B\n    def apply_point(s,\
-    \ p, f):\n        assert 0 <= p < s.n\n        d, op, push = s.d, s.op, s._push\n\
-    \        p += s.z\n        for i in range(s.log, 0, -1):\n            push(p >>\
-    \ i)\n        d[p] = s.mp(f, d[p])\n        p >>= 1\n        while p:\n      \
-    \      d[p] = op(d[2 * p], d[2 * p + 1])\n            p >>= 1\n    \n    # option:\
-    \ \u5168\u533A\u9593\u306E\u6F14\u7B97\u7D50\u679C\u3092\u8FD4\u3059\n    def\
-    \ all_prod(s):\n        return s.d[1]\n\n    # option: check(operate(data[l],data[l+1],...,data[r-1]))\
+    \        assert 0 <= l <= r <= s.n\n        if l == r:\n            return s.e\n\
+    \        if l == 0 and r == s.n:\n            return s.d[1]\n        d, op = s.d,\
+    \ s.op\n        l += s.z\n        r += s.z\n        s._push_bounds(l, r)\n   \
+    \     sml = smr = s.e\n        while l < r:\n            if l & 1:\n         \
+    \       sml = op(sml, d[l])\n                l += 1\n            if r & 1:\n \
+    \               smr = op(d[r - 1], smr)\n            l >>= 1\n            r >>=\
+    \ 1\n        return op(sml, smr)\n\n    # \u533A\u9593\u64CD\u4F5C\n    # f \u306F\
+    \ mp \u306B\u4E0E\u3048\u308B\u5F15\u6570\u306E f\n    def apply(s, l, r, f):\n\
+    \        assert 0 <= l <= r <= s.n\n        if l == r:\n            return\n \
+    \       d, op, z = s.d, s.op, s.z\n        l += z\n        r += z\n        left,\
+    \ right, split = s._push_bounds(l, r)\n        l2, r2 = l, r\n        while l\
+    \ < r:\n            if l & 1:\n                s._all_apply(l, f)\n          \
+    \      l += 1\n            if r & 1:\n                r -= 1\n               \
+    \ s._all_apply(r, f)\n            l >>= 1\n            r >>= 1\n        for i\
+    \ in range(left, split):\n            k = l2 >> i\n            d[k] = op(d[2 *\
+    \ k], d[2 * k + 1])\n        for i in range(right, s.log + 1):\n            k\
+    \ = r2 >> i\n            d[k] = op(d[2 * k], d[2 * k + 1])\n\n    # option: \u4E00\
+    \u70B9\u66F4\u65B0\n    def set(s, p, x):\n        assert 0 <= p < s.n\n     \
+    \   d, op, push = s.d, s.op, s._push\n        p += s.z\n        for i in range(s.log,\
+    \ 0, -1):\n            push(p >> i)\n        d[p] = x\n        p >>= 1\n     \
+    \   while p:\n            d[p] = op(d[2 * p], d[2 * p + 1])\n            p >>=\
+    \ 1\n\n    # option: d[p] \u3092\u53D6\u5F97\u3059\u308B\n    def get(s, p):\n\
+    \        assert 0 <= p < s.n\n        push = s._push\n        p += s.z\n     \
+    \   for i in range(s.log, 0, -1):\n            push(p >> i)\n        return s.d[p]\n\
+    \n    # option: \u4E00\u70B9\u306B\u5BFE\u3057\u3066\u64CD\u4F5C\u3059\u308B\n\
+    \    def apply_point(s, p, f):\n        assert 0 <= p < s.n\n        d, op, push\
+    \ = s.d, s.op, s._push\n        p += s.z\n        for i in range(s.log, 0, -1):\n\
+    \            push(p >> i)\n        d[p] = s.mp(f, d[p])\n        p >>= 1\n   \
+    \     while p:\n            d[p] = op(d[2 * p], d[2 * p + 1])\n            p >>=\
+    \ 1\n    \n    # option: \u5168\u533A\u9593\u306E\u6F14\u7B97\u7D50\u679C\u3092\
+    \u8FD4\u3059\n    def all_prod(s):\n        return s.d[1]\n\n    # option: check(operate(data[l],data[l+1],...,data[r-1]))\
     \ = True\n    # \u3092\u6E80\u305F\u3059\u6700\u5927\u306E r \u3092\u8FD4\u3059\
     \n    def max_right(s, l, check):\n        assert 0 <= l <= s.n\n        assert\
     \ check(s.e)\n        if l == s.n:\n            return s.n\n        d, op, push\
@@ -111,7 +134,7 @@ data:
   isVerificationFile: false
   path: algorithm_library/python/data_structure/LazySegtree.py
   requiredBy: []
-  timestamp: '2026-11-18 22:17:14+09:00'
+  timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/python/data_structure/LazySegtree.py
