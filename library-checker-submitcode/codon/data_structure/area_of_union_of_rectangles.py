@@ -1,7 +1,6 @@
 # problem: https://judge.yosupo.jp/problem/area_of_union_of_rectangles
 # include: algorithm_library/codon/data_structure/LazySegtree.py
 # include: algorithm_library/codon/techniques/TupleSort.py
-from bisect import bisect_left
 
 
 def combine(left: tuple[int, int], right: tuple[int, int]) -> tuple[int, int]:
@@ -22,24 +21,23 @@ def composition(f: int, g: int) -> int:
 
 def main():
     n = ii()
-    rects: list[tuple[int, int, int, int]] = []
-    ys: list[int] = []
+    xs = List[tuple[int, int]](n)
+    ys = List[int](2 * n)
     for _ in range(n):
         r = ms()
-        rects.append((r[0], r[1], r[2], r[3]))
+        xs.append((r[0], r[2]))
         ys.append(r[1])
         ys.append(r[3])
 
-    ys = sorted(set(ys))
+    ranks, ys = radix_compression(ys)
     m = len(ys) - 1
     if m <= 0:
         sys.stdout.write("0\n")
         return
 
-    events: list[tuple[int, int, int, int]] = []
-    for l, d, r, u in rects:
-        di = bisect_left(ys, d)
-        ui = bisect_left(ys, u)
+    events = List[tuple[int, int, int, int]](2 * n)
+    for i, (l, r) in enumerate(xs):
+        di, ui = ranks[2 * i], ranks[2 * i + 1]
         events.append((l, 1, di, ui))
         events.append((r, -1, di, ui))
 
@@ -52,7 +50,7 @@ def main():
     first = True
     for x, delta, di, ui in tuple_sort(events, 1):
         if not first and x > prev_x:
-            mn, cnt = tree.prod(0, m)
+            mn, cnt = tree.all_prod()
             covered = total_y - (cnt if mn == 0 else 0)
             ans += covered * (x - prev_x)
         first = False

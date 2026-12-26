@@ -51,6 +51,29 @@ def _tuple_sort_radix(
     return p, q
 
 
+def radix_compression(a: list[int]) -> tuple[list[int], list[int]]:
+    """整数列を座標圧縮し、0 始まりの順位と復元用の昇順の値を返す。
+
+    ranks, values = radix_compression(a) とすると values[ranks[i]] == a[i]。
+    64 bit 整数に対し時間・空間ともに O(n)。
+    """
+    n = len(a)
+    if not n:
+        return [], []
+    # 符号ビットを反転し、符号なしの大小関係を元の整数の順序に合わせる。
+    sign = u64(1) << u64(63)
+    keys = [u64(x) ^ sign for x in a]
+    # ソートの作業配列をそのまま順位の格納先に使う。
+    order, ranks = _tuple_sort_radix(list(range(n)), [0] * n, keys)
+    values = List[int](n)
+    for i in order:
+        x = a[i]
+        if not values or values[-1] != x:
+            values.append(x)
+        ranks[i] = len(values) - 1
+    return ranks, values
+
+
 def _tuple_sort_merge(
     p: list[int], q: list[int], a, col: Static[int]
 ) -> tuple[list[int], list[int]]:
