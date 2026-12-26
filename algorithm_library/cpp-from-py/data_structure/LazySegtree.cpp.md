@@ -209,12 +209,12 @@ data:
   path: algorithm_library/cpp-from-py/data_structure/LazySegtree.cpp
   requiredBy:
   - algorithm_library/cpp-from-py/data_structure/TupleLazySegtree.cpp
-  - library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum.cpp
-  - library-checker-submitcode/cpp-from-py/data_structure/area_of_union_of_rectangles.cpp
   - library-checker-submitcode/cpp-from-py/data_structure/range_add_range_min.cpp
+  - library-checker-submitcode/cpp-from-py/data_structure/area_of_union_of_rectangles.cpp
   - library-checker-submitcode/cpp-from-py/data_structure/range_affine_point_get.cpp
-  - library-checker-submitcode/cpp-from-py/data_structure/range_set_range_composite.cpp
   - library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum_tuple.cpp
+  - library-checker-submitcode/cpp-from-py/data_structure/range_affine_range_sum.cpp
+  - library-checker-submitcode/cpp-from-py/data_structure/range_set_range_composite.cpp
   timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

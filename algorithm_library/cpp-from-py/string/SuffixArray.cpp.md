@@ -130,9 +130,9 @@ data:
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/string/SuffixArray.cpp
   requiredBy:
-  - library-checker-submitcode/cpp-from-py/string/number_of_substrings.cpp
   - library-checker-submitcode/cpp-from-py/string/suffixarray.cpp
   - library-checker-submitcode/cpp-from-py/string/longest_common_substring.cpp
+  - library-checker-submitcode/cpp-from-py/string/number_of_substrings.cpp
   timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

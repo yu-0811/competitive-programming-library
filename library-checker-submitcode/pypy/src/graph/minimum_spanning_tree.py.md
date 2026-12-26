@@ -21,13 +21,13 @@ data:
     \ edges.append((c, u, v, i))\n\n    uf = UnionFind(n)\n    total = 0\n    chosen\
     \ = []\n    for c, u, v, idx in tuple_sort(edges, 1):\n        if not uf.isSame(u,\
     \ v):\n            uf.union(u, v)\n            total += c\n            chosen.append(idx)\n\
-    \            if len(chosen) == n - 1:\n                break\n\n    print(total)\n\
+    \            if uf.group_count() == 1:\n                break\n\n    print(total)\n\
     \    print(*chosen)\n\n\nif __name__ == \"__main__\":\n    main()\n"
   dependsOn: []
   isVerificationFile: false
   path: library-checker-submitcode/pypy/src/graph/minimum_spanning_tree.py
   requiredBy: []
-  timestamp: '2026-12-23 15:38:29+09:00'
+  timestamp: '2026-12-26 10:29:02+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: library-checker-submitcode/pypy/src/graph/minimum_spanning_tree.py

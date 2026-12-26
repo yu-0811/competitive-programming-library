@@ -130,8 +130,8 @@ data:
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/math/line_int.cpp
   requiredBy:
-  - algorithm_library/cpp-from-py/math/circle_int.cpp
   - algorithm_library/cpp-from-py/math/Polygon_int.cpp
+  - algorithm_library/cpp-from-py/math/circle_int.cpp
   timestamp: '2026-12-23 12:45:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

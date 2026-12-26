@@ -74,9 +74,9 @@ data:
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/techniques/Compression.cpp
   requiredBy:
-  - library-checker-submitcode/cpp-from-py/techniques/static_range_mode_query.cpp
   - library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
   - library-checker-submitcode/cpp-from-py/techniques/longest_increasing_subsequence.cpp
+  - library-checker-submitcode/cpp-from-py/techniques/static_range_mode_query.cpp
   timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

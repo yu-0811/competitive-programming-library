@@ -218,8 +218,8 @@ data:
   - algorithm_library/cpp-from-py/data_structure/SortedSet.cpp
   - library-checker-submitcode/cpp-from-py/data_structure/point_set_range_frequency.cpp
   - library-checker-submitcode/cpp-from-py/data_structure/ordered_set.cpp
-  - library-checker-submitcode/cpp-from-py/data_structure/ordered_set_multiset.cpp
   - library-checker-submitcode/cpp-from-py/data_structure/double_ended_priority_queue_multiset.cpp
+  - library-checker-submitcode/cpp-from-py/data_structure/ordered_set_multiset.cpp
   - library-checker-submitcode/cpp-from-py/data_structure/majority_voting.cpp
   timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS

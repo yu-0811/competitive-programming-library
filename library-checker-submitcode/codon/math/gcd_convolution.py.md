@@ -16,19 +16,16 @@ data:
     , line 96, in bundle\n    raise NotImplementedError\nNotImplementedError\n"
   code: "# problem: https://judge.yosupo.jp/problem/gcd_convolution\n# include: algorithm_library/codon/math/PIE.py\n\
     \n\ndef main():\n    n = ii()\n    a = [0] + ms()\n    b = [0] + ms()\n    sieve\
-    \ = PIE(n)\n    c = [0] * (n + 1)\n    for d in range(1, n + 1):\n        sa =\
-    \ 0\n        sb = 0\n        for j in range(d, n + 1, d):\n            sa += a[j]\n\
-    \            sb += b[j]\n        c[d] = (sa % mod) * (sb % mod) % mod\n    ans\
-    \ = [0] * (n + 1)\n    for i in range(1, n + 1):\n        ci = c[i]\n        for\
-    \ d in sieve.divisors(i):\n            ans[d] += sieve.mebius[i // d] * ci\n \
-    \   sys.stdout.write(\n        \" \".join(str((ans[i] % mod + mod) % mod) for\
-    \ i in range(1, n + 1)) + \"\\n\"\n    )\n\n\nif __name__ == \"__main__\":\n \
-    \   main()\n"
+    \ = PIE(n)\n    sieve.multiple_zeta(a)\n    sieve.multiple_zeta(b)\n    for i\
+    \ in range(1, n + 1):\n        a[i] = (a[i] % mod) * (b[i] % mod) % mod\n    sieve.multiple_mobius(a)\n\
+    \    sys.stdout.write(\n        \" \".join(str((a[i] % mod + mod) % mod) for i\
+    \ in range(1, n + 1)) + \"\\n\"\n    )\n\n\nif __name__ == \"__main__\":\n   \
+    \ main()\n"
   dependsOn: []
   isVerificationFile: false
   path: library-checker-submitcode/codon/math/gcd_convolution.py
   requiredBy: []
-  timestamp: '2026-12-23 12:45:38+09:00'
+  timestamp: '2026-12-26 10:05:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: library-checker-submitcode/codon/math/gcd_convolution.py

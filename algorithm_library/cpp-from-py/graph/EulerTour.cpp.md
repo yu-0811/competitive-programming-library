@@ -214,8 +214,8 @@ data:
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/graph/EulerTour.cpp
   requiredBy:
-  - library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
   - library-checker-submitcode/cpp-from-py/graph/lca_euler_tour.cpp
+  - library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
   timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

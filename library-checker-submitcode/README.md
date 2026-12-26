@@ -67,7 +67,7 @@ if __name__ == "__main__":
 
 ## 追加済みの提出コード
 
-43 個のライブラリを、55 問・72 本の提出コードで確認できます。
+43 個のライブラリを、56 問・76 本の提出コードで確認できます。
 同じ問題に複数の実装を用意しているものもあります。
 
 | ライブラリ | 提出コード | Library Checker 問題 |
@@ -81,6 +81,10 @@ if __name__ == "__main__":
 | `graph/EulerTour.py` | [pypy/graph/lca_euler_tour.test.py](pypy/graph/lca_euler_tour.test.py) | [Lowest Common Ancestor](https://judge.yosupo.jp/problem/lca) |
 | `graph/EulerTour.py` | [pypy/graph/vertex_add_path_sum_euler_tour.test.py](pypy/graph/vertex_add_path_sum_euler_tour.test.py) | [Vertex Add Path Sum](https://judge.yosupo.jp/problem/vertex_add_path_sum) |
 | `graph/LCA.py` + `techniques/Doubling.py` | [pypy/graph/jump_on_tree.test.py](pypy/graph/jump_on_tree.test.py) | [Jump on Tree](https://judge.yosupo.jp/problem/jump_on_tree) |
+| `graph/LCA.py`（`jump`、`kth_ancestor`） | [pypy/graph/jump_on_tree_hld.test.py](pypy/graph/jump_on_tree_hld.test.py) | [Jump on Tree](https://judge.yosupo.jp/problem/jump_on_tree) |
+| `graph/LCA.py`（`subtree_range`） + `data_structure/BIT.py` | [pypy/graph/vertex_add_subtree_sum_hld.test.py](pypy/graph/vertex_add_subtree_sum_hld.test.py) | [Vertex Add Subtree Sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) |
+| `graph/LCA.py`（`path_segments`） + `data_structure/BIT.py` | [pypy/graph/vertex_add_path_sum_hld.test.py](pypy/graph/vertex_add_path_sum_hld.test.py) | [Vertex Add Path Sum](https://judge.yosupo.jp/problem/vertex_add_path_sum) |
+| `graph/LCA.py`（`path_segments`、`directed=True`） + `data_structure/Segtree.py` | [pypy/graph/vertex_set_path_composite.test.py](pypy/graph/vertex_set_path_composite.test.py) | [Vertex Set Path Composite](https://judge.yosupo.jp/problem/vertex_set_path_composite) |
 | `graph/VertexAddSubtreeSum.py` | [pypy/graph/vertex_add_subtree_sum.test.py](pypy/graph/vertex_add_subtree_sum.test.py) | [Vertex Add Subtree Sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) |
 | `graph/EulerTourOrder.py` + `data_structure/BIT.py` | [pypy/graph/vertex_add_subtree_sum_euler_tour.test.py](pypy/graph/vertex_add_subtree_sum_euler_tour.test.py) | [Vertex Add Subtree Sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) |
 | `graph/Rerooting.py` | [pypy/graph/tree_path_composite_sum.test.py](pypy/graph/tree_path_composite_sum.test.py) | [Tree Path Composite Sum](https://judge.yosupo.jp/problem/tree_path_composite_sum) |

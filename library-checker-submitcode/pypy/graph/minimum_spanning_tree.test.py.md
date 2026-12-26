@@ -28,63 +28,64 @@ data:
     \ instead.\n\n# problem: https://judge.yosupo.jp/problem/minimum_spanning_tree\n\
     # BEGIN LIBRARY: algorithm_library/python/graph/UnionFind.py\nfrom collections\
     \ import defaultdict\n\n\nclass UnionFind:\n    def __init__(s, n):\n        s.n\
-    \ = n\n        # \u5404\u9802\u70B9\u306E\u89AA(1\u500B\u4E0A\u306E\u8981\u7D20\
-    )\u3092\u8A18\u5165\n        # \u305D\u306E\u9802\u70B9\u304C\u6839\u306A\u3089\
-    \ -1 \u4EE5\u4E0B\u306E\u5024\n        # p*-1 \u304C\u305D\u306E\u6728\u306E\u30B5\
-    \u30A4\u30BA(\u8981\u7D20\u6570)\n        s.p = [-1] * n\n\n    # \u9802\u70B9\
-    x\u306E\u6839\u3092\u8FD4\u3059\u95A2\u6570 O(\u03B1(N))  \n    # \u7D4C\u8DEF\
-    \u5727\u7E2E\u3067 x \u304B\u3089\u6839\u307E\u3067\u306B\u901A\u308B\u9802\u70B9\
-    \u3092\u3059\u3079\u3066\u6839\u306B\u3064\u306A\u304E\u306A\u304A\u3059\n   \
-    \ def root(s, x):\n        p = s.p\n        r = x\n        while p[r] >= 0:\n\
-    \            r = p[r]\n        while x != r:\n            p[x], x = r, p[x]\n\
-    \        return r\n\n    # \u30DE\u30FC\u30B8\u5F8C\u306E\u6839\u3092\u8FD4\u3059\
-    \ O(\u03B1(N))\n    def union(s, x, y):\n        x = s.root(x)\n        y = s.root(y)\n\
-    \        if x == y:\n            return x  \n        # x,y \u306F\u6839\u3067\u3042\
-    \u308A\u3001p \u306E\u5024*-1 \u304C\u305D\u306E\u6728\u306E\u30B5\u30A4\u30BA\
-    (\u8981\u7D20\u6570)\n        # \u30B5\u30A4\u30BA\u304C\u5C0F\u3055\u3044\u65B9\
-    \u306B\u3064\u306A\u3052\u308B (union by size)\n        if s.p[x] > s.p[y]:\n\
-    \            x, y = y, x  # x \u304C\u5C0F\u3055\u3044\u65B9\u306B\u306A\u308B\
-    \u3088\u3046\u306B\u3059\u308B\n        s.p[x] += s.p[y]  # \u30B5\u30A4\u30BA\
-    \u3092\u66F4\u65B0\n        s.p[y] = x\n        return x\n\n    # \u8981\u7D20\
-    x\u304C\u5C5E\u3059\u308B\u30B0\u30EB\u30FC\u30D7\u306E\u8981\u7D20\u6570\u3092\
-    \u8FD4\u3059 O(\u03B1(N))\n    def size(s, x):\n        return -s.p[s.root(x)]\n\
-    \n    # x,y\u304C\u540C\u3058\u30B0\u30EB\u30FC\u30D7\u304B(\u9023\u7D50\u304B\
-    )\u3092\u8FD4\u3059\u95A2\u6570 O(\u03B1(N))\n    def isSame(s, x, y):\n     \
-    \   return s.root(x) == s.root(y)\n\n    # x\u304C\u5C5E\u3059\u308B\u30B0\u30EB\
-    \u30FC\u30D7\u306E\u8981\u7D20\u3092\u30EA\u30B9\u30C8\u3067\u8FD4\u3059 O(N)\n\
-    \    def members(s, x):\n        root = s.root(x)\n        return [i for i in\
-    \ range(s.n) if s.root(i) == root]\n\n    # \u3059\u3079\u3066\u306E\u6839\u306E\
-    \u8981\u7D20\u3092\u30EA\u30B9\u30C8\u3067\u8FD4\u3059 O(N)\n    def roots(s):\n\
-    \        return [i for i, x in enumerate(s.p) if x < 0]\n\n    # \u30B0\u30EB\u30FC\
-    \u30D7\u306E\u6570\u3092\u8FD4\u3059 O(N)\n    def group_count(s):\n        return\
-    \ len(s.roots())\n\n    # \u3059\u3079\u3066\u306E\u30B0\u30EB\u30FC\u30D7\u3092\
-    \u30EA\u30B9\u30C8\u3067\u8FD4\u3059 O(N)\n    def all_group_members(s):\n   \
-    \     group_members = defaultdict(list)\n        for i in range(s.n):\n      \
-    \      root = s.root(i)\n            group_members[root].append(i)\n        return\
-    \ list(group_members.values())\n# END LIBRARY\n# BEGIN LIBRARY: algorithm_library/python/techniques/TupleSort.py\n\
-    from operator import itemgetter\n\n\ndef tuple_sort(a, k=None):\n    \"\"\"\u540C\
-    \u3058\u9577\u3055\u306E2\u30FB3\u8981\u7D20\u30BF\u30D7\u30EB\u3092\u5148\u982D\
-    \ k \u6210\u5206\u306E\u8F9E\u66F8\u9806\u3067\u5B89\u5B9A\u30BD\u30FC\u30C8\u3057\
-    \u3001a \u81EA\u8EAB\u3092\u8FD4\u3059\u3002\n    k \u7701\u7565\u6642\u306F\u5168\
-    \u6210\u5206\u3002\u6574\u6570\u30AD\u30FC\u306F PyPy \u5411\u3051\u306E\u57FA\
-    \u6570\u30BD\u30FC\u30C8\u3067\u51E6\u7406\u3059\u308B\u3002\n    \"\"\"\n   \
-    \ n = len(a)\n    if not n:\n        return a\n    m = len(a[0])\n    if k is\
-    \ None:\n        k = m\n    if not 1 <= k <= m:\n        raise ValueError(\"k\
-    \ must be between 1 and the tuple length\")\n\n    def builtin_sort():\n     \
-    \   if k == m:\n            a.sort()\n        else:\n            a.sort(key=itemgetter(*range(k)))\n\
-    \        return a\n\n    if n < 1024:\n        return builtin_sort()\n\n    #\
-    \ \u4E0B\u4F4D s \u30D3\u30C3\u30C8\u306B\u5143\u306E\u6DFB\u5B57\u3001\u6B8B\u308A\
-    \u306B\u30AD\u30FC\u306E\u4E00\u90E8\u3092\u5165\u308C\u3066\u7B26\u53F7\u4ED8\
-    \u304D64\u30D3\u30C3\u30C8\u306B\u53CE\u3081\u308B\u3002\n    s = (n - 1).bit_length()\n\
-    \    mask = (1 << s) - 1\n    width = 63 - s\n    p, q = list(range(n)), [0] *\
-    \ n\n    for j in range(k - 1, -1, -1):\n        v = [t[j] for t in a]\n     \
-    \   lo = hi = v[0]\n        for x in v:\n            if type(x) is not int:\n\
-    \                return builtin_sort()\n            lo = min(lo, x)\n        \
-    \    hi = max(hi, x)\n\n        # \u6700\u5C0F\u5024\u3092\u5F15\u3044\u3066\u8CA0\
-    \u6570\u306B\u3082\u5BFE\u5FDC\u3002\u5E83\u3044\u30AD\u30FC\u306F\u4E0B\u4F4D\
-    \u304B\u3089 width \u30D3\u30C3\u30C8\u305A\u3064\u51E6\u7406\u3059\u308B\u3002\
-    \n        bits = (hi - lo).bit_length()\n        for off in range(0, bits, width):\n\
-    \            size = min(width, bits - off)\n            part = (1 << size) - 1\n\
+    \ = n\n        s._count = n\n        # \u5404\u9802\u70B9\u306E\u89AA(1\u500B\u4E0A\
+    \u306E\u8981\u7D20)\u3092\u8A18\u5165\n        # \u305D\u306E\u9802\u70B9\u304C\
+    \u6839\u306A\u3089 -1 \u4EE5\u4E0B\u306E\u5024\n        # p*-1 \u304C\u305D\u306E\
+    \u6728\u306E\u30B5\u30A4\u30BA(\u8981\u7D20\u6570)\n        s.p = [-1] * n\n\n\
+    \    # \u9802\u70B9x\u306E\u6839\u3092\u8FD4\u3059\u95A2\u6570 O(\u03B1(N))  \n\
+    \    # \u7D4C\u8DEF\u5727\u7E2E\u3067 x \u304B\u3089\u6839\u307E\u3067\u306B\u901A\
+    \u308B\u9802\u70B9\u3092\u3059\u3079\u3066\u6839\u306B\u3064\u306A\u304E\u306A\
+    \u304A\u3059\n    def root(s, x):\n        p = s.p\n        r = x\n        while\
+    \ p[r] >= 0:\n            r = p[r]\n        while x != r:\n            p[x], x\
+    \ = r, p[x]\n        return r\n\n    # \u30DE\u30FC\u30B8\u5F8C\u306E\u6839\u3092\
+    \u8FD4\u3059 O(\u03B1(N))\n    def union(s, x, y):\n        x = s.root(x)\n  \
+    \      y = s.root(y)\n        if x == y:\n            return x  \n        # x,y\
+    \ \u306F\u6839\u3067\u3042\u308A\u3001p \u306E\u5024*-1 \u304C\u305D\u306E\u6728\
+    \u306E\u30B5\u30A4\u30BA(\u8981\u7D20\u6570)\n        # \u30B5\u30A4\u30BA\u304C\
+    \u5C0F\u3055\u3044\u65B9\u306B\u3064\u306A\u3052\u308B (union by size)\n     \
+    \   if s.p[x] > s.p[y]:\n            x, y = y, x  # x \u304C\u5C0F\u3055\u3044\
+    \u65B9\u306B\u306A\u308B\u3088\u3046\u306B\u3059\u308B\n        s.p[x] += s.p[y]\
+    \  # \u30B5\u30A4\u30BA\u3092\u66F4\u65B0\n        s.p[y] = x\n        s._count\
+    \ -= 1\n        return x\n\n    # \u8981\u7D20x\u304C\u5C5E\u3059\u308B\u30B0\u30EB\
+    \u30FC\u30D7\u306E\u8981\u7D20\u6570\u3092\u8FD4\u3059 O(\u03B1(N))\n    def size(s,\
+    \ x):\n        return -s.p[s.root(x)]\n\n    # x,y\u304C\u540C\u3058\u30B0\u30EB\
+    \u30FC\u30D7\u304B(\u9023\u7D50\u304B)\u3092\u8FD4\u3059\u95A2\u6570 O(\u03B1\
+    (N))\n    def isSame(s, x, y):\n        return s.root(x) == s.root(y)\n\n    #\
+    \ x\u304C\u5C5E\u3059\u308B\u30B0\u30EB\u30FC\u30D7\u306E\u8981\u7D20\u3092\u30EA\
+    \u30B9\u30C8\u3067\u8FD4\u3059 O(N)\n    def members(s, x):\n        root = s.root(x)\n\
+    \        return [i for i in range(s.n) if s.root(i) == root]\n\n    # \u3059\u3079\
+    \u3066\u306E\u6839\u306E\u8981\u7D20\u3092\u30EA\u30B9\u30C8\u3067\u8FD4\u3059\
+    \ O(N)\n    def roots(s):\n        return [i for i, x in enumerate(s.p) if x <\
+    \ 0]\n\n    # \u30B0\u30EB\u30FC\u30D7\u306E\u6570\u3092\u8FD4\u3059 O(1)\n  \
+    \  def group_count(s):\n        return s._count\n\n    # \u3059\u3079\u3066\u306E\
+    \u30B0\u30EB\u30FC\u30D7\u3092\u30EA\u30B9\u30C8\u3067\u8FD4\u3059 O(N)\n    def\
+    \ all_group_members(s):\n        group_members = defaultdict(list)\n        for\
+    \ i in range(s.n):\n            root = s.root(i)\n            group_members[root].append(i)\n\
+    \        return list(group_members.values())\n# END LIBRARY\n# BEGIN LIBRARY:\
+    \ algorithm_library/python/techniques/TupleSort.py\nfrom operator import itemgetter\n\
+    \n\ndef tuple_sort(a, k=None):\n    \"\"\"\u540C\u3058\u9577\u3055\u306E2\u30FB\
+    3\u8981\u7D20\u30BF\u30D7\u30EB\u3092\u5148\u982D k \u6210\u5206\u306E\u8F9E\u66F8\
+    \u9806\u3067\u5B89\u5B9A\u30BD\u30FC\u30C8\u3057\u3001a \u81EA\u8EAB\u3092\u8FD4\
+    \u3059\u3002\n    k \u7701\u7565\u6642\u306F\u5168\u6210\u5206\u3002\u6574\u6570\
+    \u30AD\u30FC\u306F PyPy \u5411\u3051\u306E\u57FA\u6570\u30BD\u30FC\u30C8\u3067\
+    \u51E6\u7406\u3059\u308B\u3002\n    \"\"\"\n    n = len(a)\n    if not n:\n  \
+    \      return a\n    m = len(a[0])\n    if k is None:\n        k = m\n    if not\
+    \ 1 <= k <= m:\n        raise ValueError(\"k must be between 1 and the tuple length\"\
+    )\n\n    def builtin_sort():\n        if k == m:\n            a.sort()\n     \
+    \   else:\n            a.sort(key=itemgetter(*range(k)))\n        return a\n\n\
+    \    if n < 1024:\n        return builtin_sort()\n\n    # \u4E0B\u4F4D s \u30D3\
+    \u30C3\u30C8\u306B\u5143\u306E\u6DFB\u5B57\u3001\u6B8B\u308A\u306B\u30AD\u30FC\
+    \u306E\u4E00\u90E8\u3092\u5165\u308C\u3066\u7B26\u53F7\u4ED8\u304D64\u30D3\u30C3\
+    \u30C8\u306B\u53CE\u3081\u308B\u3002\n    s = (n - 1).bit_length()\n    mask =\
+    \ (1 << s) - 1\n    width = 63 - s\n    p, q = list(range(n)), [0] * n\n    for\
+    \ j in range(k - 1, -1, -1):\n        v = [t[j] for t in a]\n        lo = hi =\
+    \ v[0]\n        for x in v:\n            if type(x) is not int:\n            \
+    \    return builtin_sort()\n            lo = min(lo, x)\n            hi = max(hi,\
+    \ x)\n\n        # \u6700\u5C0F\u5024\u3092\u5F15\u3044\u3066\u8CA0\u6570\u306B\
+    \u3082\u5BFE\u5FDC\u3002\u5E83\u3044\u30AD\u30FC\u306F\u4E0B\u4F4D\u304B\u3089\
+    \ width \u30D3\u30C3\u30C8\u305A\u3064\u51E6\u7406\u3059\u308B\u3002\n       \
+    \ bits = (hi - lo).bit_length()\n        for off in range(0, bits, width):\n \
+    \           size = min(width, bits - off)\n            part = (1 << size) - 1\n\
     \            for i, z in enumerate(p):\n                idx = z & mask\n     \
     \           key = ((v[idx] - lo) >> off) & part\n                p[i] = (key <<\
     \ s) | idx\n\n            # \u5404\u6841\u3092\u5B89\u5B9A\u306B\u6570\u3048\u4E0A\
@@ -102,14 +103,14 @@ data:
     \ = map(int, readline().split())\n        edges.append((c, u, v, i))\n\n    uf\
     \ = UnionFind(n)\n    total = 0\n    chosen = []\n    for c, u, v, idx in tuple_sort(edges,\
     \ 1):\n        if not uf.isSame(u, v):\n            uf.union(u, v)\n         \
-    \   total += c\n            chosen.append(idx)\n            if len(chosen) ==\
-    \ n - 1:\n                break\n\n    print(total)\n    print(*chosen)\n\n\n\
-    if __name__ == \"__main__\":\n    main()\n"
+    \   total += c\n            chosen.append(idx)\n            if uf.group_count()\
+    \ == 1:\n                break\n\n    print(total)\n    print(*chosen)\n\n\nif\
+    \ __name__ == \"__main__\":\n    main()\n"
   dependsOn: []
   isVerificationFile: true
   path: library-checker-submitcode/pypy/graph/minimum_spanning_tree.test.py
   requiredBy: []
-  timestamp: '2026-12-23 15:38:29+09:00'
+  timestamp: '2026-12-26 10:29:02+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: library-checker-submitcode/pypy/graph/minimum_spanning_tree.test.py

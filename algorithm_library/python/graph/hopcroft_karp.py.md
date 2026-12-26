@@ -13,11 +13,12 @@ data:
     \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
     \                  ^^^^^^\n  File \"/opt/hostedtoolcache/PyPy/3.11.17/x64/lib/pypy3.11/site-packages/onlinejudge_verify/languages/python.py\"\
     , line 96, in bundle\n    raise NotImplementedError\nNotImplementedError\n"
-  code: "from array import array\n\n\ndef hopcroft_karp(g, m):\n    # g[u] \u306F\u5DE6\
-    \u9802\u70B9 u \u306E\u96A3\u63A5\u5148\u3002\u53F3\u9802\u70B9\u306F 0 \u4EE5\
-    \u4E0A m \u672A\u6E80\u3002\n    # \u5DE6\u9802\u70B9\u3054\u3068\u306E\u76F8\u624B\
-    \u3092\u8FD4\u3059\u3002\u672A\u30DE\u30C3\u30C1\u306F -1\u3002O((V+E)\u221A(V))\n\
-    \    n = len(g)\n    neg, zero = array(\"i\", [-1]), array(\"i\", [0])\n    left,\
+  code: "from array import array\n\n\ndef hopcroft_karp(g, m):\n    \"\"\"\n    \u6700\
+    \u5927\u4E8C\u90E8\u30DE\u30C3\u30C1\u30F3\u30B0\n    g[u] \u306F\u5DE6\u9802\u70B9\
+    \ u \u306E\u96A3\u63A5\u5148\u3002\u53F3\u9802\u70B9\u306F 0 \u4EE5\u4E0A m \u672A\
+    \u6E80\n    \u5DE6\u9802\u70B9\u3054\u3068\u306E\u76F8\u624B\u3092\u8FD4\u3059\
+    \u3002\u672A\u30DE\u30C3\u30C1\u306F -1\u3002O((V+E)\u221A(V))\n    \"\"\"\n \
+    \   n = len(g)\n    neg, zero = array(\"i\", [-1]), array(\"i\", [0])\n    left,\
     \ right = neg * n, neg * m\n    end = zero * (m + 1)\n    for row in g:\n    \
     \    for v in row:\n            end[v] += 1\n    size = 0\n    for v in range(m):\n\
     \        end[v], size = size, size + end[v]\n    rev = zero * size\n    for u,\
@@ -44,7 +45,7 @@ data:
   isVerificationFile: false
   path: algorithm_library/python/graph/hopcroft_karp.py
   requiredBy: []
-  timestamp: '2026-11-26 00:04:18+09:00'
+  timestamp: '2026-12-26 10:29:02+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: algorithm_library/python/graph/hopcroft_karp.py

@@ -18,20 +18,21 @@ data:
   bundledCode: "#line 1 \"library-checker-submitcode/cpp-from-py/graph/minimum_spanning_tree.cpp\"\
     \n// problem: https://judge.yosupo.jp/problem/minimum_spanning_tree\n#line 1 \"\
     algorithm_library/cpp-from-py/graph/UnionFind.cpp\"\n#include <bits/stdc++.h>\n\
-    using namespace std;\n\nstruct UnionFind {\n    int n;\n    vector<int> p;\n\n\
-    \    UnionFind(int n_) : n(n_), p(n, -1) {}\n\n    int root(int x) {\n       \
-    \ int r = x;\n        while (p[r] >= 0)\n            r = p[r];\n        while\
-    \ (x != r) {\n            int next = p[x];\n            p[x] = r;\n          \
-    \  x = next;\n        }\n        return r;\n    }\n\n    int union_(int x, int\
-    \ y) {\n        x = root(x);\n        y = root(y);\n        if (x == y) return\
-    \ x;\n        if (p[x] > p[y]) swap(x, y);\n        p[x] += p[y];\n        p[y]\
-    \ = x;\n        return x;\n    }\n\n    int size(int x) { return -p[root(x)];\
-    \ }\n    bool isSame(int x, int y) { return root(x) == root(y); }\n    vector<int>\
-    \ members(int x) {\n        int r = root(x);\n        vector<int> res;\n     \
-    \   for (int i = 0; i < n; i++)\n            if (root(i) == r) res.push_back(i);\n\
-    \        return res;\n    }\n    vector<int> roots() const {\n        vector<int>\
-    \ res;\n        for (int i = 0; i < n; i++)\n            if (p[i] < 0) res.push_back(i);\n\
-    \        return res;\n    }\n    int group_count() const { return (int)roots().size();\
+    using namespace std;\n\nstruct UnionFind {\n    int n;\n    int component_count;\n\
+    \    vector<int> p;\n\n    UnionFind(int n_) : n(n_), component_count(n), p(n,\
+    \ -1) {}\n\n    int root(int x) {\n        int r = x;\n        while (p[r] >=\
+    \ 0)\n            r = p[r];\n        while (x != r) {\n            int next =\
+    \ p[x];\n            p[x] = r;\n            x = next;\n        }\n        return\
+    \ r;\n    }\n\n    int union_(int x, int y) {\n        x = root(x);\n        y\
+    \ = root(y);\n        if (x == y) return x;\n        if (p[x] > p[y]) swap(x,\
+    \ y);\n        p[x] += p[y];\n        p[y] = x;\n        --component_count;\n\
+    \        return x;\n    }\n\n    int size(int x) { return -p[root(x)]; }\n   \
+    \ bool isSame(int x, int y) { return root(x) == root(y); }\n    vector<int> members(int\
+    \ x) {\n        int r = root(x);\n        vector<int> res;\n        for (int i\
+    \ = 0; i < n; i++)\n            if (root(i) == r) res.push_back(i);\n        return\
+    \ res;\n    }\n    vector<int> roots() const {\n        vector<int> res;\n   \
+    \     for (int i = 0; i < n; i++)\n            if (p[i] < 0) res.push_back(i);\n\
+    \        return res;\n    }\n    int group_count() const { return component_count;\
     \ }\n    vector<vector<int>> all_group_members() {\n        vector<int> index(n,\
     \ -1);\n        vector<vector<int>> res;\n        for (int i = 0; i < n; i++)\
     \ {\n            int r = root(i);\n            if (index[r] < 0) {\n         \
@@ -76,8 +77,8 @@ data:
     \n    UnionFind uf(n);\n    long long total = 0;\n    vector<int> chosen;\n  \
     \  chosen.reserve(n - 1);\n    for (const auto& [c, u, v, idx] : tuple_sort(edges,\
     \ 1)) {\n        if (!uf.isSame(u, v)) {\n            uf.union_(u, v);\n     \
-    \       total += c;\n            chosen.push_back(idx);\n            if ((int)chosen.size()\
-    \ == n - 1) break;\n        }\n    }\n\n    cout << total << '\\n';\n    for (int\
+    \       total += c;\n            chosen.push_back(idx);\n            if (uf.group_count()\
+    \ == 1) break;\n        }\n    }\n\n    cout << total << '\\n';\n    for (int\
     \ i = 0; i < (int)chosen.size(); i++) {\n        if (i) cout << ' ';\n       \
     \ cout << chosen[i];\n    }\n    cout << '\\n';\n    return 0;\n}\n"
   code: "// problem: https://judge.yosupo.jp/problem/minimum_spanning_tree\n#include\
@@ -89,8 +90,8 @@ data:
     \n    UnionFind uf(n);\n    long long total = 0;\n    vector<int> chosen;\n  \
     \  chosen.reserve(n - 1);\n    for (const auto& [c, u, v, idx] : tuple_sort(edges,\
     \ 1)) {\n        if (!uf.isSame(u, v)) {\n            uf.union_(u, v);\n     \
-    \       total += c;\n            chosen.push_back(idx);\n            if ((int)chosen.size()\
-    \ == n - 1) break;\n        }\n    }\n\n    cout << total << '\\n';\n    for (int\
+    \       total += c;\n            chosen.push_back(idx);\n            if (uf.group_count()\
+    \ == 1) break;\n        }\n    }\n\n    cout << total << '\\n';\n    for (int\
     \ i = 0; i < (int)chosen.size(); i++) {\n        if (i) cout << ' ';\n       \
     \ cout << chosen[i];\n    }\n    cout << '\\n';\n    return 0;\n}\n"
   dependsOn:
@@ -99,7 +100,7 @@ data:
   isVerificationFile: false
   path: library-checker-submitcode/cpp-from-py/graph/minimum_spanning_tree.cpp
   requiredBy: []
-  timestamp: '2026-12-23 15:38:29+09:00'
+  timestamp: '2026-12-26 10:29:02+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: library-checker-submitcode/cpp-from-py/graph/minimum_spanning_tree.cpp

@@ -223,8 +223,8 @@ data:
   path: algorithm_library/cpp-from-py/math/MatrixPower.cpp
   requiredBy:
   - library-checker-submitcode/cpp-from-py/math/pow_of_matrix.cpp
-  - library-checker-submitcode/cpp-from-py/math/pow_of_matrix_vec.cpp
   - library-checker-submitcode/cpp-from-py/math/matrix_product.cpp
+  - library-checker-submitcode/cpp-from-py/math/pow_of_matrix_vec.cpp
   timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

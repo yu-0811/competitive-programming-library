@@ -27,11 +27,17 @@ data:
     path: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
     title: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
   - icon: ':warning:'
+    path: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_hld.cpp
+    title: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_hld.cpp
+  - icon: ':warning:'
     path: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
     title: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
   - icon: ':warning:'
     path: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_euler_tour.cpp
     title: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_euler_tour.cpp
+  - icon: ':warning:'
+    path: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_hld.cpp
+    title: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_hld.cpp
   - icon: ':warning:'
     path: library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
     title: library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
@@ -179,17 +185,19 @@ data:
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/data_structure/BIT.cpp
   requiredBy:
-  - algorithm_library/cpp-from-py/graph/EulerTour.cpp
   - algorithm_library/cpp-from-py/graph/VertexAddSubtreeSum.cpp
+  - algorithm_library/cpp-from-py/graph/EulerTour.cpp
   - library-checker-submitcode/cpp-from-py/techniques/static_range_inversions_query.cpp
-  - library-checker-submitcode/cpp-from-py/data_structure/static_range_sum_with_upper_bound.cpp
-  - library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_bit.cpp
-  - library-checker-submitcode/cpp-from-py/data_structure/point_add_range_sum_bit.cpp
-  - library-checker-submitcode/cpp-from-py/data_structure/rectangle_sum.cpp
-  - library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_euler_tour.cpp
-  - library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
+  - library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_hld.cpp
   - library-checker-submitcode/cpp-from-py/graph/lca_euler_tour.cpp
   - library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
+  - library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
+  - library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_euler_tour.cpp
+  - library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_hld.cpp
+  - library-checker-submitcode/cpp-from-py/data_structure/rectangle_sum.cpp
+  - library-checker-submitcode/cpp-from-py/data_structure/predecessor_problem_bit.cpp
+  - library-checker-submitcode/cpp-from-py/data_structure/point_add_range_sum_bit.cpp
+  - library-checker-submitcode/cpp-from-py/data_structure/static_range_sum_with_upper_bound.cpp
   timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

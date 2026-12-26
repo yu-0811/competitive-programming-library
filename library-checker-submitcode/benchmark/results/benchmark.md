@@ -1,6 +1,6 @@
 # Library Checker ローカルベンチマーク結果
 
-- 更新日時: `2026-12-23 15:29:23`
+- 更新日時: `2026-12-26 10:02:59`
 - CPU: `AMD Ryzen AI 7 350 w/ Radeon 860M`
 - OS: `Linux 6.6.114.1-microsoft-standard-WSL2 (x86_64)`
 - 計測条件: `AtCoder 2025/10 (1-CPU pinned via taskset)`
@@ -11,13 +11,13 @@
 ## サマリー
 
 - 計測済み提出コード: **72** 件（複数言語比較: **72** 件）
-- PyPy 比 高速化倍率（Max 時間の幾何平均）: Codon **3.10x** / C++ **3.56x**
+- PyPy 比 高速化倍率（Max 時間の幾何平均）: Codon **3.13x** / C++ **3.56x**
 
 ## 速度比較表（Max / Sum）
 
 | カテゴリ | 提出コード | ライブラリ | 問題 | PyPy (Max / Sum) | Codon (Max / Sum) | C++ (Max / Sum) | Codon倍率 (vs PyPy) | C++倍率 (vs PyPy) |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `data_structure` | `area_of_union_of_rectangles` | `LazySegtree` + `TupleSort` | [Area of Union of Rectangles](https://judge.yosupo.jp/problem/area_of_union_of_rectangles) | 3605 ms / 47035 ms | 1370 ms / 15411 ms | 924 ms / 12425 ms | 2.63x | 3.90x |
+| `data_structure` | `area_of_union_of_rectangles` | `LazySegtree` + `TupleSort` | [Area of Union of Rectangles](https://judge.yosupo.jp/problem/area_of_union_of_rectangles) | 3605 ms / 47035 ms | 1187 ms / 15344 ms | 924 ms / 12425 ms | 3.04x | 3.90x |
 | `data_structure` | `associative_array` | `TupleSort` | [Associative Array](https://judge.yosupo.jp/problem/associative_array) | 496 ms / 5726 ms | 163 ms / 2347 ms | 217 ms / 2650 ms | 3.05x | 2.29x |
 | `data_structure` | `cartesian_tree` | `CartesianTree` | [Cartesian Tree](https://judge.yosupo.jp/problem/cartesian_tree) | 641 ms / 6217 ms | 97.7 ms / 1024 ms | 73.1 ms / 680 ms | 6.56x | 8.77x |
 | `data_structure` | `deque` | `Deque` | [Deque](https://judge.yosupo.jp/problem/deque) | 135 ms / 2774 ms | 68.6 ms / 1203 ms | 58.0 ms / 918 ms | 1.97x | 2.33x |
@@ -40,7 +40,7 @@
 | `data_structure` | `range_chmin_chmax_add_range_sum` | `SegtreeBeats` | [Range Chmin Chmax Add Range Sum](https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum) | 1008 ms / 12577 ms | 124 ms / 1591 ms | 80.6 ms / 1256 ms | 8.12x | 12.5x |
 | `data_structure` | `range_kth_smallest` | `WaveletMatrix` | [Range Kth Smallest](https://judge.yosupo.jp/problem/range_kth_smallest) | 342 ms / 3075 ms | 159 ms / 1315 ms | 121 ms / 978 ms | 2.15x | 2.82x |
 | `data_structure` | `range_set_range_composite` | `LazySegtree` | [Range Set Range Composite](https://judge.yosupo.jp/problem/range_set_range_composite) | 3156 ms / 22745 ms | 889 ms / 6173 ms | 1281 ms / 7092 ms | 3.55x | 2.46x |
-| `data_structure` | `rectangle_sum` | `TupleSort` + `BIT` | [Rectangle Sum](https://judge.yosupo.jp/problem/rectangle_sum) | 1359 ms / 10843 ms | 219 ms / 1905 ms | 264 ms / 1631 ms | 6.19x | 5.15x |
+| `data_structure` | `rectangle_sum` | `TupleSort` + `BIT` | [Rectangle Sum](https://judge.yosupo.jp/problem/rectangle_sum) | 1359 ms / 10843 ms | 312 ms / 2397 ms | 264 ms / 1631 ms | 4.36x | 5.15x |
 | `data_structure` | `static_range_count_distinct` | `WaveletMatrix` | [Static Range Count Distinct](https://judge.yosupo.jp/problem/static_range_count_distinct) | 1145 ms / 5107 ms | 253 ms / 1460 ms | 231 ms / 1271 ms | 4.53x | 4.96x |
 | `data_structure` | `static_range_frequency` | `MargeSortTree` | [Static Range Frequency](https://judge.yosupo.jp/problem/static_range_frequency) | 2478 ms / 11006 ms | 387 ms / 1946 ms | 354 ms / 1799 ms | 6.40x | 7.00x |
 | `data_structure` | `static_range_frequency_positions` | `MargeSortTree` | [Static Range Frequency](https://judge.yosupo.jp/problem/static_range_frequency) | 792 ms / 3118 ms | 290 ms / 1429 ms | 207 ms / 1231 ms | 2.73x | 3.83x |
@@ -51,7 +51,7 @@
 | `data_structure` | `staticrmq` | `SparseTable` | [Static RMQ](https://judge.yosupo.jp/problem/staticrmq) | 355 ms / 4246 ms | 173 ms / 2405 ms | 175 ms / 1836 ms | 2.05x | 2.03x |
 | `graph` | `assignment` | `hungarian` | [Assignment Problem](https://judge.yosupo.jp/problem/assignment) | 140 ms / 872 ms | 118 ms / 408 ms | 111 ms / 303 ms | 1.18x | 1.26x |
 | `graph` | `bipartite_independent_set` | `hopcroft_karp` | [Maximum Independent Set in a Bipartite Graph](https://judge.yosupo.jp/problem/bipartite_independent_set) | 455 ms / 1764 ms | 92.8 ms / 496 ms | 71.3 ms / 277 ms | 4.91x | 6.38x |
-| `graph` | `bipartitematching` | `maxflow` | [Matching on Bipartite Graph](https://judge.yosupo.jp/problem/bipartitematching) | 3947 ms / 48422 ms | 1302 ms / 15050 ms | 774 ms / 8052 ms | 3.03x | 5.10x |
+| `graph` | `bipartitematching` | `maxflow` | [Matching on Bipartite Graph](https://judge.yosupo.jp/problem/bipartitematching) | 3947 ms / 48422 ms | 1319 ms / 15593 ms | 774 ms / 8052 ms | 2.99x | 5.10x |
 | `graph` | `bipartitematching_hopcroft_karp` | `hopcroft_karp` | [Matching on Bipartite Graph](https://judge.yosupo.jp/problem/bipartitematching) | 1019 ms / 12184 ms | 335 ms / 4064 ms | 242 ms / 2189 ms | 3.05x | 4.20x |
 | `graph` | `cycle_detection_undirected` | `cycle_detect` | [Cycle Detection (Undirected)](https://judge.yosupo.jp/problem/cycle_detection_undirected) | 1031 ms / 8194 ms | 332 ms / 2738 ms | 282 ms / 2304 ms | 3.11x | 3.65x |
 | `graph` | `jump_on_tree` | `LCA` + `Doubling` | [Jump on Tree](https://judge.yosupo.jp/problem/jump_on_tree) | 1202 ms / 12001 ms | 1014 ms / 8327 ms | 849 ms / 6875 ms | 1.18x | 1.42x |
@@ -73,8 +73,8 @@
 | `math` | `enumerate_primes` | `factorization` | [Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) | 2260 ms / 9079 ms | 674 ms / 2574 ms | 553 ms / 2363 ms | 3.35x | 4.09x |
 | `math` | `enumerate_primes_eratosthenes` | `factorization` | [Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) | 1940 ms / 8806 ms | 562 ms / 2450 ms | 600 ms / 2389 ms | 3.45x | 3.24x |
 | `math` | `enumerate_primes_spf` | `factorization` | [Enumerate Primes](https://judge.yosupo.jp/problem/enumerate_primes) | 2204 ms / 8954 ms | 598 ms / 2530 ms | 629 ms / 2422 ms | 3.68x | 3.50x |
-| `math` | `gcd_convolution` | `PIE` | [Gcd Convolution](https://judge.yosupo.jp/problem/gcd_convolution) | 1563 ms / 13138 ms | 462 ms / 4104 ms | 276 ms / 2400 ms | 3.38x | 5.65x |
-| `math` | `lcm_convolution` | `PIE` | [Lcm Convolution](https://judge.yosupo.jp/problem/lcm_convolution) | 1054 ms / 9369 ms | 262 ms / 2352 ms | 223 ms / 1764 ms | 4.02x | 4.72x |
+| `math` | `gcd_convolution` | `PIE` | [Gcd Convolution](https://judge.yosupo.jp/problem/gcd_convolution) | 1563 ms / 13138 ms | 238 ms / 2030 ms | 276 ms / 2400 ms | 6.57x | 5.65x |
+| `math` | `lcm_convolution` | `PIE` | [Lcm Convolution](https://judge.yosupo.jp/problem/lcm_convolution) | 1054 ms / 9369 ms | 208 ms / 1966 ms | 223 ms / 1764 ms | 5.06x | 4.72x |
 | `math` | `matrix_product` | `MatrixPower` | [Matrix Product](https://judge.yosupo.jp/problem/matrix_product) | 1652 ms / 6527 ms | 207 ms / 1091 ms | 332 ms / 1207 ms | 8.00x | 4.98x |
 | `math` | `pow_of_matrix` | `MatrixPower` | [Pow of Matrix](https://judge.yosupo.jp/problem/pow_of_matrix) | 1136 ms / 17439 ms | 108 ms / 2207 ms | 136 ms / 2257 ms | 10.5x | 8.37x |
 | `math` | `pow_of_matrix_vec` | `MatrixPower` | [Pow of Matrix](https://judge.yosupo.jp/problem/pow_of_matrix) | 975 ms / 15945 ms | 195 ms / 3515 ms | 190 ms / 3269 ms | 5.01x | 5.13x |

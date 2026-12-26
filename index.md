@@ -980,6 +980,9 @@ data:
       path: library-checker-submitcode/codon/graph/jump_on_tree.py
       title: library-checker-submitcode/codon/graph/jump_on_tree.py
     - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/jump_on_tree_hld.py
+      title: library-checker-submitcode/codon/graph/jump_on_tree_hld.py
+    - icon: ':warning:'
       path: library-checker-submitcode/codon/graph/lca.py
       title: library-checker-submitcode/codon/graph/lca.py
     - icon: ':warning:'
@@ -1007,11 +1010,20 @@ data:
       path: library-checker-submitcode/codon/graph/vertex_add_path_sum_euler_tour.py
       title: library-checker-submitcode/codon/graph/vertex_add_path_sum_euler_tour.py
     - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/vertex_add_path_sum_hld.py
+      title: library-checker-submitcode/codon/graph/vertex_add_path_sum_hld.py
+    - icon: ':warning:'
       path: library-checker-submitcode/codon/graph/vertex_add_subtree_sum.py
       title: library-checker-submitcode/codon/graph/vertex_add_subtree_sum.py
     - icon: ':warning:'
       path: library-checker-submitcode/codon/graph/vertex_add_subtree_sum_euler_tour.py
       title: library-checker-submitcode/codon/graph/vertex_add_subtree_sum_euler_tour.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/vertex_add_subtree_sum_hld.py
+      title: library-checker-submitcode/codon/graph/vertex_add_subtree_sum_hld.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/codon/graph/vertex_set_path_composite.py
+      title: library-checker-submitcode/codon/graph/vertex_set_path_composite.py
   - name: library-checker-submitcode/codon/math
     pages:
     - icon: ':warning:'
@@ -1206,6 +1218,9 @@ data:
       path: library-checker-submitcode/cpp-from-py/graph/jump_on_tree.cpp
       title: library-checker-submitcode/cpp-from-py/graph/jump_on_tree.cpp
     - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/jump_on_tree_hld.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/jump_on_tree_hld.cpp
+    - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/graph/lca.cpp
       title: library-checker-submitcode/cpp-from-py/graph/lca.cpp
     - icon: ':warning:'
@@ -1233,11 +1248,20 @@ data:
       path: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
       title: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_euler_tour.cpp
     - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_hld.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/vertex_add_path_sum_hld.cpp
+    - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
       title: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum.cpp
     - icon: ':warning:'
       path: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_euler_tour.cpp
       title: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_euler_tour.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_hld.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/vertex_add_subtree_sum_hld.cpp
+    - icon: ':warning:'
+      path: library-checker-submitcode/cpp-from-py/graph/vertex_set_path_composite.cpp
+      title: library-checker-submitcode/cpp-from-py/graph/vertex_set_path_composite.cpp
   - name: library-checker-submitcode/cpp-from-py/math
     pages:
     - icon: ':warning:'
@@ -1437,6 +1461,9 @@ data:
       path: library-checker-submitcode/pypy/src/graph/jump_on_tree.py
       title: library-checker-submitcode/pypy/src/graph/jump_on_tree.py
     - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/graph/jump_on_tree_hld.py
+      title: library-checker-submitcode/pypy/src/graph/jump_on_tree_hld.py
+    - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/graph/lca.py
       title: library-checker-submitcode/pypy/src/graph/lca.py
     - icon: ':warning:'
@@ -1464,11 +1491,20 @@ data:
       path: library-checker-submitcode/pypy/src/graph/vertex_add_path_sum_euler_tour.py
       title: library-checker-submitcode/pypy/src/graph/vertex_add_path_sum_euler_tour.py
     - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/graph/vertex_add_path_sum_hld.py
+      title: library-checker-submitcode/pypy/src/graph/vertex_add_path_sum_hld.py
+    - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum.py
       title: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum.py
     - icon: ':warning:'
       path: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum_euler_tour.py
       title: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum_euler_tour.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum_hld.py
+      title: library-checker-submitcode/pypy/src/graph/vertex_add_subtree_sum_hld.py
+    - icon: ':warning:'
+      path: library-checker-submitcode/pypy/src/graph/vertex_set_path_composite.py
+      title: library-checker-submitcode/pypy/src/graph/vertex_set_path_composite.py
   - name: library-checker-submitcode/pypy/src/math
     pages:
     - icon: ':warning:'
@@ -1679,6 +1715,9 @@ data:
       path: library-checker-submitcode/pypy/graph/jump_on_tree.test.py
       title: library-checker-submitcode/pypy/graph/jump_on_tree.test.py
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/graph/jump_on_tree_hld.test.py
+      title: library-checker-submitcode/pypy/graph/jump_on_tree_hld.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/graph/lca.test.py
       title: library-checker-submitcode/pypy/graph/lca.test.py
     - icon: ':heavy_check_mark:'
@@ -1706,11 +1745,20 @@ data:
       path: library-checker-submitcode/pypy/graph/vertex_add_path_sum_euler_tour.test.py
       title: library-checker-submitcode/pypy/graph/vertex_add_path_sum_euler_tour.test.py
     - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/graph/vertex_add_path_sum_hld.test.py
+      title: library-checker-submitcode/pypy/graph/vertex_add_path_sum_hld.test.py
+    - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum.test.py
       title: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum.test.py
     - icon: ':heavy_check_mark:'
       path: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum_euler_tour.test.py
       title: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum_euler_tour.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum_hld.test.py
+      title: library-checker-submitcode/pypy/graph/vertex_add_subtree_sum_hld.test.py
+    - icon: ':heavy_check_mark:'
+      path: library-checker-submitcode/pypy/graph/vertex_set_path_composite.test.py
+      title: library-checker-submitcode/pypy/graph/vertex_set_path_composite.test.py
   - name: library-checker-submitcode/pypy/math
     pages:
     - icon: ':heavy_check_mark:'

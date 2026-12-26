@@ -47,11 +47,11 @@ data:
   isVerificationFile: false
   path: algorithm_library/cpp-from-py/math/Barrett.cpp
   requiredBy:
-  - algorithm_library/cpp-from-py/math/FFT.cpp
   - algorithm_library/cpp-from-py/math/modComb.cpp
+  - algorithm_library/cpp-from-py/math/FFT.cpp
   - library-checker-submitcode/cpp-from-py/math/binomial_coefficient_prime_mod_small_k.cpp
-  - library-checker-submitcode/cpp-from-py/math/binomial_coefficient_prime_mod.cpp
   - library-checker-submitcode/cpp-from-py/math/convolution_mod.cpp
+  - library-checker-submitcode/cpp-from-py/math/binomial_coefficient_prime_mod.cpp
   timestamp: '2026-12-23 15:38:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
