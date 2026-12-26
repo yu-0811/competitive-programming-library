@@ -18,7 +18,7 @@ def main():
             uf.union(u, v)
             total += c
             chosen.append(idx)
-            if len(chosen) == n - 1:
+            if uf.group_count() == 1:
                 break
 
     print(total)

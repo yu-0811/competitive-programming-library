@@ -3,9 +3,10 @@ using namespace std;
 
 struct UnionFind {
     int n;
+    int component_count;
     vector<int> p;
 
-    UnionFind(int n_) : n(n_), p(n, -1) {}
+    UnionFind(int n_) : n(n_), component_count(n), p(n, -1) {}
 
     int root(int x) {
         int r = x;
@@ -26,6 +27,7 @@ struct UnionFind {
         if (p[x] > p[y]) swap(x, y);
         p[x] += p[y];
         p[y] = x;
+        --component_count;
         return x;
     }
 
@@ -44,7 +46,7 @@ struct UnionFind {
             if (p[i] < 0) res.push_back(i);
         return res;
     }
-    int group_count() const { return (int)roots().size(); }
+    int group_count() const { return component_count; }
     vector<vector<int>> all_group_members() {
         vector<int> index(n, -1);
         vector<vector<int>> res;

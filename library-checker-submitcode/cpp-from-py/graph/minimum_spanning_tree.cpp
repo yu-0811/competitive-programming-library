@@ -25,7 +25,7 @@ int main() {
             uf.union_(u, v);
             total += c;
             chosen.push_back(idx);
-            if ((int)chosen.size() == n - 1) break;
+            if (uf.group_count() == 1) break;
         }
     }
 

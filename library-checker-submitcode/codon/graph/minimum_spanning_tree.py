@@ -19,7 +19,7 @@ def main():
             uf.union(u, v)
             total += c
             chosen.append(str(idx))
-            if len(chosen) == n - 1:
+            if uf.group_count() == 1:
                 break
 
     sys.stdout.write(f"{total}\n")

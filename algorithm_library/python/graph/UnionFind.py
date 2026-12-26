@@ -4,6 +4,7 @@ from collections import defaultdict
 class UnionFind:
     def __init__(s, n):
         s.n = n
+        s._count = n
         # 各頂点の親(1個上の要素)を記入
         # その頂点が根なら -1 以下の値
         # p*-1 がその木のサイズ(要素数)
@@ -32,6 +33,7 @@ class UnionFind:
             x, y = y, x  # x が小さい方になるようにする
         s.p[x] += s.p[y]  # サイズを更新
         s.p[y] = x
+        s._count -= 1
         return x
 
     # 要素xが属するグループの要素数を返す O(α(N))
@@ -51,9 +53,9 @@ class UnionFind:
     def roots(s):
         return [i for i, x in enumerate(s.p) if x < 0]
 
-    # グループの数を返す O(N)
+    # グループの数を返す O(1)
     def group_count(s):
-        return len(s.roots())
+        return s._count
 
     # すべてのグループをリストで返す O(N)
     def all_group_members(s):

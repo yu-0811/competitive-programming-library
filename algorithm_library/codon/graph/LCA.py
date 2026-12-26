@@ -41,6 +41,10 @@ class LCA:
         jmp[r] = -1
         siz[r] = tin[r] + 1
         dep[r] = tin[r] = 0
+        # 次数の配列を再利用。order[tin[u]] = u、jmp[u] は重いパスの先頭の親。
+        deg.pop()
+        order = self.order = deg
+        order[0] = r
         for u in reversed(que):
             v = par[u]
             dep[u] = dep[v] + 1
@@ -55,6 +59,7 @@ class LCA:
                 siz[v] += siz[u]
                 jmp[u] = v
             siz[u] = b
+            order[tin[u]] = u
 
     # u と v の LCA を返す O(log N)
     def lca(self, u, v):
@@ -69,6 +74,58 @@ class LCA:
         while l < tin[v]:
             v = jmp[v]
         return v
+
+    # v から k 辺上の祖先。k = 0 なら v、範囲外なら -1。O(log N)
+    def kth_ancestor(self, v, k):
+        dep, jmp = self.dep, self.jmp
+        if k < 0 or k > dep[v]:
+            return -1
+        target = dep[v] - k
+        while jmp[v] >= 0 and dep[jmp[v]] >= target:
+            v = jmp[v]
+        # 同じ重いパスの中では深さの差と tin の差が一致する。
+        return self.order[self.tin[v] - (dep[v] - target)]
+
+    # u から v に向かって k 辺進んだ頂点。範囲外なら -1。O(log N)
+    def jump(self, u, v, k):
+        dep = self.dep
+        a = self.lca(u, v)
+        up = dep[u] - dep[a]
+        if k <= up:
+            return self.kth_ancestor(u, k)
+        return self.kth_ancestor(v, up + dep[v] - dep[a] - k)
+
+    # v 自身を含む部分木の order 上の半開区間 [l, r)。O(1)
+    def subtree_range(self, v):
+        l = self.tin[v]
+        return l, l + self.siz[v]
+
+    # 両端を含む u → v の頂点列を order 上の半開区間 [l, r) に分解。O(log N)
+    # directed=True では逆向きの区間だけ (r, l) で返し、r-1 から l まで読む。
+    def path_segments(self, u, v, directed=False):
+        tin, dep, jmp = self.tin, self.dep, self.jmp
+        d = dep[self.lca(u, v)]
+        left: list[tuple[int, int]] = []
+        right: list[tuple[int, int]] = []
+        # LCA を含む重いパスまで両端から登る。
+        while jmp[u] >= 0 and dep[jmp[u]] >= d:
+            p = jmp[u]
+            r = tin[u] + 1
+            l = r - (dep[u] - dep[p])
+            left.append((r, l) if directed else (l, r))
+            u = p
+        while jmp[v] >= 0 and dep[jmp[v]] >= d:
+            p = jmp[v]
+            r = tin[v] + 1
+            right.append((r - (dep[v] - dep[p]), r))
+            v = p
+        if tin[u] > tin[v]:
+            l, r = tin[v], tin[u] + 1
+            left.append((r, l) if directed else (l, r))
+        else:
+            left.append((tin[u], tin[v] + 1))
+        left.extend(reversed(right))
+        return left
 
     # 構築時の根を基準に、u の部分木に v が含まれるか O(1)
     def is_in_subtree(self, u, v):
