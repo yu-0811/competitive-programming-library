@@ -244,6 +244,9 @@ data:
       path: algorithm_library/codon/techniques/Mos_algorithm.py
       title: algorithm_library/codon/techniques/Mos_algorithm.py
     - icon: ':warning:'
+      path: algorithm_library/codon/techniques/MultiDimAccumulate.py
+      title: algorithm_library/codon/techniques/MultiDimAccumulate.py
+    - icon: ':warning:'
       path: algorithm_library/codon/techniques/Rotate.py
       title: algorithm_library/codon/techniques/Rotate.py
     - icon: ':warning:'
@@ -557,6 +560,9 @@ data:
       path: algorithm_library/cpp-from-py/techniques/Mos_algorithm.cpp
       title: algorithm_library/cpp-from-py/techniques/Mos_algorithm.cpp
     - icon: ':warning:'
+      path: algorithm_library/cpp-from-py/techniques/MultiDimAccumulate.cpp
+      title: algorithm_library/cpp-from-py/techniques/MultiDimAccumulate.cpp
+    - icon: ':warning:'
       path: algorithm_library/cpp-from-py/techniques/Rotate.cpp
       title: algorithm_library/cpp-from-py/techniques/Rotate.cpp
     - icon: ':warning:'
@@ -807,6 +813,9 @@ data:
     - icon: ':warning:'
       path: algorithm_library/python/techniques/Mos_algorithm.py
       title: algorithm_library/python/techniques/Mos_algorithm.py
+    - icon: ':warning:'
+      path: algorithm_library/python/techniques/MultiDimAccumulate.py
+      title: algorithm_library/python/techniques/MultiDimAccumulate.py
     - icon: ':warning:'
       path: algorithm_library/python/techniques/Rotate.py
       title: algorithm_library/python/techniques/Rotate.py
